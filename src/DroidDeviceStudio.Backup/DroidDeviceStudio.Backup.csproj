@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Backup container format and encryption. -->
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDeviceStudio.Core\DroidDeviceStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Labels and icons of all apps (Android 11+ package visibility). -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <!--
+      Thumbnails for the PC's photo page. Runtime permissions: the PC grants them over adb ("pm grant"), the
+      companion never asks on the phone. Android 13+ splits them by media type.
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- Contacts page on the PC: list and vCard backup. Granted over adb like the media permission. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!--
+      Virtual location: the PC makes the companion the "mock location app" (appops) and runs MockLocationService in the
+      foreground. The notification shows the user that the location isn't real (POST_NOTIFICATIONS granted by the PC).
+    -->
+    <uses-permission android:name="android.permission.ACCESS_MOCK_LOCATION" tools:ignore="MockLocation,ProtectedPermissions" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:allowBackup="false"
+        android:hasCode="true">
+
+        <!--
+          Only the PC talks to the companion, through "adb shell content query". DUMP is held by the adb shell and
+          the system, never by normal apps, so no app on the device can read the app list through us.
+        -->
+        <provider
+            android:name=".CompanionProvider"
+            android:authorities="com.cjrlabs.dds.companion"
+            android:exported="true"
+            android:readPermission="android.permission.DUMP"
+            android:writePermission="android.permission.DUMP" />
+
+        <!-- vCard files for the Contacts app's import: read access only through a grant from ImportActivity. -->
+        <provider
+            android:name=".ImportFilesProvider"
+            android:authorities="com.cjrlabs.dds.companion.files"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <!-- Started by the PC only (DUMP = adb shell); opens the import of the Contacts app and closes. -->
+        <activity
+            android:name=".ImportActivity"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay" />
+
+        <!-- The PC's way in where the system lacks the "content" shell command (ShellReceiver.kt). DUMP = adb shell. -->
+        <receiver
+            android:name=".ShellReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <!-- Started and stopped by the PC only (DUMP = adb shell). -->
+        <service
+            android:name=".MockLocationService"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Simulated location set from the user's PC (developer tool)" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,200 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.AppsPageView"
+             x:DataType="vm:AppsPageViewModel">
+  <UserControl.Styles>
+    <!-- Disabled and sleeping apps step back a little in the list. -->
+    <Style Selector="Grid.inactive">
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- The whole page takes dropped app files. -->
+  <Grid x:Name="DropTarget" DragDrop.AllowDrop="True" Background="Transparent">
+  <DockPanel Margin="{DynamicResource PagePadding}">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavApps}" />
+      <TextBlock Classes="secondary" Text="{x:Static res:Strings.AppsSubtitle}" />
+    </StackPanel>
+
+    <!-- No ready device: one sentence why (from the capability catalog). -->
+    <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap"
+               IsVisible="{Binding IsUnavailable}" Text="{Binding UnavailableText}" />
+
+    <DockPanel IsVisible="{Binding IsAvailable}">
+      <WrapPanel DockPanel.Dock="Top" ItemSpacing="12" LineSpacing="8" Margin="0,0,0,8">
+        <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.AppsSearch}" MinWidth="260"
+                 AutomationProperties.Name="{x:Static res:Strings.AppsSearch}" />
+        <CheckBox Content="{x:Static res:Strings.AppsShowSystem}" IsChecked="{Binding ShowSystemApps}"
+                  IsVisible="{Binding CanShowSystemApps}" />
+        <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding !IsLoading}" />
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding CountText}" IsVisible="{Binding ShowList}" />
+      </WrapPanel>
+      <TextBlock DockPanel.Dock="Top" Classes="caption" TextWrapping="Wrap" Margin="0,0,0,12"
+                 IsVisible="{Binding ShowNamesHint}" Text="{x:Static res:Strings.AppsNamesHint}" />
+      <!-- Companion: say when it was put on the device, show progress and why names are missing. -->
+      <TextBlock DockPanel.Dock="Top" Classes="caption" TextWrapping="Wrap" Margin="0,0,0,12"
+                 IsVisible="{Binding IsLoadingLabels}" Text="{x:Static res:Strings.AppsCompanionLoading}" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" Margin="0,0,0,12"
+                 IsVisible="{Binding HasCompanionMessage}" Text="{Binding CompanionMessage}" />
+      <ContentControl DockPanel.Dock="Top" Content="{Binding CompanionError}" IsVisible="{Binding HasCompanionError}" Margin="0,0,0,12" />
+
+      <!-- Install: button or drop. Progress, result and errors of install/export sit here, above the list. -->
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12" IsVisible="{Binding CanInstall}">
+        <Button Classes="accent" Content="{x:Static res:Strings.AppsInstall}" Click="OnInstallClick" IsEnabled="{Binding CanAct}" />
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.AppsInstallDropHint}" />
+      </StackPanel>
+      <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,12" IsVisible="{Binding IsTransferring}">
+        <StackPanel Spacing="8">
+          <TextBlock TextWrapping="Wrap" Text="{Binding TransferText}" />
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <ProgressBar VerticalAlignment="Center" Minimum="0" Maximum="100" Value="{Binding TransferValue}"
+                         IsIndeterminate="{Binding IsTransferIndeterminate}" />
+            <Button Grid.Column="1" Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelTransferCommand}"
+                    IsEnabled="{Binding CanCancelTransfer}" />
+          </Grid>
+        </StackPanel>
+      </Border>
+      <SelectableTextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" Margin="0,0,0,12"
+                           IsVisible="{Binding HasTransferMessage}" Text="{Binding TransferMessage}" />
+      <ContentControl DockPanel.Dock="Top" Content="{Binding TransferError}" IsVisible="{Binding HasTransferError}" Margin="0,0,0,12" />
+
+      <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" Margin="0,0,0,12" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" Margin="0,0,0,12" IsVisible="{Binding HasPageNote}" Text="{Binding PageNote}" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.AppsLoading}" />
+      <StackPanel DockPanel.Dock="Top" Spacing="4" IsVisible="{Binding ShowEmpty}">
+        <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{Binding EmptyText}" />
+        <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding ShowExpertHint}"
+                   Text="{x:Static res:Strings.AppsNoneUserExpertHint}" />
+      </StackPanel>
+
+      <Grid ColumnDefinitions="340,20,*" IsVisible="{Binding ShowList}">
+        <ListBox Classes="devices" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem" x:DataType="vm:AppItemViewModel">
+              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="vm:AppItemViewModel">
+              <Grid ColumnDefinitions="Auto,*" Margin="0,4" Classes.inactive="{Binding IsInactive}">
+                <Image Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center" Source="{Binding Icon}"
+                       IsVisible="{Binding HasIcon}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                             ToolTip.Tip="{Binding App.PackageName}" />
+                  <TextBlock Classes="caption" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Grid.Column="2" Classes="secondary" IsVisible="{Binding ShowSelectHint}" Text="{x:Static res:Strings.AppsSelectHint}" />
+
+        <ScrollViewer Grid.Column="2" IsVisible="{Binding HasSelection}">
+          <StackPanel Spacing="16" Margin="0,0,8,0">
+            <Grid ColumnDefinitions="Auto,*" DataContext="{Binding Selected}" x:DataType="vm:AppItemViewModel">
+              <Image Width="48" Height="48" Margin="0,0,16,0" VerticalAlignment="Center" Source="{Binding Icon}"
+                     IsVisible="{Binding HasIcon}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+              <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                <SelectableTextBlock Classes="title" Text="{Binding Name}" TextWrapping="Wrap" />
+                <TextBlock Classes="secondary" Text="{Binding KindText}" />
+              </StackPanel>
+            </Grid>
+
+            <!-- Asleep is not broken: explain it before anyone "fixes" it. -->
+            <Border Classes="card" IsVisible="{Binding Selected.IsDormant, FallbackValue=False}">
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.AppDormantExplanation}" />
+            </Border>
+            <Border Classes="card" IsVisible="{Binding Selected.IsRemoved, FallbackValue=False}">
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.AppRemovedExplanation}" />
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="8" DataContext="{Binding Selected}" x:DataType="vm:AppItemViewModel">
+                <Grid Classes="fields" ColumnDefinitions="180,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="{x:Static res:Strings.AppFieldPackage}" />
+                  <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding App.PackageName}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Row="1" Text="{x:Static res:Strings.AppFieldVersion}" />
+                  <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding VersionText}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Row="2" Text="{x:Static res:Strings.AppFieldState}" />
+                  <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding StateText}" />
+                  <TextBlock Grid.Row="3" Text="{x:Static res:Strings.AppFieldSource}" />
+                  <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SourceText}" TextWrapping="Wrap" />
+                  <TextBlock Grid.Row="4" Text="{x:Static res:Strings.AppFieldInstalled}" IsVisible="{Binding HasInstalled}" />
+                  <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding InstalledText}" IsVisible="{Binding HasInstalled}" />
+                  <TextBlock Grid.Row="5" Text="{x:Static res:Strings.AppFieldUpdated}" IsVisible="{Binding HasUpdated}" />
+                  <SelectableTextBlock Grid.Row="5" Grid.Column="1" Text="{Binding UpdatedText}" IsVisible="{Binding HasUpdated}" />
+                  <TextBlock Grid.Row="6" Text="{x:Static res:Strings.AppFieldSize}" IsVisible="{Binding HasSizes}" />
+                  <SelectableTextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SizeText}" IsVisible="{Binding HasSizes}" />
+                  <TextBlock Grid.Row="7" Text="{x:Static res:Strings.AppFieldData}" IsVisible="{Binding HasSizes}" />
+                  <SelectableTextBlock Grid.Row="7" Grid.Column="1" Text="{Binding DataText}" IsVisible="{Binding HasSizes}" />
+                  <TextBlock Grid.Row="8" Text="{x:Static res:Strings.AppFieldCache}" IsVisible="{Binding HasSizes}" />
+                  <SelectableTextBlock Grid.Row="8" Grid.Column="1" Text="{Binding CacheText}" IsVisible="{Binding HasSizes}" />
+                </Grid>
+                <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding HasSizes}" Text="{x:Static res:Strings.AppSizesExplanation}" />
+              </StackPanel>
+            </Border>
+
+            <!-- Actions: each one the capability catalog allows for this app and device. -->
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
+              <Button Classes="accent" Content="{x:Static res:Strings.AppActionRestore}" Command="{Binding RestoreCommand}"
+                      IsVisible="{Binding CanRestore}" IsEnabled="{Binding CanAct}" />
+              <Button Content="{x:Static res:Strings.AppActionEnable}" Command="{Binding EnableCommand}"
+                      IsVisible="{Binding CanEnable}" IsEnabled="{Binding CanAct}" />
+              <Button Content="{x:Static res:Strings.AppActionDisable}" Command="{Binding AskDisableCommand}"
+                      IsVisible="{Binding CanDisable}" IsEnabled="{Binding CanAct}" />
+              <Button Content="{x:Static res:Strings.AppActionUninstall}" Command="{Binding AskUninstallCommand}"
+                      IsVisible="{Binding CanUninstall}" IsEnabled="{Binding CanAct}" />
+              <Button Content="{x:Static res:Strings.AppActionRemoveSystem}" Command="{Binding AskRemoveSystemCommand}"
+                      IsVisible="{Binding CanRemoveSystem}" IsEnabled="{Binding CanAct}" />
+              <Button Content="{x:Static res:Strings.AppActionExport}" Click="OnExportClick"
+                      IsVisible="{Binding CanExport}" IsEnabled="{Binding CanAct}" />
+            </WrapPanel>
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.AppExportBundleNote}">
+              <TextBlock.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding Path="CanExport" />
+                  <Binding Path="ExportsBundle" />
+                </MultiBinding>
+              </TextBlock.IsVisible>
+            </TextBlock>
+
+            <Border Classes="card" IsVisible="{Binding HasPendingAction}">
+              <StackPanel Spacing="12">
+                <TextBlock TextWrapping="Wrap" Text="{Binding ConfirmationText}" />
+                <CheckBox Content="{x:Static res:Strings.AppKeepData}" IsChecked="{Binding KeepData}" IsVisible="{Binding ShowKeepData}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Classes.destructive="{Binding IsDestructive}"
+                          Content="{Binding ConfirmLabel}" Command="{Binding ConfirmActionCommand}" />
+                  <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelActionCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding HasActionMessage}" Text="{Binding ActionMessage}" />
+            <ContentControl Content="{Binding ActionError}" IsVisible="{Binding HasActionError}" />
+
+            <!-- Transparency: what the app asked the device. -->
+            <views:DetailsDisclosure Text="{Binding CommandsText}" />
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+  </DockPanel>
+
+  <!-- Shown while app files hover over the page. -->
+  <Border x:Name="DropOverlay" IsVisible="False" IsHitTestVisible="False" Margin="12"
+          Background="{DynamicResource AccentSoftBrush}" CornerRadius="{DynamicResource RadiusL}">
+    <Grid>
+      <Rectangle Stroke="{DynamicResource AccentBrush}" StrokeThickness="2" StrokeDashArray="4,3"
+                 RadiusX="12" RadiusY="12" />
+      <TextBlock Classes="title" HorizontalAlignment="Center" VerticalAlignment="Center"
+                 Text="{x:Static res:Strings.AppsDropHere}" />
+    </Grid>
+  </Border>
+  </Grid>
+</UserControl>

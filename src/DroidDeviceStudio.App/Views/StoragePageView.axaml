@@ -1,0 +1,194 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:controls="using:DroidDeviceStudio.App.Controls"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             x:Class="DroidDeviceStudio.App.Views.StoragePageView"
+             x:DataType="vm:StoragePageViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="880" HorizontalAlignment="Left" Spacing="20">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavStorage}" />
+        <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.StorageSubtitle}" />
+      </StackPanel>
+
+      <!-- No ready device. -->
+      <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding !HasDevice}" Text="{x:Static res:Strings.StorageNeedDevice}" />
+
+      <!-- What fills the storage: measured when the page opens. -->
+      <Panel IsVisible="{Binding HasDevice}">
+        <StackPanel Spacing="8" DataContext="{Binding Storage}" x:DataType="vm:StorageBreakdownViewModel">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="headline" VerticalAlignment="Center" Text="{x:Static res:Strings.StorageSectionBreakdown}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="secondary" VerticalAlignment="Center" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.StorageBreakdownLoading}" />
+              <Button Content="{x:Static res:Strings.StorageBreakdownStart}" Command="{Binding AnalyzeCommand}" IsVisible="{Binding ShowStart}" />
+              <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding AnalyzeCommand}" IsVisible="{Binding HasResult}" />
+            </StackPanel>
+          </Grid>
+          <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+          <Border Classes="card" IsVisible="{Binding HasResult}">
+            <StackPanel Spacing="16">
+              <!-- One bar, one scale: the whole storage split into its parts; the legend names them. -->
+              <ItemsControl ItemsSource="{Binding Categories}" Height="28"
+                            AutomationProperties.Name="{Binding BarDescription}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <controls:ProportionalPanel Gap="2" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="vm:StorageRowViewModel">
+                    <controls:ChartSwatch Slot="{Binding Slot}" CornerRadius="4" ToolTip.Tip="{Binding Tooltip}" />
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ItemsControl ItemsSource="{Binding Categories}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="vm:StorageRowViewModel">
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,4">
+                      <controls:ChartSwatch Slot="{Binding Slot}" Width="12" Height="12" CornerRadius="3" VerticalAlignment="Top" Margin="0,4,10,0" />
+                      <StackPanel Grid.Column="1" Spacing="1">
+                        <TextBlock Text="{Binding Name}" />
+                        <TextBlock Classes="caption" Text="{Binding Detail}" TextWrapping="Wrap" IsVisible="{Binding HasDetail}" />
+                      </StackPanel>
+                      <TextBlock Grid.Column="2" MinWidth="72" TextAlignment="Right" VerticalAlignment="Top" Text="{Binding SizeText}" />
+                      <TextBlock Grid.Column="3" Classes="secondary" MinWidth="52" TextAlignment="Right" VerticalAlignment="Top" Text="{Binding ShareText}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding HasCache}" Text="{Binding CacheText}" />
+
+              <!-- The largest items; percentages of the used space. -->
+              <Grid ColumnDefinitions="*,32,*">
+                <StackPanel Spacing="4">
+                <TextBlock FontWeight="Medium" Text="{x:Static res:Strings.StorageBreakdownApps}" />
+                <ItemsControl ItemsSource="{Binding Apps}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:StorageRowViewModel">
+                      <Button Classes="row" Command="{Binding OpenCommand}" ToolTip.Tip="{Binding OpenTooltip}" AutomationProperties.Name="{Binding Tooltip}">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                          <StackPanel VerticalAlignment="Center" Spacing="1">
+                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Classes="caption" Text="{Binding Detail}" IsVisible="{Binding HasDetail}" />
+                          </StackPanel>
+                          <TextBlock Grid.Column="1" MinWidth="72" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding SizeText}" />
+                          <TextBlock Grid.Column="2" Classes="secondary" MinWidth="52" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding ShareText}" />
+                        </Grid>
+                      </Button>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+                <StackPanel Grid.Column="2" Spacing="4">
+                  <TextBlock FontWeight="Medium" Text="{x:Static res:Strings.StorageBreakdownFolders}" />
+                  <ItemsControl ItemsSource="{Binding Folders}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate DataType="vm:StorageRowViewModel">
+                        <Button Classes="row" Command="{Binding OpenCommand}" ToolTip.Tip="{Binding OpenTooltip}" AutomationProperties.Name="{Binding Tooltip}">
+                          <Grid ColumnDefinitions="*,Auto,Auto">
+                            <TextBlock VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Grid.Column="1" MinWidth="72" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding SizeText}" />
+                            <TextBlock Grid.Column="2" Classes="secondary" MinWidth="52" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding ShareText}" />
+                          </Grid>
+                        </Button>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Grid>
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.StorageBreakdownListsNote}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding AgeNote}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Make space: every action is confirmed here first. -->
+          <StackPanel Spacing="8" Margin="0,12,0,0" IsVisible="{Binding HasResult}">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.CleanupTitle}" />
+            <Border Classes="card" DataContext="{Binding Cleanup}" x:DataType="vm:StorageCleanupViewModel">
+              <StackPanel Spacing="16">
+                <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding !HasAnything}" Text="{x:Static res:Strings.CleanupNothing}" />
+
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasCaches}">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding CachesText}" TextWrapping="Wrap" />
+                    <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.CleanupCachesText}" />
+                  </StackPanel>
+                  <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{x:Static res:Strings.CleanupClearCachesButton}"
+                          Command="{Binding AskCachesCommand}" IsEnabled="{Binding IsIdle}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasThumbnails}">
+                  <StackPanel Spacing="2">
+                    <TextBlock Text="{Binding ThumbnailsText}" TextWrapping="Wrap" />
+                    <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.CleanupThumbnailsText}" />
+                  </StackPanel>
+                  <Button Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0" Content="{x:Static res:Strings.CleanupDeleteButton}"
+                          Command="{Binding AskThumbnailsCommand}" IsEnabled="{Binding IsIdle}" />
+                </Grid>
+
+                <StackPanel Spacing="4" IsVisible="{Binding HasApks}">
+                <TextBlock FontWeight="Medium" Text="{x:Static res:Strings.CleanupApks}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.CleanupApksText}" />
+                <ItemsControl ItemsSource="{Binding Apks}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:CleanupFileViewModel">
+                      <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2">
+                        <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Path}" />
+                          <TextBlock Classes="caption" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" MinWidth="72" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding SizeText}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+                <StackPanel Spacing="4" IsVisible="{Binding HasLargeFiles}">
+                <TextBlock FontWeight="Medium" Text="{x:Static res:Strings.CleanupLargeFiles}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.CleanupLargeFilesText}" />
+                <ItemsControl ItemsSource="{Binding LargeFiles}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:CleanupFileViewModel">
+                      <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,2">
+                        <CheckBox IsChecked="{Binding IsSelected}" VerticalAlignment="Center" AutomationProperties.Name="{Binding Name}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Path}" />
+                          <TextBlock Classes="caption" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" MinWidth="72" TextAlignment="Right" VerticalAlignment="Center" Text="{Binding SizeText}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding HasSelection}">
+                  <Button Content="{x:Static res:Strings.CleanupDeleteSelected}" Command="{Binding DeleteSelectedCommand}" IsEnabled="{Binding IsIdle}" />
+                  <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding SelectionText}" />
+                </StackPanel>
+
+                <!-- Confirmation: says what happens and what can't be undone. -->
+                <Border Classes="card" Background="{DynamicResource WindowBrush}" IsVisible="{Binding IsConfirming}">
+                  <StackPanel Spacing="8">
+                    <TextBlock TextWrapping="Wrap" Text="{Binding ConfirmText}" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <Button Classes="accent destructive" Content="{Binding ConfirmButton}" Command="{Binding ConfirmCommand}" />
+                      <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelCommand}" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+
+                <TextBlock Classes="secondary" IsVisible="{Binding IsWorking}" Text="{x:Static res:Strings.CleanupWorking}" />
+                <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasResult}" Text="{Binding ResultText}" />
+                <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </Panel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

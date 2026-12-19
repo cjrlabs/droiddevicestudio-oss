@@ -1,0 +1,211 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             x:Class="DroidDeviceStudio.App.Views.MessagesPageView"
+             x:DataType="vm:MessagesPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.avatar">
+      <Setter Property="Background" Value="{DynamicResource CardHoverBrush}" />
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="CornerRadius" Value="18" />
+    </Style>
+    <Style Selector="Border.bubble">
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="MaxWidth" Value="480" />
+      <Setter Property="Background" Value="{DynamicResource CardHoverBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Border.bubble.sent">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+    <Style Selector="Border.bubble.sent SelectableTextBlock">
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Border.unread">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="CornerRadius" Value="9" />
+      <Setter Property="MinWidth" Value="18" />
+      <Setter Property="Height" Value="18" />
+      <Setter Property="Padding" Value="5,0" />
+    </Style>
+    <Style Selector="TextBlock.problem">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel Margin="{DynamicResource PagePadding}">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavMessages}" />
+      <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.MessagesSubtitle}" />
+    </StackPanel>
+
+    <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap"
+               IsVisible="{Binding IsUnavailable}" Text="{Binding UnavailableText}" />
+
+    <DockPanel IsVisible="{Binding IsAvailable}">
+      <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,12">
+        <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.MessagesSearch}" MinWidth="260"
+                 AutomationProperties.Name="{x:Static res:Strings.MessagesSearch}" />
+        <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding !IsLoading}" />
+        <Button Classes="accent" Content="{x:Static res:Strings.MessagesBackup}" Click="OnBackupClick" IsEnabled="{Binding CanAct}"
+                ToolTip.Tip="{x:Static res:Strings.MessagesBackupTip}" />
+        <Button Content="{x:Static res:Strings.MessagesSaveText}" Click="OnSaveTextClick" IsEnabled="{Binding CanAct}"
+                ToolTip.Tip="{x:Static res:Strings.MessagesSaveTextTip}" />
+      </WrapPanel>
+
+      <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,12" IsVisible="{Binding HasMessage}">
+        <StackPanel Spacing="10">
+          <TextBlock TextWrapping="Wrap" Text="{Binding Message}" />
+          <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsWorking}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8" IsVisible="{Binding !IsWorking}">
+            <Button Content="{x:Static res:Strings.ScreenshotShowInFolder}" Command="{Binding ShowExportInFolderCommand}" IsVisible="{Binding HasExport}" />
+            <Button Content="{x:Static res:Strings.MessagesDismiss}" Command="{Binding DismissMessageCommand}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <ContentControl DockPanel.Dock="Top" Content="{Binding ActionError}" IsVisible="{Binding HasActionError}" Margin="0,0,0,12" />
+
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.MessagesLoading}" />
+      <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" />
+
+      <TabControl SelectedIndex="{Binding SelectedTab}" IsVisible="{Binding ShowContent}" Padding="0,12,0,0">
+        <TabItem Header="{x:Static res:Strings.MessagesTabSms}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,12">
+              <TextBlock Classes="secondary" Text="{Binding SmsCountText}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.MessagesRcsNote}" />
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding ShowSmsEmpty}" Text="{Binding SmsEmptyText}" />
+
+            <Grid ColumnDefinitions="340,24,*">
+              <Border Classes="card" Padding="0" IsVisible="{Binding !ShowSmsEmpty}">
+                <ListBox ItemsSource="{Binding Conversations}" SelectedItem="{Binding CurrentConversation}" Background="Transparent">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem" x:DataType="vm:ConversationViewModel">
+                      <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                    </Style>
+                  </ListBox.Styles>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate DataType="vm:ConversationViewModel">
+                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Border Classes="avatar">
+                          <TextBlock Text="{Binding Initial}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                          <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Classes="caption" Text="{Binding Preview}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="4" HorizontalAlignment="Right">
+                          <TextBlock Classes="caption" Text="{Binding DateText}" HorizontalAlignment="Right" />
+                          <Border Classes="unread" HorizontalAlignment="Right" IsVisible="{Binding HasUnread}">
+                            <TextBlock Classes="caption" Foreground="White" Text="{Binding UnreadCount}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                          </Border>
+                        </StackPanel>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Border>
+
+              <TextBlock Grid.Column="2" Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.MessagesSelectHint}"
+                         IsVisible="{Binding !HasConversation}" />
+
+              <DockPanel Grid.Column="2" IsVisible="{Binding HasConversation}">
+                <StackPanel DockPanel.Dock="Top" Spacing="2" Margin="0,0,0,12" DataContext="{Binding CurrentConversation}" x:DataType="vm:ConversationViewModel">
+                  <SelectableTextBlock Classes="headline" TextWrapping="Wrap" Text="{Binding Title}" />
+                  <SelectableTextBlock Classes="secondary" Text="{Binding Address}" />
+                </StackPanel>
+                <ScrollViewer x:Name="ChatScroll">
+                  <ItemsControl ItemsSource="{Binding CurrentConversation.Messages, FallbackValue={x:Null}}" Margin="0,0,12,0">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="8" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate DataType="vm:MessageItemViewModel">
+                        <StackPanel Spacing="2">
+                          <TextBlock Classes="caption" Text="{Binding SenderName}" IsVisible="{Binding HasSenderName}" Margin="4,0,0,0" />
+                          <Border Classes="bubble" Classes.sent="{Binding IsSent}">
+                            <StackPanel Spacing="8">
+                              <ItemsControl ItemsSource="{Binding Attachments}" IsVisible="{Binding HasAttachments}">
+                                <ItemsControl.ItemsPanel>
+                                  <ItemsPanelTemplate>
+                                    <StackPanel Spacing="8" />
+                                  </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                  <DataTemplate DataType="vm:AttachmentViewModel">
+                                    <StackPanel Spacing="6">
+                                      <Border CornerRadius="8" ClipToBounds="True" IsVisible="{Binding HasPreview}" HorizontalAlignment="Left">
+                                        <Image Source="{Binding Preview}" MaxWidth="320" MaxHeight="320" Stretch="Uniform" />
+                                      </Border>
+                                      <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="📎" VerticalAlignment="Center" IsVisible="{Binding ShowFile}" />
+                                        <SelectableTextBlock Text="{Binding Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="260" IsVisible="{Binding ShowFile}" />
+                                        <Button Content="{x:Static res:Strings.MessagesSaveAttachment}" Click="OnSaveAttachmentClick" Padding="8,2"
+                                                AutomationProperties.Name="{Binding Name}" />
+                                      </StackPanel>
+                                    </StackPanel>
+                                  </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                              </ItemsControl>
+                              <SelectableTextBlock TextWrapping="Wrap" Text="{Binding Body}" IsVisible="{Binding HasBody}" />
+                            </StackPanel>
+                          </Border>
+                          <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Left" Classes.right="{Binding IsSent}">
+                            <TextBlock Classes="caption" Text="{Binding TimeText}" />
+                            <TextBlock Classes="caption problem" Text="{Binding StatusText}" IsVisible="{Binding HasStatus}" />
+                          </StackPanel>
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                    <ItemsControl.Styles>
+                      <Style Selector="StackPanel.right">
+                        <Setter Property="HorizontalAlignment" Value="Right" />
+                      </Style>
+                    </ItemsControl.Styles>
+                  </ItemsControl>
+                </ScrollViewer>
+              </DockPanel>
+            </Grid>
+          </DockPanel>
+        </TabItem>
+
+        <TabItem Header="{x:Static res:Strings.MessagesTabCalls}">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Classes="secondary" Margin="0,0,0,12" Text="{Binding CallsCountText}" />
+            <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding ShowCallsEmpty}" Text="{Binding CallsEmptyText}" />
+            <Border Classes="card" Padding="0" IsVisible="{Binding !ShowCallsEmpty}" MaxWidth="820" HorizontalAlignment="Left">
+              <ListBox ItemsSource="{Binding Calls}" Background="Transparent">
+                <ListBox.Styles>
+                  <Style Selector="ListBoxItem" x:DataType="vm:CallItemViewModel">
+                    <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                  </Style>
+                </ListBox.Styles>
+                <ListBox.ItemTemplate>
+                  <DataTemplate DataType="vm:CallItemViewModel">
+                    <Grid ColumnDefinitions="28,*,150,140,70" ColumnSpacing="8">
+                      <TextBlock Text="{Binding Arrow}" VerticalAlignment="Center" Classes.problem="{Binding IsProblem}" />
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" Classes.problem="{Binding IsProblem}" />
+                        <TextBlock Classes="caption" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" IsVisible="{Binding Subtitle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      </StackPanel>
+                      <TextBlock Grid.Column="2" Classes="secondary" VerticalAlignment="Center" Text="{Binding KindText}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Grid.Column="3" Classes="secondary" VerticalAlignment="Center" Text="{Binding DateText}" />
+                      <TextBlock Grid.Column="4" Classes="secondary" VerticalAlignment="Center" HorizontalAlignment="Right" Text="{Binding DurationText}" IsVisible="{Binding HasDuration}" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Border>
+          </DockPanel>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+  </DockPanel>
+</UserControl>

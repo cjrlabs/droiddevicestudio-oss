@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain models, service interfaces, capability system. No UI, no device I/O. -->
+</Project>

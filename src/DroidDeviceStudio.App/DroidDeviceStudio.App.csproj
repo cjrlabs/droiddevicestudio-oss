@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows target framework: MTP (DroidDeviceStudio.Mtp) uses WinRT, which works under Native AOT. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <AssemblyName>DroidDeviceStudio</AssemblyName>
+    <RootNamespace>DroidDeviceStudio.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <!-- LibraryImport (SystemMotion) needs it. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Release builds: Native AOT, Windows x64 only. `dotnet publish src/DroidDeviceStudio.App -c Release -r win-x64` -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishAot>true</PublishAot>
+    <StackTraceSupport>true</StackTraceSupport>
+    <!-- Keep the publish folder shippable: no XML docs, no symbols.
+         The native PDB stays in obj/ for crash symbolication. -->
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+
+  <!-- Native NuGet packages (SkiaSharp, HarfBuzzSharp) ship their own PDBs; drop them from publish. -->
+  <Target Name="RemoveNativeSymbolsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+  <PropertyGroup>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- Public key for the update feed signature (build/new-signing-key.ps1). Without it updates stay off. -->
+  <!-- Companion APK from build/build-companion.ps1. Missing: companion features show as "not available". -->
+  <ItemGroup Condition="Exists('..\..\artifacts\companion\dds-companion.apk') And Exists('..\..\artifacts\companion\dds-companion.json')">
+    <EmbeddedResource Include="..\..\artifacts\companion\dds-companion.apk" LogicalName="DroidDeviceStudio.Companion.apk" />
+    <EmbeddedResource Include="..\..\artifacts\companion\dds-companion.json" LogicalName="DroidDeviceStudio.Companion.json" />
+  </ItemGroup>
+  <!-- Erase helper from the same script: installed only to erase a phone. Missing: the reset in the phone's settings. -->
+  <ItemGroup Condition="Exists('..\..\artifacts\companion\dds-wipe.apk')">
+    <EmbeddedResource Include="..\..\artifacts\companion\dds-wipe.apk" LogicalName="DroidDeviceStudio.Wipe.apk" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('..\..\build\update-signing.pub')">
+    <EmbeddedResource Include="..\..\build\update-signing.pub" LogicalName="DroidDeviceStudio.UpdateSigning.pub" />
+  </ItemGroup>
+
+  <!-- UI strings: Strings.resx (English, fallback) + Strings.de.resx. The build generates a typed
+       Strings class (no reflection, AOT-safe); XAML uses {x:Static res:Strings.Key}. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>DroidDeviceStudio.App.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="QRCoder" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+    <PackageReference Include="Velopack" />
+  </ItemGroup>
+
+  <!-- License texts next to the exe (Settings → About opens them): our GPL-3.0 and the third-party notices. -->
+  <ItemGroup>
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDeviceStudio.Core\DroidDeviceStudio.Core.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Adb\DroidDeviceStudio.Adb.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Device\DroidDeviceStudio.Device.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Backup\DroidDeviceStudio.Backup.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Api\DroidDeviceStudio.Api.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Mtp\DroidDeviceStudio.Mtp.csproj" />
+  </ItemGroup>
+</Project>

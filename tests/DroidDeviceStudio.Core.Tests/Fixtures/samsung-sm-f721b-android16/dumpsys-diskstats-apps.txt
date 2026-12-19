@@ -1,0 +1,5 @@
+Data-Free: 0K / 0K total = 0% free
+Package Names: ["com.google.android.apps.translate","com.sec.android.app.popupcalculator","com.samsung.android.knox.zt.framework","com.samsung.android.calendar"]
+App Sizes: [84133376,6428160,20651520,90998272]
+App Data Sizes: [4788224,102400,25088,2023424]
+Cache Sizes: [212992,81920,14336,151552]

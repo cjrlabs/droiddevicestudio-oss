@@ -1,0 +1,520 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:diag="using:DroidDeviceStudio.Core.Diagnostics"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.DiagnosticsPageView"
+             x:DataType="vm:DiagnosticsPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="SelectableTextBlock.mono, TextBlock.mono">
+      <Setter Property="FontFamily" Value="Cascadia Mono,Consolas,monospace" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="LineHeight" Value="16" />
+    </Style>
+    <Style Selector="TextBlock.problem">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+    </Style>
+    <Style Selector="TextBlock.logLine">
+      <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style Selector="TextBlock.logLine.warning">
+      <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+    </Style>
+    <Style Selector="TextBlock.logLine.error">
+      <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+    </Style>
+    <Style Selector="ListBox.log ListBoxItem">
+      <Setter Property="Padding" Value="8,1" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel Margin="{DynamicResource PagePadding}">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavDiagnostics}" />
+      <TextBlock Classes="secondary" Text="{x:Static res:Strings.DiagnosticsSubtitle}" />
+    </StackPanel>
+
+    <!-- Nothing to read without a ready device. -->
+    <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding !HasReadyDevice}"
+               Text="{x:Static res:Strings.DiagnosticsNeedDevice}" />
+
+    <TabControl SelectedIndex="{Binding SelectedTab}" IsVisible="{Binding HasReadyDevice}" Padding="0,12,0,0">
+      <!-- Crash reports -->
+      <TabItem Header="{x:Static res:Strings.DiagnosticsTabCrashes}">
+        <DockPanel DataContext="{Binding Crashes}" x:DataType="vm:CrashReportsViewModel">
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
+            <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding LoadCommand}" IsEnabled="{Binding !IsLoading}" />
+            <CheckBox Content="{x:Static res:Strings.CrashShowSystemLogs}" IsChecked="{Binding ShowSystemLogs}" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding CountText}" IsVisible="{Binding IsLoaded}" />
+          </StackPanel>
+          <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" />
+          <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.CrashLoading}" />
+          <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding ShowEmpty}" Text="{x:Static res:Strings.CrashNone}" />
+
+          <!-- At a glance: the last 30 days per app, from what this PC collected. -->
+          <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,16" IsVisible="{Binding HasOverview}">
+            <StackPanel Spacing="10">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2">
+                  <TextBlock Classes="caption" Text="{x:Static res:Strings.CrashOverviewTitle}" />
+                  <TextBlock Classes="headline" TextWrapping="Wrap" Text="{Binding OverviewHeadline}" />
+                </StackPanel>
+                <Button Grid.Column="1" VerticalAlignment="Top" Content="{x:Static res:Strings.CrashClearHistory}"
+                        ToolTip.Tip="{x:Static res:Strings.CrashClearHistoryHint}" Command="{Binding ClearHistoryCommand}" />
+              </Grid>
+              <ScrollViewer MaxHeight="260" IsVisible="{Binding HasGroups}">
+                <ItemsControl ItemsSource="{Binding Groups}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:CrashGroupItemViewModel">
+                      <Grid ColumnDefinitions="*,Auto" Margin="0,6" AutomationProperties.Name="{Binding AccessibleName}">
+                        <StackPanel Spacing="2">
+                          <TextBlock Text="{Binding Title}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+                          <TextBlock Classes="caption mono" TextWrapping="Wrap" IsVisible="{Binding HasSameCause}" Text="{Binding SameCauseText}" />
+                          <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasAdvice}" Text="{Binding AdviceText}" Margin="0,2,0,0" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Classes="headline" VerticalAlignment="Top" Margin="12,0,0,0" Text="{Binding CountText}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.CrashObservedHint}" />
+            </StackPanel>
+          </Border>
+          <TextBlock DockPanel.Dock="Top" Classes="secondary" Margin="0,0,0,12" IsVisible="{Binding IsAnalyzing}" Text="{x:Static res:Strings.CrashAnalyzing}" />
+          <ContentControl DockPanel.Dock="Top" Margin="0,0,0,12" Content="{Binding OverviewError}" IsVisible="{Binding HasOverviewError}" />
+
+          <Grid ColumnDefinitions="300,16,*">
+            <ListBox Classes="devices" ItemsSource="{Binding Reports}" SelectedItem="{Binding Selected}">
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem" x:DataType="vm:CrashReportItemViewModel">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </Style>
+              </ListBox.Styles>
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="vm:CrashReportItemViewModel">
+                  <StackPanel Spacing="2" Margin="0,4">
+                    <TextBlock Text="{Binding Title}" FontWeight="Medium" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+
+            <ScrollViewer Grid.Column="2" IsVisible="{Binding HasSelection}">
+              <StackPanel Spacing="12" DataContext="{Binding Selected}" x:DataType="vm:CrashReportItemViewModel">
+                <TextBlock Classes="title" Text="{Binding Title}" />
+                <TextBlock Classes="secondary" Text="{Binding Subtitle}" />
+                <TextBlock Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.CrashLoading}" />
+                <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+                <Border Classes="card" IsVisible="{Binding HasContent}">
+                  <StackPanel Spacing="8">
+                    <TextBlock Classes="headline" Text="{x:Static res:Strings.CrashWhatHappened}" />
+                    <TextBlock Text="{Binding Explanation}" />
+                    <SelectableTextBlock Classes="mono" TextWrapping="Wrap" IsVisible="{Binding HasException}" Text="{Binding ExceptionText}" />
+                    <TextBlock Classes="caption" IsVisible="{Binding HasVersion}" Text="{Binding VersionText}" />
+                  </StackPanel>
+                </Border>
+                <views:DetailsDisclosure IsVisible="{Binding HasContent}" Text="{Binding Content}" />
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+        </DockPanel>
+      </TabItem>
+
+      <!-- Live log -->
+      <TabItem Header="{x:Static res:Strings.DiagnosticsTabLog}">
+        <DockPanel DataContext="{Binding Log}" x:DataType="vm:LiveLogViewModel">
+          <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,12">
+            <Button Classes="accent" Content="{x:Static res:Strings.LogStart}" Command="{Binding StartCommand}" IsVisible="{Binding IsStopped}" />
+            <Button Content="{x:Static res:Strings.LogStop}" Command="{Binding StopCommand}" IsVisible="{Binding IsRunning}" />
+            <ToggleButton Content="{x:Static res:Strings.LogPause}" IsChecked="{Binding IsPaused}" />
+            <ComboBox ItemsSource="{Binding Levels}" SelectedItem="{Binding SelectedLevel}" MinWidth="160"
+                      AutomationProperties.Name="{x:Static res:Strings.LogLevel}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate DataType="vm:SettingChoice">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.LogSearch}" MinWidth="220"
+                     AutomationProperties.Name="{x:Static res:Strings.LogSearch}" />
+            <Button Content="{x:Static res:Strings.LogClear}" Command="{Binding ClearCommand}" />
+            <Button Content="{x:Static res:Strings.LogExport}" Click="OnExportLog" />
+            <TextBlock Classes="caption" VerticalAlignment="Center" Text="{Binding LineCountText}" />
+            <TextBlock Classes="caption" VerticalAlignment="Center" Text="{x:Static res:Strings.LogCopyHint}" />
+          </WrapPanel>
+          <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" Margin="0,0,0,12" />
+          <Border Classes="card" Padding="0">
+            <ListBox x:Name="LogList" Classes="log" ItemsSource="{Binding Visible}" Background="Transparent"
+                     SelectionMode="Multiple" KeyDown="OnLogKeyDown">
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem" x:DataType="diag:LogEntry">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding Raw}" />
+                </Style>
+              </ListBox.Styles>
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="diag:LogEntry">
+                  <TextBlock Classes="mono logLine" Text="{Binding Raw}"
+                             Classes.warning="{Binding IsWarning}" Classes.error="{Binding IsProblem}" />
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- Battery report -->
+      <TabItem Header="{x:Static res:Strings.DiagnosticsTabBattery}">
+        <DockPanel DataContext="{Binding Battery}" x:DataType="vm:BatteryReportViewModel">
+          <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,12">
+            <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding !IsLoading}" />
+            <Button Content="{x:Static res:Strings.BatteryReportSave}" Click="OnSaveBatteryReport" IsEnabled="{Binding ShowReport}" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.BatteryReportLoading}" />
+          </WrapPanel>
+          <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" Margin="0,0,0,12" />
+          <Border DockPanel.Dock="Top" Classes="card" IsVisible="{Binding HasSavedMessage}" Margin="0,0,0,12">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                <Button Content="{x:Static res:Strings.BatteryReportOpen}" Command="{Binding OpenSavedCommand}" />
+                <Button Content="{x:Static res:Strings.BatteryReportDismiss}" Command="{Binding DismissSavedCommand}" />
+              </StackPanel>
+              <TextBlock VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding SavedMessage}" />
+            </DockPanel>
+          </Border>
+
+          <ScrollViewer IsVisible="{Binding ShowReport}">
+            <StackPanel Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
+              <!-- Verdict: one sentence for people who don't want numbers. -->
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <StackPanel Orientation="Horizontal" Spacing="10">
+                    <Ellipse Classes="status" Classes.ok="{Binding IsGood}" Classes.attention="{Binding IsWorn}" Classes.error="{Binding IsReplace}"
+                             Width="12" Height="12" VerticalAlignment="Center" />
+                    <TextBlock Classes="title" Text="{Binding VerdictText}" />
+                  </StackPanel>
+                  <TextBlock TextWrapping="Wrap" Text="{Binding VerdictExplanation}" />
+                </StackPanel>
+              </Border>
+
+              <!-- Condition -->
+              <StackPanel Spacing="8">
+                <TextBlock Classes="headline" Text="{x:Static res:Strings.BatteryReportCondition}" />
+                <Border Classes="card">
+                  <Grid Classes="fields" ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.BatteryFieldHealthPercent}" IsVisible="{Binding HasHealth}" />
+                    <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding HealthText}" IsVisible="{Binding HasHealth}" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:Strings.BatteryReportCapacityLabel}" IsVisible="{Binding HasCapacity}" />
+                    <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CapacityText}" IsVisible="{Binding HasCapacity}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:Strings.BatteryFieldCycles}" />
+                    <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding CyclesText}" IsVisible="{Binding HasCycles}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding !HasCycles}"
+                               Text="{x:Static res:Strings.BatteryReportCyclesUnavailable}" />
+                    <TextBlock Grid.Row="3" Text="{x:Static res:Strings.BatteryFieldFirstUse}" IsVisible="{Binding HasFirstUse}" />
+                    <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding FirstUseText}" IsVisible="{Binding HasFirstUse}" />
+                    <TextBlock Grid.Row="4" Text="{x:Static res:Strings.BatteryFieldCondition}" />
+                    <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding ConditionText}" />
+                    <TextBlock Grid.Row="5" Text="{x:Static res:Strings.BatteryFieldTechnology}" />
+                    <SelectableTextBlock Grid.Row="5" Grid.Column="1" Text="{Binding TechnologyText}" />
+                  </Grid>
+                </Border>
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.BatteryReportEstimateNote}" />
+              </StackPanel>
+
+              <!-- Now (refreshes every 2 s while the tab is shown) -->
+              <StackPanel Spacing="8" IsVisible="{Binding HasLive}">
+                <TextBlock Classes="headline" Text="{x:Static res:Strings.BatteryReportNow}" />
+                <Border Classes="card">
+                  <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Classes="title" Text="{Binding LevelText}" />
+                      <TextBlock Grid.Column="1" Classes="secondary" VerticalAlignment="Center" Text="{Binding StatusText}" />
+                    </Grid>
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding LevelPercent}" />
+                    <Grid Classes="fields" ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                      <TextBlock Grid.Row="0" Text="{x:Static res:Strings.BatteryReportCurrent}" IsVisible="{Binding HasCurrent}" />
+                      <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding CurrentText}" IsVisible="{Binding HasCurrent}" />
+                      <TextBlock Grid.Row="1" Text="{x:Static res:Strings.BatteryReportPower}" IsVisible="{Binding HasPower}" />
+                      <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding PowerText}" IsVisible="{Binding HasPower}" />
+                      <TextBlock Grid.Row="2" Text="{x:Static res:Strings.BatteryFieldVoltage}" />
+                      <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding VoltageText}" />
+                      <TextBlock Grid.Row="3" Text="{x:Static res:Strings.BatteryFieldTemperature}" />
+                      <StackPanel Grid.Row="3" Grid.Column="1" Spacing="2">
+                        <SelectableTextBlock Text="{Binding TemperatureText}" />
+                        <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding IsHot}" Text="{x:Static res:Strings.BatteryReportHot}" />
+                      </StackPanel>
+                      <TextBlock Grid.Row="4" Text="{x:Static res:Strings.BatteryFieldPower}" />
+                      <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding ChargerText}" />
+                    </Grid>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+
+              <!-- Since the last full charge -->
+              <StackPanel Spacing="8">
+                <TextBlock Classes="headline" Text="{x:Static res:Strings.BatteryReportSinceCharge}" />
+                <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding !HasUsage}" Text="{x:Static res:Strings.BatteryReportUsageUnavailable}" />
+                <Border Classes="card" IsVisible="{Binding HasUsage}">
+                  <StackPanel Spacing="16">
+                    <Grid Classes="fields" ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto">
+                      <TextBlock Grid.Row="0" Text="{x:Static res:Strings.BatteryReportOnBattery}" />
+                      <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding OnBatteryText}" />
+                      <TextBlock Grid.Row="1" Text="{x:Static res:Strings.BatteryReportScreenOn}" />
+                      <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ScreenOnText}" />
+                      <TextBlock Grid.Row="2" Text="{x:Static res:Strings.BatteryReportDischarge}" />
+                      <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding DischargeText}" />
+                    </Grid>
+                    <StackPanel Spacing="8" IsVisible="{Binding HasConsumers}">
+                      <TextBlock FontWeight="Medium" Text="{x:Static res:Strings.BatteryReportConsumers}" />
+                      <ItemsControl ItemsSource="{Binding Consumers}">
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate DataType="vm:BatteryConsumerViewModel">
+                            <Grid ColumnDefinitions="220,*,Auto" Margin="0,4">
+                              <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                              <ProgressBar Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding Bar}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                              <TextBlock Grid.Column="2" Classes="secondary" MinWidth="130" TextAlignment="Right" Text="{Binding ShareText}" />
+                            </Grid>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.BatteryReportConsumersNote}" />
+                    </StackPanel>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </TabItem>
+      <!-- Storage: speed test (companion) and wear (where the kernel lets us read it) -->
+      <TabItem Header="{x:Static res:Strings.DiagnosticsTabStorage}">
+        <ScrollViewer DataContext="{Binding Hardware}" x:DataType="vm:HardwareDiagnosticsViewModel">
+          <StackPanel Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.StorageSpeedTitle}" />
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.StorageSpeedHint}" />
+                  <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{Binding SpeedUnavailableText}"
+                             IsVisible="{Binding SpeedUnavailableText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Classes="accent" Content="{x:Static res:Strings.StorageSpeedStart}" Command="{Binding RunSpeedTestCommand}" />
+                    <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.StorageSpeedRunning}" IsVisible="{Binding IsTesting}" />
+                  </StackPanel>
+                  <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsTesting}" />
+                  <Grid Classes="fields" ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto" IsVisible="{Binding HasSpeed}">
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.StorageSpeedWrite}" />
+                    <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding WriteText}" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:Strings.StorageSpeedRead}" />
+                    <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ReadText}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:Strings.StorageSpeedClassLabel}" IsVisible="{Binding HasStorageClass}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Text="{Binding StorageClassText}" IsVisible="{Binding HasStorageClass}" />
+                  </Grid>
+                  <ContentControl Content="{Binding SpeedError}" IsVisible="{Binding HasSpeedError}" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.StorageHealthTitle}" />
+              <Border Classes="card">
+                <Grid Classes="fields" ColumnDefinitions="220,*" RowDefinitions="Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="{x:Static res:Strings.StorageKindLabel}" />
+                  <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StorageKindText}" />
+                  <TextBlock Grid.Row="1" Text="{x:Static res:Strings.StorageWearLabel}" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Text="{Binding WearText}" IsVisible="{Binding HasWear}"
+                             Classes.problem="{Binding IsWearWarning}" />
+                  <TextBlock Grid.Row="1" Grid.Column="1" Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.StorageWearUnavailable}"
+                             IsVisible="{Binding WearUnavailable}" />
+                </Grid>
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Power: live current, temperatures, throttling (refreshes every 2 s while shown) -->
+      <TabItem Header="{x:Static res:Strings.DiagnosticsTabCharging}">
+        <ScrollViewer DataContext="{Binding Hardware}" x:DataType="vm:HardwareDiagnosticsViewModel">
+          <StackPanel Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
+            <TextBlock Classes="secondary" Text="{x:Static res:Strings.PowerLoading}" IsVisible="{Binding !HasLive}" />
+            <StackPanel Spacing="8" IsVisible="{Binding HasLive}">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.PowerNowTitle}" />
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                <Grid Classes="fields" ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="{x:Static res:Strings.PowerStateLabel}" />
+                  <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding PowerStateText}" />
+                  <TextBlock Grid.Row="5" Text="{x:Static res:Strings.ChargingSourceLabel}" />
+                  <TextBlock Grid.Row="5" Grid.Column="1" TextWrapping="Wrap" Text="{Binding SourceText}" />
+                  <TextBlock Grid.Row="6" Text="{x:Static res:Strings.UsbRoleLabel}" IsVisible="{Binding HasUsbRole}" />
+                  <TextBlock Grid.Row="6" Grid.Column="1" TextWrapping="Wrap" Text="{Binding UsbRoleText}" IsVisible="{Binding HasUsbRole}" />
+                  <TextBlock Grid.Row="7" Text="{x:Static res:Strings.UsbModeLabel}" IsVisible="{Binding HasUsbMode}" />
+                  <TextBlock Grid.Row="7" Grid.Column="1" TextWrapping="Wrap" Text="{Binding UsbModeText}" IsVisible="{Binding HasUsbMode}" />
+                  <TextBlock Grid.Row="8" Text="{x:Static res:Strings.FastChargingLabel}" IsVisible="{Binding HasFastCharging}" />
+                  <TextBlock Grid.Row="8" Grid.Column="1" TextWrapping="Wrap" Text="{Binding FastChargingText}" IsVisible="{Binding HasFastCharging}" />
+                  <TextBlock Grid.Row="1" Text="{x:Static res:Strings.BatteryReportCurrent}" />
+                  <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding CurrentText}" />
+                  <TextBlock Grid.Row="2" Text="{x:Static res:Strings.PowerVoltageLabel}" />
+                  <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding VoltageText}" />
+                  <TextBlock Grid.Row="3" Text="{x:Static res:Strings.PowerWattsLabel}" />
+                  <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding WattsText}" />
+                  <TextBlock Grid.Row="4" Text="{x:Static res:Strings.PowerChargerLabel}" IsVisible="{Binding HasCharger}" />
+                  <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding ChargerText}" IsVisible="{Binding HasCharger}" />
+                </Grid>
+                <TextBlock TextWrapping="Wrap" Text="{Binding ChargingAdvice}" IsVisible="{Binding HasChargingAdvice}" FontWeight="SemiBold" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- Accessories (loaded once per visit, refresh on demand) -->
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="headline" Text="{x:Static res:Strings.AccessoriesTitle}" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding ReloadAccessoriesCommand}" IsEnabled="{Binding !IsLoadingAccessories}" />
+              </Grid>
+              <TextBlock Classes="secondary" Text="{x:Static res:Strings.AccessoriesLoading}" IsVisible="{Binding IsLoadingAccessories}" />
+              <ContentControl Content="{Binding AccessoriesError}" IsVisible="{Binding HasAccessoriesError}" />
+              <Border Classes="card" IsVisible="{Binding HasAccessories}">
+                <StackPanel Spacing="12">
+                  <Grid Classes="fields" ColumnDefinitions="220,*" RowDefinitions="Auto,Auto,Auto">
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.HardwareBluetooth}" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" TextWrapping="Wrap" Text="{Binding BluetoothText}" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:Strings.WiredLabel}" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Text="{Binding WiredText}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:Strings.UsbDevicesLabel}" IsVisible="{Binding HasUsbDevices}" />
+                    <SelectableTextBlock Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Text="{Binding UsbDevicesText}" IsVisible="{Binding HasUsbDevices}" />
+                  </Grid>
+                  <ItemsControl ItemsSource="{Binding PairedDevices}" IsVisible="{Binding HasPaired}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate DataType="vm:PairedDeviceViewModel">
+                        <Grid ColumnDefinitions="28,*,Auto,Auto" ColumnSpacing="8" Margin="0,3">
+                          <TextBlock Text="{Binding Icon}" />
+                          <SelectableTextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Grid.Column="2" Classes="secondary" Text="{Binding Kind}" />
+                          <TextBlock Grid.Column="3" Classes="caption" Text="{x:Static res:Strings.BluetoothActive}" IsVisible="{Binding Active}" VerticalAlignment="Center" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <StackPanel Spacing="8" IsVisible="{Binding HasThermal}">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.PowerThermalTitle}" />
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock TextWrapping="Wrap" Text="{Binding ThrottleText}" Classes.problem="{Binding IsThrottling}" />
+                  <ItemsControl ItemsSource="{Binding Temperatures}" IsVisible="{Binding HasTemperatures}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate DataType="vm:TemperatureRowViewModel">
+                        <Grid ColumnDefinitions="220,*,Auto" Margin="0,3">
+                          <TextBlock Text="{Binding Label}" />
+                          <TextBlock Grid.Column="1" Classes="caption" Text="{Binding Name}" VerticalAlignment="Center" />
+                          <TextBlock Grid.Column="2" Text="{Binding Value}" Classes.problem="{Binding IsHot}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.PowerThermalNote}" />
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Hardware check: what the device says it has -->
+      <TabItem Header="{x:Static res:Strings.DiagnosticsTabHardware}">
+        <DockPanel DataContext="{Binding Hardware}" x:DataType="vm:HardwareDiagnosticsViewModel">
+          <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,12">
+            <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding ReloadHardwareCommand}" IsEnabled="{Binding !IsLoadingHardware}" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" IsVisible="{Binding IsLoadingHardware}" Text="{x:Static res:Strings.HardwareLoading}" />
+          </WrapPanel>
+          <ContentControl DockPanel.Dock="Top" Content="{Binding HardwareError}" IsVisible="{Binding HasHardwareError}" Margin="0,0,0,12" />
+          <ScrollViewer IsVisible="{Binding HasHardware}">
+            <StackPanel Spacing="20" MaxWidth="820" HorizontalAlignment="Left">
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.HardwareNote}" />
+              <ItemsControl ItemsSource="{Binding HardwareGroups}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="20" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="vm:HardwareGroupViewModel">
+                    <StackPanel Spacing="8">
+                      <TextBlock Classes="headline" Text="{Binding Title}" />
+                      <Border Classes="card">
+                        <ItemsControl ItemsSource="{Binding Rows}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="vm:HardwareRowViewModel">
+                              <Grid ColumnDefinitions="28,220,*" Margin="0,3">
+                                <TextBlock Text="{Binding Mark}" Classes.secondary="{Binding !IsPresent}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Label}" Classes.secondary="{Binding !IsPresent}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Value}" Classes.secondary="{Binding !IsPresent}" TextWrapping="Wrap" />
+                              </Grid>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </Border>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </TabItem>
+
+      <!-- Device details (expert mode): everything the shell can read. -->
+      <TabItem Header="{x:Static res:Strings.DiagnosticsTabDetails}" IsVisible="{Binding ShowDetailsTab}">
+        <DockPanel DataContext="{Binding Dump}" x:DataType="vm:DeviceDumpViewModel">
+          <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,12">
+            <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" />
+            <ComboBox ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}" MinWidth="200"
+                      AutomationProperties.Name="{x:Static res:Strings.DumpSection}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate DataType="vm:DumpSectionChoice">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.DumpSearch}" MinWidth="240"
+                     AutomationProperties.Name="{x:Static res:Strings.DumpSearch}" />
+            <CheckBox Content="{x:Static res:Strings.DumpHidePersonal}" IsChecked="{Binding HidePersonal}" />
+            <Button Content="{x:Static res:Strings.DumpExport}" Click="OnExportDump" IsEnabled="{Binding HasEntries}" />
+            <TextBlock Classes="caption" VerticalAlignment="Center" Text="{Binding CountText}" IsVisible="{Binding HasEntries}" />
+            <TextBlock Classes="caption" VerticalAlignment="Center" Text="{x:Static res:Strings.LogCopyHint}" />
+          </WrapPanel>
+          <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" Margin="0,0,0,12" />
+          <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.DumpLoading}" />
+          <Border Classes="card" Padding="0">
+            <ListBox x:Name="DumpList" Classes="log" ItemsSource="{Binding Visible}" Background="Transparent"
+                     SelectionMode="Multiple" KeyDown="OnDumpKeyDown">
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem" x:DataType="vm:DumpRowViewModel">
+                  <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+                </Style>
+              </ListBox.Styles>
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="vm:DumpRowViewModel">
+                  <Grid ColumnDefinitions="380,*,Auto" Margin="0,2">
+                    <TextBlock Classes="mono" Text="{Binding Key}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Key}" Margin="0,0,16,0" />
+                    <TextBlock Grid.Column="1" Classes="mono" Text="{Binding Value}" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="2" Classes="caption" Text="{Binding Section}" IsVisible="{Binding HasSection}" Margin="16,0,0,0" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>

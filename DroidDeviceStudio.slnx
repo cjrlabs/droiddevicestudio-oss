@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/DroidDeviceStudio.App/DroidDeviceStudio.App.csproj" />
+    <Project Path="src/DroidDeviceStudio.Core/DroidDeviceStudio.Core.csproj" />
+    <Project Path="src/DroidDeviceStudio.Adb/DroidDeviceStudio.Adb.csproj" />
+    <Project Path="src/DroidDeviceStudio.Device/DroidDeviceStudio.Device.csproj" />
+    <Project Path="src/DroidDeviceStudio.Backup/DroidDeviceStudio.Backup.csproj" />
+    <Project Path="src/DroidDeviceStudio.Api/DroidDeviceStudio.Api.csproj" />
+    <Project Path="src/DroidDeviceStudio.Mtp/DroidDeviceStudio.Mtp.csproj" />
+  </Folder>
+  <Folder Name="/spikes/">
+    <Project Path="spikes/AdbSpike/AdbSpike.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DroidDeviceStudio.Core.Tests/DroidDeviceStudio.Core.Tests.csproj" />
+    <Project Path="tests/DroidDeviceStudio.Adb.Tests/DroidDeviceStudio.Adb.Tests.csproj" />
+    <Project Path="tests/DroidDeviceStudio.Device.Tests/DroidDeviceStudio.Device.Tests.csproj" />
+    <Project Path="tests/DroidDeviceStudio.Backup.Tests/DroidDeviceStudio.Backup.Tests.csproj" />
+  </Folder>
+</Solution>

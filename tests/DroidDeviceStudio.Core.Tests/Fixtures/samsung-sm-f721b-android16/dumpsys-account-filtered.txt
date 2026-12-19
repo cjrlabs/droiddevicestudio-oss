@@ -1,0 +1,7 @@
+User UserInfo{0:Owner:4c13}:
+  Accounts: 5
+    Account {type=com.google}
+    Account {type=com.google}
+    Account {type=com.google}
+    Account {type=com.osp.app.signin}
+    Account {type=com.samsung.android.mobileservice}

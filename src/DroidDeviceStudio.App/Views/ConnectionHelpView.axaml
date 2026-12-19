@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.ConnectionHelpView"
+             x:DataType="vm:DevicesViewModel">
+  <!-- USB debugging assistant: what to do on the phone, in order. Driver problems come first,
+       because then nothing on the phone helps. -->
+  <StackPanel Spacing="12">
+    <ItemsControl ItemsSource="{Binding DriverIssues}" IsVisible="{Binding HasDriverIssues}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Spacing="12" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate DataType="vm:DriverIssueViewModel">
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Ellipse Classes="status attention" VerticalAlignment="Center" />
+                <TextBlock Classes="headline" Text="{Binding Title}" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Text="{Binding Text}" />
+              <!-- Samsung: the app installs the driver itself; ADB interface without its GUID: Windows' driver is repaired; others: the manufacturer's page. -->
+              <TextBlock Classes="secondary" Text="{Binding InstallText}" IsVisible="{Binding ShowInstallButton}" />
+              <StackPanel Spacing="6" IsVisible="{Binding IsBusy}">
+                <ProgressBar Maximum="1" Value="{Binding Progress}" IsIndeterminate="{Binding !ShowDownloadProgress}" />
+                <TextBlock Classes="caption" Text="{Binding StatusText}" />
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsInstalled}">
+                <Ellipse Classes="status ok" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+              </StackPanel>
+              <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Classes="accent" Content="{Binding InstallButtonText}"
+                        Command="{Binding InstallCommand}" IsVisible="{Binding ShowInstallButton}" />
+                <Button Classes="accent" Content="{x:Static res:Strings.DriverOpenPage}"
+                        Command="{Binding OpenPageCommand}" IsVisible="{Binding !CanInstall}" />
+                <Button Content="{x:Static res:Strings.DriverOpenPage}"
+                        Command="{Binding OpenPageCommand}" IsVisible="{Binding CanInstall}" IsEnabled="{Binding !IsBusy}" />
+              </StackPanel>
+              <views:DetailsDisclosure Text="{Binding Details}" />
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <Border Classes="card">
+      <StackPanel Spacing="14">
+        <TextBlock Classes="headline" Text="{x:Static res:Strings.HelpTitle}" />
+        <Grid ColumnDefinitions="28,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+          <TextBlock Grid.Row="0" Classes="secondary" Text="1" />
+          <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2">
+            <TextBlock Text="{x:Static res:Strings.HelpStep1}" />
+            <TextBlock Classes="caption" Text="{x:Static res:Strings.HelpStep1Detail}" />
+          </StackPanel>
+          <TextBlock Grid.Row="1" Classes="secondary" Text="2" />
+          <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2">
+            <TextBlock Text="{x:Static res:Strings.HelpStep2}" />
+            <TextBlock Classes="caption" Text="{x:Static res:Strings.HelpStep2Detail}" />
+          </StackPanel>
+          <TextBlock Grid.Row="2" Classes="secondary" Text="3" />
+          <StackPanel Grid.Row="2" Grid.Column="1" Spacing="2">
+            <TextBlock Text="{x:Static res:Strings.HelpStep3}" />
+            <TextBlock Classes="caption" Text="{x:Static res:Strings.HelpStep3Detail}" />
+          </StackPanel>
+        </Grid>
+        <TextBlock Classes="caption" Text="{x:Static res:Strings.HelpSamsungAutoBlocker}" />
+        <TextBlock Classes="caption" Text="{x:Static res:Strings.HelpCable}" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

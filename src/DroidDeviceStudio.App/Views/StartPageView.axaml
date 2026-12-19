@@ -1,0 +1,115 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.StartPageView"
+             x:DataType="vm:StartPageViewModel">
+  <!-- Task-based entry points: the common paths first, every tile names its outcome. -->
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="920" HorizontalAlignment="Left" Spacing="6">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.StartTitle}" />
+      <TextBlock Classes="secondary" Text="{x:Static res:Strings.StartSubtitle}" Margin="0,0,0,22" />
+
+      <!-- After a crash of this app: nothing is sent unless the user sends it. -->
+      <Border Classes="card" Margin="0,0,0,16" DataContext="{Binding CrashNotice}" x:DataType="vm:CrashNoticeViewModel" IsVisible="{Binding IsVisible}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" TextWrapping="Wrap" Text="{x:Static res:Strings.CrashNoticeTitle}" />
+          <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.CrashNoticeText}" />
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.CrashNoticeSendHint}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="accent" Content="{x:Static res:Strings.CrashNoticeSend}" Command="{Binding SendCommand}" />
+            <Button Content="{x:Static res:Strings.CrashNoticeView}" Command="{Binding ViewCommand}" />
+            <Button Content="{x:Static res:Strings.CrashNoticeDiscard}" Command="{Binding DiscardCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <UniformGrid Columns="2" ColumnSpacing="12" RowSpacing="12">
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Device}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconDevice}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskDeviceInfo}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskDeviceInfoDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Apps}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconApps}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskApps}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskAppsDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Media}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconPhotos}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskMedia}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskMediaDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Contacts}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconContacts}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskContacts}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskContactsDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Messages}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconMessages}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskMessages}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskMessagesDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Backup}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconBackup}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskBackup}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskBackupDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Transfer}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconTransfer}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskTransfer}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskTransferDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Files}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconContent}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskFiles}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskFilesDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Storage}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconStorage}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskStorage}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskStorageDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Location}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconLocation}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskLocation}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskLocationDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Diagnostics}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconDiagnostics}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskDiagnostics}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskDiagnosticsDescription}" />
+          </Grid>
+        </Button>
+      </UniformGrid>
+
+      <!-- Until a device is connected and allowed, the way there is the most useful thing on this page. -->
+      <StackPanel Spacing="8" Margin="0,28,0,0" IsVisible="{Binding !Devices.HasDevices}">
+        <TextBlock Classes="title" Text="{x:Static res:Strings.HelpConnectTitle}" />
+        <views:ConnectionHelpView DataContext="{Binding Devices}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

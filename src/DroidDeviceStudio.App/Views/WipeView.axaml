@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             x:Class="DroidDeviceStudio.App.Views.WipeView"
+             x:DataType="vm:WipeViewModel"
+             Background="{DynamicResource WindowBrush}">
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="720" HorizontalAlignment="Left" Spacing="20">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.WipeTitle}" />
+          <TextBlock Classes="secondary" Text="{Binding DeviceTitle}" />
+        </StackPanel>
+        <Button Grid.Column="1" VerticalAlignment="Top" Content="{x:Static res:Strings.ActionClose}" Command="{Binding CloseCommand}" />
+      </Grid>
+
+      <!-- What gets lost. -->
+      <Border Classes="card" IsVisible="{Binding !IsStarted}">
+        <StackPanel Spacing="12">
+          <TextBlock TextWrapping="Wrap" Text="{Binding ConsequencesText}" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.WipeBackupHint}" />
+          <Button HorizontalAlignment="Left" Content="{x:Static res:Strings.WipeOpenBackup}" Command="{Binding OpenBackupCommand}" />
+        </StackPanel>
+      </Border>
+
+      <!-- The account lock after the reset (FRP). -->
+      <TextBlock Classes="secondary" IsVisible="{Binding IsChecking}" Text="{x:Static res:Strings.WipeChecking}" />
+      <Border Classes="card" IsVisible="{Binding HasAccountLock}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.WipeAccountTitle}" />
+          <TextBlock TextWrapping="Wrap" Text="{Binding AccountText}" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.WipeAccountAdvice}" />
+        </StackPanel>
+      </Border>
+      <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding HasNoAccountLock}" Text="{x:Static res:Strings.WipeNoAccount}" />
+
+      <!-- Confirmation: the device name, typed. -->
+      <StackPanel Spacing="8" IsVisible="{Binding CanEnterConfirmation}">
+        <TextBlock TextWrapping="Wrap" Text="{Binding ConfirmLabel}" />
+        <TextBox Width="320" HorizontalAlignment="Left" Text="{Binding ConfirmText}"
+                 AutomationProperties.Name="{Binding ConfirmLabel}" />
+        <TextBlock Classes="secondary" TextWrapping="Wrap" Margin="0,4,0,0" Text="{x:Static res:Strings.WipeProtectHint}" />
+        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+          <Button Classes="accent destructive" Content="{x:Static res:Strings.WipeNow}" Command="{Binding WipeCommand}" />
+          <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CloseCommand}" />
+        </StackPanel>
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsWiping}">
+        <ProgressBar IsIndeterminate="True" Width="80" VerticalAlignment="Center" />
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.WipeWorking}" />
+      </StackPanel>
+      <TextBlock TextWrapping="Wrap" IsVisible="{Binding IsWiping}" Text="{x:Static res:Strings.WipeProtectWaiting}" />
+
+      <Border Classes="card" IsVisible="{Binding IsStarted}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.WipeStartedTitle}" />
+          <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.WipeStarted}" />
+        </StackPanel>
+      </Border>
+
+      <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+
+      <!-- Android refused (or no companion): the phone's own reset screen, confirmed on the phone. -->
+      <Border Classes="card" IsVisible="{Binding IsRefused}">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.WipeRefusedTitle}" />
+          <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.WipeRefused}" />
+          <Button HorizontalAlignment="Left" Classes="accent" Content="{x:Static res:Strings.WipeOpenSettings}" Command="{Binding OpenResetSettingsCommand}" />
+          <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasSettingsHint}" Text="{Binding SettingsHint}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Always possible: do it on the phone. -->
+      <StackPanel Spacing="8" IsVisible="{Binding IsReady}">
+        <TextBlock Classes="headline" Text="{x:Static res:Strings.WipeOnPhoneTitle}" />
+        <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.WipeOnPhone}" />
+        <Button HorizontalAlignment="Left" Content="{x:Static res:Strings.WipeOpenSettings}" Command="{Binding OpenResetSettingsCommand}" />
+        <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasSettingsHint}" Text="{Binding SettingsHint}" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Device info providers: generic fallback plus vendor providers (Samsung, Google, ...). -->
+  <PropertyGroup>
+    <!-- LibraryImport (user32 for the mirror window) generates unsafe marshalling code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DroidDeviceStudio.Device.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDeviceStudio.Core\DroidDeviceStudio.Core.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Adb\DroidDeviceStudio.Adb.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Backup\DroidDeviceStudio.Backup.csproj" />
+  </ItemGroup>
+</Project>

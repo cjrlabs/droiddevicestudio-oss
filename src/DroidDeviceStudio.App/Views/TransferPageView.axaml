@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             x:Class="DroidDeviceStudio.App.Views.TransferPageView"
+             x:DataType="vm:TransferPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="CheckBox.part">
+      <Setter Property="VerticalAlignment" Value="Top" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="Margin" Value="28,-4,0,6" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" Spacing="16" MaxWidth="820" HorizontalAlignment="Left">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavTransfer}" />
+        <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.TransferSubtitle}" />
+      </StackPanel>
+
+      <!-- Which phones -->
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="12" IsEnabled="{Binding IsIdle}">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.TransferFrom}" />
+              <ComboBox ItemsSource="{Binding ReadyDevices}" SelectedItem="{Binding Source}" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="{x:Static res:Strings.TransferFrom}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate DataType="vm:DeviceItemViewModel">
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <Button Grid.Column="1" VerticalAlignment="Bottom" Content="{x:Static res:Strings.TransferSwap}" Command="{Binding SwapCommand}" />
+            <StackPanel Grid.Column="2" Spacing="4">
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.TransferTo}" />
+              <ComboBox ItemsSource="{Binding ReadyDevices}" SelectedItem="{Binding Target}" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="{x:Static res:Strings.TransferTo}">
+                <ComboBox.ItemTemplate>
+                  <DataTemplate DataType="vm:DeviceItemViewModel">
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                  </DataTemplate>
+                </ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+          <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding HasDeviceHint}" Text="{Binding DeviceHint}" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="{x:Static res:Strings.TransferCheck}" Command="{Binding CheckCommand}" IsEnabled="{Binding CanCheck}" />
+            <ProgressBar Width="120" IsIndeterminate="True" VerticalAlignment="Center" IsVisible="{Binding IsChecking}" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" IsVisible="{Binding IsChecking}" Text="{x:Static res:Strings.TransferChecking}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- What -->
+      <Border Classes="card" IsVisible="{Binding HasPlan}">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.TransferWhatTitle}" />
+          <StackPanel Spacing="4" IsEnabled="{Binding IsIdle}">
+            <CheckBox Classes="part" Content="{Binding MediaText}" IsChecked="{Binding IncludeMedia}" />
+            <CheckBox Classes="part" Content="{Binding OtherText}" IsChecked="{Binding IncludeOtherFiles}" />
+            <TextBlock Classes="caption hint" Text="{x:Static res:Strings.BackupPartOtherFilesHint}" />
+            <TextBlock Classes="caption hint" IsVisible="{Binding HasExisting}" Text="{Binding ExistingText}" />
+            <CheckBox Classes="part" Content="{Binding AppsText}" IsChecked="{Binding IncludeApps}" />
+            <TextBlock Classes="caption hint" Text="{x:Static res:Strings.TransferAppsHint}" />
+            <CheckBox Classes="part" Content="{x:Static res:Strings.TransferContacts}" IsChecked="{Binding IncludeContacts}" IsEnabled="{Binding CanTransferContacts}" />
+            <TextBlock Classes="caption hint" Text="{x:Static res:Strings.TransferContactsHint}" IsVisible="{Binding CanTransferContacts}" />
+            <TextBlock Classes="caption hint" Text="{x:Static res:Strings.BackupContactsUnavailable}" IsVisible="{Binding ShowContactsUnavailable}" />
+            <CheckBox Classes="part" Content="{x:Static res:Strings.BackupPartMessagesAndCalls}" IsChecked="{Binding IncludeMessages}" />
+            <TextBlock Classes="caption hint" Text="{x:Static res:Strings.TransferMessagesHint}" />
+          </StackPanel>
+          <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource ErrorBrush}" IsVisible="{Binding HasSpaceProblem}" Text="{Binding SpaceProblem}" />
+          <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding IsIdle}">
+            <Button Classes="accent" Content="{x:Static res:Strings.TransferStart}" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding StartHint}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Running -->
+      <Border Classes="card" IsVisible="{Binding IsRunning}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{Binding StageText}" />
+          <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressPercent}" IsIndeterminate="{Binding IsIndeterminate}" />
+          <TextBlock Classes="secondary" Text="{Binding ProgressText}" TextTrimming="CharacterEllipsis" />
+          <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelCommand}" HorizontalAlignment="Left" />
+        </StackPanel>
+      </Border>
+
+      <!-- Result -->
+      <Border Classes="card" IsVisible="{Binding HasResult}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{Binding ResultTitle}" />
+          <ItemsControl ItemsSource="{Binding ResultLines}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock TextWrapping="Wrap" Margin="0,2" Text="{Binding}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Content="{x:Static res:Strings.BackupDismiss}" Command="{Binding DismissResultCommand}" HorizontalAlignment="Left" />
+        </StackPanel>
+      </Border>
+      <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

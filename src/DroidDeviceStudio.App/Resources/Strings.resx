@@ -1,0 +1,1403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AccessibleDeviceFormat" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="AccessoriesFailed" xml:space="preserve"><value>The accessories couldn't be read.</value></data>
+  <data name="AccessoriesLoading" xml:space="preserve"><value>Reading accessories …</value></data>
+  <data name="AccessoriesTitle" xml:space="preserve"><value>Accessories</value></data>
+  <data name="ActionBootloader" xml:space="preserve"><value>Restart to bootloader</value></data>
+  <data name="ActionCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ActionClose" xml:space="preserve"><value>Close</value></data>
+  <data name="ActionDownloadMode" xml:space="preserve"><value>Restart to download mode</value></data>
+  <data name="ActionPowerOff" xml:space="preserve"><value>Power off</value></data>
+  <data name="ActionRecovery" xml:space="preserve"><value>Restart to recovery</value></data>
+  <data name="ActionRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="ActionRestart" xml:space="preserve"><value>Restart</value></data>
+  <data name="ActionTryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="AndroidVersionLongFormat" xml:space="preserve"><value>{0} (API level {1})</value></data>
+  <data name="AndroidVersionShortFormat" xml:space="preserve"><value>Android {0}</value></data>
+  <data name="AndroidVersionWirelessFormat" xml:space="preserve"><value>Android {0} · Wi-Fi</value></data>
+  <data name="AppActionDisable" xml:space="preserve"><value>Disable</value></data>
+  <data name="AppActionEnable" xml:space="preserve"><value>Enable</value></data>
+  <data name="AppActionExport" xml:space="preserve"><value>Save APK …</value></data>
+  <data name="AppActionRemoveSystem" xml:space="preserve"><value>Remove for this user</value></data>
+  <data name="AppActionRestore" xml:space="preserve"><value>Restore</value></data>
+  <data name="AppActionUninstall" xml:space="preserve"><value>Uninstall</value></data>
+  <data name="AppConfirmDisableFormat" xml:space="preserve"><value>“{0}” will be disabled: it disappears from the home screen and stops running until you enable it again. Its data is kept.</value></data>
+  <data name="AppConfirmDisableSystemFormat" xml:space="preserve"><value>“{0}” is part of Android. Features that depend on it can stop working while it’s disabled. You can enable it again here at any time.</value></data>
+  <data name="AppConfirmRemoveSystemFormat" xml:space="preserve"><value>“{0}” is part of Android. It will be removed for this user only: the app stays in the system and comes back after a factory reset. Features that depend on it can stop working.</value></data>
+  <data name="AppConfirmUninstallFormat" xml:space="preserve"><value>“{0}” will be removed from the device, together with its data. This can’t be undone.</value></data>
+  <data name="AppDisabledFormat" xml:space="preserve"><value>“{0}” is disabled.</value></data>
+  <data name="AppDisableFailed" xml:space="preserve"><value>The app couldn’t be disabled.</value></data>
+  <data name="AppDormantExplanation" xml:space="preserve"><value>Android put this app to sleep because it wasn’t used for a while. It wakes up by itself the next time it’s opened.</value></data>
+  <data name="AppEnabledFormat" xml:space="preserve"><value>“{0}” is enabled.</value></data>
+  <data name="AppEnableFailed" xml:space="preserve"><value>The app couldn’t be enabled.</value></data>
+  <data name="AppExportBundleNote" xml:space="preserve"><value>This app consists of several parts and is saved as one APKS file. DroidDevice Studio and SAI can install it again.</value></data>
+  <data name="AppExportedFormat" xml:space="preserve"><value>Saved: {0}</value></data>
+  <data name="AppExportFailed" xml:space="preserve"><value>The app couldn’t be saved.</value></data>
+  <data name="AppExportFileTypeApk" xml:space="preserve"><value>Android app (APK)</value></data>
+  <data name="AppExportFileTypeApks" xml:space="preserve"><value>Android app in parts (APKS)</value></data>
+  <data name="AppExportTitle" xml:space="preserve"><value>Save app</value></data>
+  <data name="AppFieldCache" xml:space="preserve"><value>Cache</value></data>
+  <data name="AppFieldData" xml:space="preserve"><value>Data</value></data>
+  <data name="AppFieldInstalled" xml:space="preserve"><value>Installed on</value></data>
+  <data name="AppFieldKind" xml:space="preserve"><value>Type</value></data>
+  <data name="AppFieldPackage" xml:space="preserve"><value>Package name</value></data>
+  <data name="AppFieldSize" xml:space="preserve"><value>App</value></data>
+  <data name="AppFieldSource" xml:space="preserve"><value>Installed from</value></data>
+  <data name="AppFieldState" xml:space="preserve"><value>Status</value></data>
+  <data name="AppFieldUpdated" xml:space="preserve"><value>Last updated</value></data>
+  <data name="AppFieldVersion" xml:space="preserve"><value>Version</value></data>
+  <data name="AppHintDevicePolicy" xml:space="preserve"><value>A device administrator (for example your employer’s device management) doesn’t allow this.</value></data>
+  <data name="AppHintGone" xml:space="preserve"><value>The app isn’t on the device anymore. Refresh the list.</value></data>
+  <data name="AppHintProtected" xml:space="preserve"><value>Android protects this app; it can’t be disabled or removed.</value></data>
+  <data name="AppInstalledFormat" xml:space="preserve"><value>“{0}” was installed.</value></data>
+  <data name="AppInstallFailed" xml:space="preserve"><value>The app couldn’t be installed.</value></data>
+  <data name="AppInstallHintAndroidTooOld" xml:space="preserve"><value>This app needs a newer Android version than the device has.</value></data>
+  <data name="AppInstallHintAppTooOld" xml:space="preserve"><value>This app was made for a very old Android. For safety, the device’s Android refuses it.</value></data>
+  <data name="AppInstallHintBlocked" xml:space="preserve"><value>The device declined the installation. Look at the device: Play Protect may have asked, or installing over USB is turned off (Xiaomi: Developer options → “Install via USB”).</value></data>
+  <data name="AppInstallHintDowngrade" xml:space="preserve"><value>A newer version of this app is already on the device. To go back to an older version, uninstall the app first; its data will be lost.</value></data>
+  <data name="AppInstallHintInvalidFile" xml:space="preserve"><value>The file is damaged or not a complete app. Download it again.</value></data>
+  <data name="AppInstallHintMissingSplit" xml:space="preserve"><value>This is only part of an app. Install the complete APKS or XAPK file, or all of its APK parts together.</value></data>
+  <data name="AppInstallHintProcessor" xml:space="preserve"><value>This file has no version for the device’s processor. Look for a download for ARM64 (arm64-v8a).</value></data>
+  <data name="AppInstallHintSignature" xml:space="preserve"><value>The installed version comes from another source (for example another store or a modified file). Uninstall it first, then install this file.</value></data>
+  <data name="AppInstallHintStorage" xml:space="preserve"><value>There isn’t enough free storage on the device.</value></data>
+  <data name="AppInstallNotAppFileFormat" xml:space="preserve"><value>“{0}” is not an app file. Supported are APK, APKS and XAPK.</value></data>
+  <data name="AppInstallOneApp" xml:space="preserve"><value>Please install one app at a time: one APK, several parts of the same app, or one APKS or XAPK file.</value></data>
+  <data name="AppKeepData" xml:space="preserve"><value>Keep the app’s data (for a later reinstall)</value></data>
+  <data name="AppKindSystem" xml:space="preserve"><value>System app</value></data>
+  <data name="AppKindUpdatedSystem" xml:space="preserve"><value>System app (updated)</value></data>
+  <data name="AppKindUser" xml:space="preserve"><value>Installed app</value></data>
+  <data name="AppName" xml:space="preserve"><value>DroidDevice Studio</value></data>
+  <data name="AppRemovedExplanation" xml:space="preserve"><value>This system app was removed for this user. It is still on the device and can be restored at any time.</value></data>
+  <data name="AppRemovedFormat" xml:space="preserve"><value>“{0}” was removed.</value></data>
+  <data name="AppRemoveFailed" xml:space="preserve"><value>The app couldn’t be removed.</value></data>
+  <data name="AppRestoredFormat" xml:space="preserve"><value>“{0}” is back.</value></data>
+  <data name="AppRestoreFailed" xml:space="preserve"><value>The app couldn’t be restored.</value></data>
+  <data name="AppsAccessibleFormat" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="AppsCompanionFailed" xml:space="preserve"><value>App names couldn’t be loaded, so the list shows package names.</value></data>
+  <data name="AppsCompanionInstalled" xml:space="preserve"><value>For app names and icons, DroidDevice Studio installed its small helper app “DroidDevice Studio Companion” on the device. It only runs when DroidDevice Studio asks it something.</value></data>
+  <data name="AppsCompanionLoading" xml:space="preserve"><value>Loading app names …</value></data>
+  <data name="AppsCompanionUpdated" xml:space="preserve"><value>The helper app “DroidDevice Studio Companion” on the device was updated.</value></data>
+  <data name="AppsCountFormat" xml:space="preserve"><value>{0} apps</value></data>
+  <data name="AppsDropHere" xml:space="preserve"><value>Drop here to install the app</value></data>
+  <data name="AppsInstall" xml:space="preserve"><value>Install app …</value></data>
+  <data name="AppsInstallDropHint" xml:space="preserve"><value>or drag an APK, APKS or XAPK file onto this page</value></data>
+  <data name="AppsInstallFileType" xml:space="preserve"><value>Android apps (APK, APKS, XAPK)</value></data>
+  <data name="AppsInstallPickerTitle" xml:space="preserve"><value>Choose the app to install</value></data>
+  <data name="AppSizesExplanation" xml:space="preserve"><value>Sizes as last measured by Android, which happens about once a day.</value></data>
+  <data name="AppsLoadFailed" xml:space="preserve"><value>The apps couldn’t be read.</value></data>
+  <data name="AppsLoading" xml:space="preserve"><value>Reading the apps …</value></data>
+  <data name="AppsNamesHint" xml:space="preserve"><value>For now the list shows package names; app names and icons will follow in a later version.</value></data>
+  <data name="AppsNeedDevice" xml:space="preserve"><value>Connect a device and allow USB debugging to see its apps.</value></data>
+  <data name="AppsNoMatch" xml:space="preserve"><value>No app matches your search.</value></data>
+  <data name="AppsNoneUser" xml:space="preserve"><value>No apps installed by you. Everything on this device came with Android.</value></data>
+  <data name="AppsNoneUserExpertHint" xml:space="preserve"><value>Turn on the expert mode in Settings to see the system apps as well.</value></data>
+  <data name="AppsNotInstalledAnymoreFormat" xml:space="preserve"><value>“{0}” is no longer installed on this device.</value></data>
+  <data name="AppSourceGalaxyStore" xml:space="preserve"><value>Galaxy Store</value></data>
+  <data name="AppSourcePlayStore" xml:space="preserve"><value>Google Play Store</value></data>
+  <data name="AppSourcePreinstalled" xml:space="preserve"><value>Preinstalled</value></data>
+  <data name="AppSourceUnknown" xml:space="preserve"><value>Unknown (for example an APK file)</value></data>
+  <data name="AppsSearch" xml:space="preserve"><value>Search apps</value></data>
+  <data name="AppsSelectHint" xml:space="preserve"><value>Select an app to see its details.</value></data>
+  <data name="AppsShowSystem" xml:space="preserve"><value>Show system apps</value></data>
+  <data name="AppsSubtitle" xml:space="preserve"><value>The apps on the selected device.</value></data>
+  <data name="AppsSystemAppHiddenFormat" xml:space="preserve"><value>“{0}” is part of the system and is only listed in expert mode (Settings).</value></data>
+  <data name="AppStateDisabled" xml:space="preserve"><value>Disabled</value></data>
+  <data name="AppStateDormant" xml:space="preserve"><value>Asleep</value></data>
+  <data name="AppStateEnabled" xml:space="preserve"><value>Active</value></data>
+  <data name="AppStateRemoved" xml:space="preserve"><value>Removed</value></data>
+  <data name="AppTransferCopying" xml:space="preserve"><value>Copying the app to the device …</value></data>
+  <data name="AppTransferCopyingData" xml:space="preserve"><value>Copying the game data …</value></data>
+  <data name="AppTransferExporting" xml:space="preserve"><value>Saving the app …</value></data>
+  <data name="AppTransferInstalling" xml:space="preserve"><value>Installing … If the device asks (for example Play Protect), please confirm there.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Backup cancelled</value></data>
+  <data name="BackupCancelledHint" xml:space="preserve"><value>Files copied so far are kept; the next backup continues from there.</value></data>
+  <data name="BackupChangeFolder" xml:space="preserve"><value>Change …</value></data>
+  <data name="BackupChooseSomething" xml:space="preserve"><value>Choose what to back up.</value></data>
+  <data name="BackupContactsUnavailable" xml:space="preserve"><value>Not available in this version: contacts need the companion app.</value></data>
+  <data name="BackupDismiss" xml:space="preserve"><value>OK</value></data>
+  <data name="BackupDone" xml:space="preserve"><value>Backup complete</value></data>
+  <data name="BackupEncrypt" xml:space="preserve"><value>Protect contacts, messages and call log with a password</value></data>
+  <data name="BackupEncryptHint" xml:space="preserve"><value>Without the password they can’t be restored, by anyone. Nobody can reset it, not even we. Photos, files and apps stay readable.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>The backup couldn’t be completed.</value></data>
+  <data name="BackupFolderApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="BackupFolderSdCardFormat" xml:space="preserve"><value>SD card {0}</value></data>
+  <data name="BackupFolderSnapshots" xml:space="preserve"><value>Contacts and messages</value></data>
+  <data name="BackupFolderStorage" xml:space="preserve"><value>Internal storage</value></data>
+  <data name="BackupIncrementalHint" xml:space="preserve"><value>The first backup takes a while. After that only new and changed files are copied; nothing in the backup is deleted because it was removed from the phone.</value></data>
+  <data name="BackupNeedDevice" xml:space="preserve"><value>Connect a device and allow USB debugging to back it up. Existing backups can be restored onto any connected device.</value></data>
+  <data name="BackupNewTitle" xml:space="preserve"><value>New backup</value></data>
+  <data name="BackupNoBackups" xml:space="preserve"><value>There are no backups in this folder yet.</value></data>
+  <data name="BackupOpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="BackupPartApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="BackupPartAppsHint" xml:space="preserve"><value>The installed apps themselves. Their data (chats, game progress, logins) stays on the phone: Android only hands it out with root.</value></data>
+  <data name="BackupPartCalls" xml:space="preserve"><value>Call log</value></data>
+  <data name="BackupPartContacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="BackupPartMedia" xml:space="preserve"><value>Photos &amp; videos</value></data>
+  <data name="BackupPartMessages" xml:space="preserve"><value>Messages</value></data>
+  <data name="BackupPartMessagesAndCalls" xml:space="preserve"><value>Messages &amp; call log</value></data>
+  <data name="BackupPartMessagesHint" xml:space="preserve"><value>SMS and MMS with pictures. Chats of WhatsApp, Signal or RCS stay inside their app.</value></data>
+  <data name="BackupPartOtherFiles" xml:space="preserve"><value>Other files</value></data>
+  <data name="BackupPartOtherFilesHint" xml:space="preserve"><value>Downloads, documents, music, recordings … (everything in the internal storage except app data)</value></data>
+  <data name="BackupPartSdCardFormat" xml:space="preserve"><value>Include the SD card ({0})</value></data>
+  <data name="BackupPartSdCardHint" xml:space="preserve"><value>Photos, videos and other files on the card, as chosen above. They go back only onto the same card.</value></data>
+  <data name="BackupPartSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="BackupPartSettingsHint" xml:space="preserve"><value>Ringtones, volumes, screen timeout, font size, time format … and the names of saved Wi-Fi networks (Android doesn’t hand out their passwords). The wallpaper can’t be read.</value></data>
+  <data name="BackupPassword" xml:space="preserve"><value>Password</value></data>
+  <data name="BackupPasswordMismatch" xml:space="preserve"><value>The passwords don’t match.</value></data>
+  <data name="BackupPasswordNeeded" xml:space="preserve"><value>Enter the password twice, or untick the password protection.</value></data>
+  <data name="BackupPasswordRepeat" xml:space="preserve"><value>Repeat password</value></data>
+  <data name="BackupPasswordTooShortFormat" xml:space="preserve"><value>At least {0} characters.</value></data>
+  <data name="BackupPickFolder" xml:space="preserve"><value>Folder for backups</value></data>
+  <data name="BackupProgressBytesFormat" xml:space="preserve"><value>{0} of {1} · {2}</value></data>
+  <data name="BackupProgressCountFormat" xml:space="preserve"><value>{0} of {1} · {2}</value></data>
+  <data name="BackupResultAppsFailedFormat" xml:space="preserve"><value>{0} apps couldn’t be saved.</value></data>
+  <data name="BackupResultAppsFormat" xml:space="preserve"><value>{0} apps, {1} of them saved now (the others were up to date).</value></data>
+  <data name="BackupResultContactsFormat" xml:space="preserve"><value>{0} contacts saved.</value></data>
+  <data name="BackupResultEncrypted" xml:space="preserve"><value>Contacts, messages and calls are protected by your password.</value></data>
+  <data name="BackupResultFilesFailedFormat" xml:space="preserve"><value>{0} files couldn’t be copied (deleted meanwhile or unreadable).</value></data>
+  <data name="BackupResultFilesFormat" xml:space="preserve"><value>{0} files copied ({1}), {2} were already up to date.</value></data>
+  <data name="BackupResultMessagesFormat" xml:space="preserve"><value>{0} messages and {1} calls saved.</value></data>
+  <data name="BackupResultSettingsFormat" xml:space="preserve"><value>{0} settings and {1} Wi-Fi names saved.</value></data>
+  <data name="BackupResultSkippedFormat" xml:space="preserve"><value>{0}: not saved. {1}</value></data>
+  <data name="BackupSkipCompanion" xml:space="preserve"><value>The companion app isn’t available.</value></data>
+  <data name="BackupSkipDenied" xml:space="preserve"><value>This device doesn’t allow reading it over USB debugging.</value></data>
+  <data name="BackupSkipFailed" xml:space="preserve"><value>Reading failed; the details are in the log.</value></data>
+  <data name="BackupSnapshotTitleFormat" xml:space="preserve"><value>{0} · {1} contacts, {2} messages, {3} calls</value></data>
+  <data name="BackupStageApps" xml:space="preserve"><value>Saving apps …</value></data>
+  <data name="BackupStageContacts" xml:space="preserve"><value>Saving contacts …</value></data>
+  <data name="BackupStageFiles" xml:space="preserve"><value>Copying photos and files …</value></data>
+  <data name="BackupStageMessages" xml:space="preserve"><value>Saving messages and calls …</value></data>
+  <data name="BackupStagePreparing" xml:space="preserve"><value>Preparing …</value></data>
+  <data name="BackupStageSaving" xml:space="preserve"><value>Finishing …</value></data>
+  <data name="BackupStageSettings" xml:space="preserve"><value>Saving settings …</value></data>
+  <data name="BackupStart" xml:space="preserve"><value>Start backup</value></data>
+  <data name="BackupSubtitle" xml:space="preserve"><value>A full copy of the device on this PC. Later backups only copy what’s new.</value></data>
+  <data name="BackupSummaryFormat" xml:space="preserve"><value>Last backup {0} · {1} files ({2}) · {3} apps</value></data>
+  <data name="BackupTarget" xml:space="preserve"><value>Saved in</value></data>
+  <data name="BackupThisDeviceFormat" xml:space="preserve"><value>{0} (this device)</value></data>
+  <data name="BatteryCharging" xml:space="preserve"><value>charging</value></data>
+  <data name="BatteryDischarging" xml:space="preserve"><value>on battery</value></data>
+  <data name="BatteryFieldCondition" xml:space="preserve"><value>Condition</value></data>
+  <data name="BatteryFieldCycles" xml:space="preserve"><value>Charge cycles</value></data>
+  <data name="BatteryFieldFirstUse" xml:space="preserve"><value>In use since</value></data>
+  <data name="BatteryFieldHealthPercent" xml:space="preserve"><value>Remaining capacity</value></data>
+  <data name="BatteryFieldLevel" xml:space="preserve"><value>Charge</value></data>
+  <data name="BatteryFieldPower" xml:space="preserve"><value>Power source</value></data>
+  <data name="BatteryFieldTechnology" xml:space="preserve"><value>Type</value></data>
+  <data name="BatteryFieldTemperature" xml:space="preserve"><value>Temperature</value></data>
+  <data name="BatteryFieldVoltage" xml:space="preserve"><value>Voltage</value></data>
+  <data name="BatteryFull" xml:space="preserve"><value>fully charged</value></data>
+  <data name="BatteryHealthCold" xml:space="preserve"><value>Too cold</value></data>
+  <data name="BatteryHealthDead" xml:space="preserve"><value>Worn out</value></data>
+  <data name="BatteryHealthFailure" xml:space="preserve"><value>Faulty</value></data>
+  <data name="BatteryHealthGood" xml:space="preserve"><value>Good</value></data>
+  <data name="BatteryHealthOverheat" xml:space="preserve"><value>Too hot</value></data>
+  <data name="BatteryHealthOverVoltage" xml:space="preserve"><value>Overvoltage</value></data>
+  <data name="BatteryHealthUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="BatteryLevelFormat" xml:space="preserve"><value>{0} % · {1}</value></data>
+  <data name="BatteryNotCharging" xml:space="preserve"><value>plugged in, not charging</value></data>
+  <data name="BatteryNotPlugged" xml:space="preserve"><value>Not plugged in</value></data>
+  <data name="BatteryPartAmbientDisplay" xml:space="preserve"><value>Always-on display</value></data>
+  <data name="BatteryPartAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="BatteryPartBluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="BatteryPartCamera" xml:space="preserve"><value>Camera</value></data>
+  <data name="BatteryPartCpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="BatteryPartFlashlight" xml:space="preserve"><value>Flashlight</value></data>
+  <data name="BatteryPartGps" xml:space="preserve"><value>Location (GPS)</value></data>
+  <data name="BatteryPartGpu" xml:space="preserve"><value>Graphics</value></data>
+  <data name="BatteryPartIdle" xml:space="preserve"><value>Standby</value></data>
+  <data name="BatteryPartMobile" xml:space="preserve"><value>Mobile network</value></data>
+  <data name="BatteryPartPhone" xml:space="preserve"><value>Phone calls</value></data>
+  <data name="BatteryPartScreen" xml:space="preserve"><value>Screen</value></data>
+  <data name="BatteryPartSensors" xml:space="preserve"><value>Sensors</value></data>
+  <data name="BatteryPartVideo" xml:space="preserve"><value>Video</value></data>
+  <data name="BatteryPartWakelock" xml:space="preserve"><value>Staying awake</value></data>
+  <data name="BatteryPartWifi" xml:space="preserve"><value>Wi-Fi</value></data>
+  <data name="BatteryReportAgeMonthsFormat" xml:space="preserve"><value>{0} months ago</value></data>
+  <data name="BatteryReportAgeYearsFormat" xml:space="preserve"><value>{0} years, {1} months ago</value></data>
+  <data name="BatteryReportCapacityFormat" xml:space="preserve"><value>{0:N0} mAh (estimated by Android)</value></data>
+  <data name="BatteryReportCapacityLabel" xml:space="preserve"><value>Capacity</value></data>
+  <data name="BatteryReportCapacityOfDesignFormat" xml:space="preserve"><value>{0:N0} mAh of {1:N0} mAh when new</value></data>
+  <data name="BatteryReportCelsiusFormat" xml:space="preserve"><value>{0:0.0} °C</value></data>
+  <data name="BatteryReportChargerFormat" xml:space="preserve"><value>{0}, charger offers up to {1:0.0} W</value></data>
+  <data name="BatteryReportChargingFormat" xml:space="preserve"><value>{0:N0} mA flowing in</value></data>
+  <data name="BatteryReportCondition" xml:space="preserve"><value>Condition</value></data>
+  <data name="BatteryReportConsumers" xml:space="preserve"><value>What used the battery</value></data>
+  <data name="BatteryReportConsumersNote" xml:space="preserve"><value>Android's own estimate. Apps include what they used of the screen, processor and network; the parts of the phone show only what no app caused (for example mobile network standby).</value></data>
+  <data name="BatteryReportCreatedWith" xml:space="preserve"><value>Created with DroidDevice Studio. No serial number or IMEI is included.</value></data>
+  <data name="BatteryReportCurrent" xml:space="preserve"><value>Current</value></data>
+  <data name="BatteryReportCyclesUnavailable" xml:space="preserve"><value>Not available: this manufacturer doesn't share the charge cycles with other apps.</value></data>
+  <data name="BatteryReportDaysHoursFormat" xml:space="preserve"><value>{0} d {1} h</value></data>
+  <data name="BatteryReportDischarge" xml:space="preserve"><value>Used</value></data>
+  <data name="BatteryReportDismiss" xml:space="preserve"><value>Close</value></data>
+  <data name="BatteryReportDrainingFormat" xml:space="preserve"><value>{0:N0} mA flowing out</value></data>
+  <data name="BatteryReportEstimateNote" xml:space="preserve"><value>Health and capacity are the phone's own estimate. They can vary by a few percent from one charge to the next.</value></data>
+  <data name="BatteryReportFailed" xml:space="preserve"><value>The battery data could not be read.</value></data>
+  <data name="BatteryReportFileName" xml:space="preserve"><value>Battery report</value></data>
+  <data name="BatteryReportFileType" xml:space="preserve"><value>Web page</value></data>
+  <data name="BatteryReportFirstUseFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="BatteryReportHealthFormat" xml:space="preserve"><value>{0} % (estimate)</value></data>
+  <data name="BatteryReportHot" xml:space="preserve"><value>Warm. Above 40 °C a battery ages faster; let the phone cool down before charging further.</value></data>
+  <data name="BatteryReportHoursMinutesFormat" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="BatteryReportLevelFormat" xml:space="preserve"><value>{0} %</value></data>
+  <data name="BatteryReportLoading" xml:space="preserve"><value>Reading the battery data …</value></data>
+  <data name="BatteryReportMahFormat" xml:space="preserve"><value>{0:N0} mAh</value></data>
+  <data name="BatteryReportMinutesFormat" xml:space="preserve"><value>{0} min</value></data>
+  <data name="BatteryReportNoCharger" xml:space="preserve"><value>Not plugged in</value></data>
+  <data name="BatteryReportNow" xml:space="preserve"><value>Right now</value></data>
+  <data name="BatteryReportOnBattery" xml:space="preserve"><value>On battery</value></data>
+  <data name="BatteryReportOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="BatteryReportOpenButton" xml:space="preserve"><value>Battery report …</value></data>
+  <data name="BatteryReportPower" xml:space="preserve"><value>Power</value></data>
+  <data name="BatteryReportSave" xml:space="preserve"><value>Save report …</value></data>
+  <data name="BatteryReportSavedFormat" xml:space="preserve"><value>Saved as "{0}".</value></data>
+  <data name="BatteryReportSaveFailed" xml:space="preserve"><value>The report could not be saved.</value></data>
+  <data name="BatteryReportScreenOn" xml:space="preserve"><value>Screen on</value></data>
+  <data name="BatteryReportShareFormat" xml:space="preserve"><value>{0:0.#} % · {1:N0} mAh</value></data>
+  <data name="BatteryReportSinceCharge" xml:space="preserve"><value>Since the last full charge</value></data>
+  <data name="BatteryReportSourceAc" xml:space="preserve"><value>Wall charger</value></data>
+  <data name="BatteryReportSourceDock" xml:space="preserve"><value>Dock</value></data>
+  <data name="BatteryReportSourceUsb" xml:space="preserve"><value>USB</value></data>
+  <data name="BatteryReportSourceWireless" xml:space="preserve"><value>Wireless charger</value></data>
+  <data name="BatteryReportTitle" xml:space="preserve"><value>Battery report</value></data>
+  <data name="BatteryReportUsageUnavailable" xml:space="preserve"><value>This device doesn't share its battery statistics.</value></data>
+  <data name="BatteryReportVoltsFormat" xml:space="preserve"><value>{0:0.00} V</value></data>
+  <data name="BatteryReportWattsFormat" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="BatteryUidKernel" xml:space="preserve"><value>System core</value></data>
+  <data name="BatteryUidService" xml:space="preserve"><value>System service</value></data>
+  <data name="BatteryUidSystem" xml:space="preserve"><value>Android system</value></data>
+  <data name="BatteryUidUnknownApp" xml:space="preserve"><value>Removed app</value></data>
+  <data name="BatteryVerdictGood" xml:space="preserve"><value>The battery is in good shape</value></data>
+  <data name="BatteryVerdictGoodText" xml:space="preserve"><value>It still holds 80 % or more of its original capacity. Nothing to do.</value></data>
+  <data name="BatteryVerdictReplace" xml:space="preserve"><value>The battery should be replaced</value></data>
+  <data name="BatteryVerdictReplaceText" xml:space="preserve"><value>It holds less than 70 % of its original capacity, or Android reports a fault. Expect short runtimes and sudden shutdowns.</value></data>
+  <data name="BatteryVerdictUnknown" xml:space="preserve"><value>Condition can't be measured</value></data>
+  <data name="BatteryVerdictUnknownText" xml:space="preserve"><value>This device doesn't report how much capacity is left. Android only says whether the battery works; that is shown below.</value></data>
+  <data name="BatteryVerdictWorn" xml:space="preserve"><value>The battery is noticeably worn</value></data>
+  <data name="BatteryVerdictWornText" xml:space="preserve"><value>It holds 70–79 % of its original capacity, so a charge lasts noticeably shorter than when it was new. A replacement is worth considering if that bothers you.</value></data>
+  <data name="BluetoothActive" xml:space="preserve"><value>in use</value></data>
+  <data name="BluetoothCar" xml:space="preserve"><value>Car</value></data>
+  <data name="BluetoothComputer" xml:space="preserve"><value>Computer</value></data>
+  <data name="BluetoothHeadphones" xml:space="preserve"><value>Headphones</value></data>
+  <data name="BluetoothInput" xml:space="preserve"><value>Keyboard, mouse or controller</value></data>
+  <data name="BluetoothNonePaired" xml:space="preserve"><value>On, no paired devices</value></data>
+  <data name="BluetoothOff" xml:space="preserve"><value>Switched off</value></data>
+  <data name="BluetoothOther" xml:space="preserve"><value>Other device</value></data>
+  <data name="BluetoothPairedFormat" xml:space="preserve"><value>On, {0} paired devices</value></data>
+  <data name="BluetoothPhone" xml:space="preserve"><value>Phone</value></data>
+  <data name="BluetoothSpeaker" xml:space="preserve"><value>Speaker</value></data>
+  <data name="BluetoothWatch" xml:space="preserve"><value>Watch</value></data>
+  <data name="BrowserAllStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="BrowserAttachmentsFormat" xml:space="preserve"><value>Attachments: {0}</value></data>
+  <data name="BrowserBack" xml:space="preserve"><value>Back</value></data>
+  <data name="BrowserCallsCountFormat" xml:space="preserve"><value>{0:N0} calls</value></data>
+  <data name="BrowserCancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="BrowserContactsCountFormat" xml:space="preserve"><value>{0:N0} contacts</value></data>
+  <data name="BrowserConversationsCountFormat" xml:space="preserve"><value>{0:N0} conversations</value></data>
+  <data name="BrowserCopiedFormat" xml:space="preserve"><value>{0:N0} files copied.</value></data>
+  <data name="BrowserCopyFailed" xml:space="preserve"><value>Copying didn't work.</value></data>
+  <data name="BrowserCopyPick" xml:space="preserve"><value>Where should the files go?</value></data>
+  <data name="BrowserCopyProgressFormat" xml:space="preserve"><value>Copying {0:N0} of {1:N0} …</value></data>
+  <data name="BrowserCopyTo" xml:space="preserve"><value>Copy to …</value></data>
+  <data name="BrowserDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="BrowserDeleteBackup" xml:space="preserve"><value>Delete whole backup …</value></data>
+  <data name="BrowserDeleteBackupConfirmFormat" xml:space="preserve"><value>Delete the whole backup of {0} ({1}) from the PC? Files, apps and every backup run are removed. This can't be undone.</value></data>
+  <data name="BrowserDeleteFailed" xml:space="preserve"><value>Deleting didn't work.</value></data>
+  <data name="BrowserDeleteRunConfirmFormat" xml:space="preserve"><value>Delete the backup run from {0}? Its contacts, messages, call log and settings are removed from the PC. Files and apps stay.</value></data>
+  <data name="BrowserDeleting" xml:space="preserve"><value>Deleting …</value></data>
+  <data name="BrowserFilesHint" xml:space="preserve"><value>Double-click opens a folder, or a copy of a file. The backup itself stays unchanged.</value></data>
+  <data name="BrowserFilteredFormat" xml:space="preserve"><value>{0:N0} of {1:N0}</value></data>
+  <data name="BrowserFolderFilesFormat" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="BrowserInternalStorage" xml:space="preserve"><value>Internal storage</value></data>
+  <data name="BrowserLoading" xml:space="preserve"><value>Reading …</value></data>
+  <data name="BrowserNoDevice" xml:space="preserve"><value>Connect a phone to copy files back.</value></data>
+  <data name="BrowserNoFiles" xml:space="preserve"><value>This backup has no files.</value></data>
+  <data name="BrowserNoRuns" xml:space="preserve"><value>This backup has no contacts, messages or settings.</value></data>
+  <data name="BrowserNoSettings" xml:space="preserve"><value>This backup run has no settings.</value></data>
+  <data name="BrowserOpen" xml:space="preserve"><value>Browse …</value></data>
+  <data name="BrowserOpenFailed" xml:space="preserve"><value>The file couldn't be opened.</value></data>
+  <data name="BrowserOpenFile" xml:space="preserve"><value>Open</value></data>
+  <data name="BrowserOverviewFormat" xml:space="preserve"><value>Last backup: {0}
+{1:N0} files ({2}) · {3} apps ({4})</value></data>
+  <data name="BrowserPasswordHint" xml:space="preserve"><value>This backup run is encrypted. Enter its password to look inside. It is decrypted in memory only, never onto the disk.</value></data>
+  <data name="BrowserRestoreButton" xml:space="preserve"><value>Copy</value></data>
+  <data name="BrowserRestoreConfirmFormat" xml:space="preserve"><value>Copy {0:N0} files to {1}? They go back to their old place. Files already on the phone stay as they are.</value></data>
+  <data name="BrowserRestoreFailed" xml:space="preserve"><value>Copying to the phone didn't work.</value></data>
+  <data name="BrowserRestoreProgressFormat" xml:space="preserve"><value>Copying to the phone: {0} of {1} …</value></data>
+  <data name="BrowserRestoreToPhone" xml:space="preserve"><value>Copy to phone …</value></data>
+  <data name="BrowserRunDeleted" xml:space="preserve"><value>The backup run was deleted.</value></data>
+  <data name="BrowserRunFailed" xml:space="preserve"><value>This backup run couldn't be read.</value></data>
+  <data name="BrowserRunLabel" xml:space="preserve"><value>Backup run</value></data>
+  <data name="BrowserRunsHint" xml:space="preserve"><value>Every backup saves contacts, messages, call log and settings as a new run. Files and apps exist once and are kept up to date.</value></data>
+  <data name="BrowserRunsTitle" xml:space="preserve"><value>Backup runs</value></data>
+  <data name="BrowserSdCardFormat" xml:space="preserve"><value>SD card ({0})</value></data>
+  <data name="BrowserSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="BrowserSearchFiles" xml:space="preserve"><value>Search file names</value></data>
+  <data name="BrowserSearchHitsFormat" xml:space="preserve"><value>{0:N0} matches</value></data>
+  <data name="BrowserSearchMoreFormat" xml:space="preserve"><value>The first {0} of {1:N0} matches. Search more precisely to see the rest.</value></data>
+  <data name="BrowserSelectConversation" xml:space="preserve"><value>Choose a conversation.</value></data>
+  <data name="BrowserSelectionFormat" xml:space="preserve"><value>{0:N0} files selected ({1})</value></data>
+  <data name="BrowserSettingsTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="BrowserShowFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="BrowserShowInExplorer" xml:space="preserve"><value>Show in Explorer</value></data>
+  <data name="BrowserTabCalls" xml:space="preserve"><value>Calls</value></data>
+  <data name="BrowserTabContacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="BrowserTabFiles" xml:space="preserve"><value>Files</value></data>
+  <data name="BrowserTabMessages" xml:space="preserve"><value>Messages</value></data>
+  <data name="BrowserTabOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="BrowserTabSettings" xml:space="preserve"><value>Settings &amp; Wi-Fi</value></data>
+  <data name="BrowserUnlock" xml:space="preserve"><value>Show</value></data>
+  <data name="BrowserWifiTitle" xml:space="preserve"><value>Wi-Fi networks (names only, Android never hands out passwords)</value></data>
+  <data name="CallsBlocked" xml:space="preserve"><value>Blocked</value></data>
+  <data name="CallsElsewhere" xml:space="preserve"><value>Answered on another device</value></data>
+  <data name="CallsIncoming" xml:space="preserve"><value>Incoming</value></data>
+  <data name="CallsMissed" xml:space="preserve"><value>Missed</value></data>
+  <data name="CallsOutgoing" xml:space="preserve"><value>Outgoing</value></data>
+  <data name="CallsRejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="CallsVoicemail" xml:space="preserve"><value>Voicemail</value></data>
+  <data name="CapabilityAndroidTooOldFormat" xml:space="preserve"><value>Needs Android {0} or later.</value></data>
+  <data name="CapabilityApiLevelFormat" xml:space="preserve"><value>API level {0}</value></data>
+  <data name="CapabilityDeviceBusy" xml:space="preserve"><value>Please wait, the device is still connecting.</value></data>
+  <data name="CapabilityDeviceError" xml:space="preserve"><value>The device couldn’t be read. You’ll find the details on the device page.</value></data>
+  <data name="CapabilityNeedsCompanion" xml:space="preserve"><value>Needs the DroidDevice Studio helper app on the device.</value></data>
+  <data name="CapabilityNeedsRoot" xml:space="preserve"><value>Only works on rooted devices.</value></data>
+  <data name="CapabilityNotAuthorized" xml:space="preserve"><value>Allow USB debugging on the device first.</value></data>
+  <data name="CapabilityNotInAndroid" xml:space="preserve"><value>Only works while Android is running. Restart the device normally.</value></data>
+  <data name="CapabilityNotResponding" xml:space="preserve"><value>The device isn’t responding. Unplug it and plug it back in.</value></data>
+  <data name="ChargingAdviceFastOff" xml:space="preserve"><value>Fast charging is switched off in the phone's settings (Battery), so it charges slowly.</value></data>
+  <data name="ChargingAdviceLimited" xml:space="preserve"><value>The cable or charger limits the power: a different cable or charger may charge faster.</value></data>
+  <data name="ChargingAdviceUsbSlow" xml:space="preserve"><value>On a PC's USB port a phone charges only slowly. A charger is much faster.</value></data>
+  <data name="ChargingSourceAc" xml:space="preserve"><value>A charger (wall socket)</value></data>
+  <data name="ChargingSourceDock" xml:space="preserve"><value>A dock</value></data>
+  <data name="ChargingSourceLabel" xml:space="preserve"><value>Power comes from</value></data>
+  <data name="ChargingSourceNone" xml:space="preserve"><value>The battery (nothing plugged in for charging)</value></data>
+  <data name="ChargingSourceNoneSupplying" xml:space="preserve"><value>The battery; the phone powers what is plugged in</value></data>
+  <data name="ChargingSourceUsb" xml:space="preserve"><value>USB (e.g. this PC)</value></data>
+  <data name="ChargingSourceWireless" xml:space="preserve"><value>A wireless charger</value></data>
+  <data name="CleanupApks" xml:space="preserve"><value>Installation files (.apk)</value></data>
+  <data name="CleanupApksText" xml:space="preserve"><value>Left over from installing apps, for example from the browser. Installed apps keep working without them.</value></data>
+  <data name="CleanupCachesFailed" xml:space="preserve"><value>The caches could not be cleared.</value></data>
+  <data name="CleanupCachesFormat" xml:space="preserve"><value>App caches: {0}</value></data>
+  <data name="CleanupCachesText" xml:space="preserve"><value>Temporary files such as loaded images and videos. Your data, logins and settings stay. Apps load the content again when needed, so they may start a bit slower at first.</value></data>
+  <data name="CleanupClearCaches" xml:space="preserve"><value>Clear caches</value></data>
+  <data name="CleanupClearCachesButton" xml:space="preserve"><value>Clear caches …</value></data>
+  <data name="CleanupConfirmCaches" xml:space="preserve"><value>Clear the caches of all apps? Nothing personal is deleted. Android decides how much it can free right now; some apps refill their cache quickly.</value></data>
+  <data name="CleanupConfirmFilesFormat" xml:space="preserve"><value>Delete {0} file(s) ({1}) from the phone for good? This can't be undone.</value></data>
+  <data name="CleanupConfirmThumbnails" xml:space="preserve"><value>Delete the thumbnail folders? Your photos and videos stay. The gallery may take a moment to show previews again.</value></data>
+  <data name="CleanupDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="CleanupDeleteButton" xml:space="preserve"><value>Delete …</value></data>
+  <data name="CleanupDeleteFailed" xml:space="preserve"><value>The files could not be deleted.</value></data>
+  <data name="CleanupDeleteSelected" xml:space="preserve"><value>Delete selected …</value></data>
+  <data name="CleanupDone" xml:space="preserve"><value>Done.</value></data>
+  <data name="CleanupFreedFormat" xml:space="preserve"><value>Done. {0} more free than before.</value></data>
+  <data name="CleanupLargeFiles" xml:space="preserve"><value>Large files (50 MB and more)</value></data>
+  <data name="CleanupLargeFilesText" xml:space="preserve"><value>Check whether you still need them. To keep a copy, back them up first or copy them to the PC on the Files page.</value></data>
+  <data name="CleanupNothing" xml:space="preserve"><value>Nothing to clean up: no large caches, installation files or large files found.</value></data>
+  <data name="CleanupSelectionFormat" xml:space="preserve"><value>{0} selected · {1}</value></data>
+  <data name="CleanupThumbnailsFormat" xml:space="preserve"><value>Thumbnails: {0}</value></data>
+  <data name="CleanupThumbnailsText" xml:space="preserve"><value>Small preview images of your photos and videos (the ".thumbnails" folders). Your photos stay; the gallery recreates the previews when needed.</value></data>
+  <data name="CleanupTitle" xml:space="preserve"><value>Make space</value></data>
+  <data name="CleanupWorking" xml:space="preserve"><value>Cleaning up and measuring again …</value></data>
+  <data name="ColorCodeOnlyFormat" xml:space="preserve"><value>Code {0}</value></data>
+  <data name="ConfirmBootloader" xml:space="preserve"><value>Restart into the bootloader (fastboot)? The phone shows a technical screen; nothing changes by itself. Use Restart here to get back.</value></data>
+  <data name="ConfirmDownloadMode" xml:space="preserve"><value>Restart into Samsung's download mode? It is used for installing firmware. To leave it, hold Volume down and Power for about 7 seconds.</value></data>
+  <data name="ConfirmPowerOff" xml:space="preserve"><value>Power off the device? You'll have to turn it on again with its power button.</value></data>
+  <data name="ConfirmRecovery" xml:space="preserve"><value>Restart into recovery mode? It is a maintenance mode. Don't choose "Wipe data" or "Factory reset" there unless you want to erase the phone. "Reboot system now" brings you back.</value></data>
+  <data name="ConfirmRestart" xml:space="preserve"><value>Restart the device now? Open apps are closed; nothing is deleted.</value></data>
+  <data name="ContactsAccountGoogle" xml:space="preserve"><value>Google</value></data>
+  <data name="ContactsAccountPhone" xml:space="preserve"><value>Phone</value></data>
+  <data name="ContactsAccountSim1" xml:space="preserve"><value>SIM 1</value></data>
+  <data name="ContactsAccountSim2" xml:space="preserve"><value>SIM 2</value></data>
+  <data name="ContactsAccountWhatsApp" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="ContactsCountFilteredFormat" xml:space="preserve"><value>{0} of {1} contacts</value></data>
+  <data name="ContactsCountFormat" xml:space="preserve"><value>{0} contacts</value></data>
+  <data name="ContactsDismiss" xml:space="preserve"><value>OK</value></data>
+  <data name="ContactsEmails" xml:space="preserve"><value>E-mail</value></data>
+  <data name="ContactsEmpty" xml:space="preserve"><value>This device has no contacts.</value></data>
+  <data name="ContactsExportAll" xml:space="preserve"><value>Back up all …</value></data>
+  <data name="ContactsExportedFormat" xml:space="preserve"><value>{0} contacts saved as “{1}”. The file holds personal data of your contacts, so keep it safe.</value></data>
+  <data name="ContactsExportFailed" xml:space="preserve"><value>The contacts could not be backed up.</value></data>
+  <data name="ContactsExportingFormat" xml:space="preserve"><value>Backing up contacts … {0} of {1}</value></data>
+  <data name="ContactsExportMissingFormat" xml:space="preserve"><value>{0} contacts could not be read.</value></data>
+  <data name="ContactsExportSelected" xml:space="preserve"><value>Back up selection …</value></data>
+  <data name="ContactsFileType" xml:space="preserve"><value>vCard file</value></data>
+  <data name="ContactsImport" xml:space="preserve"><value>Import from file …</value></data>
+  <data name="ContactsImportFailed" xml:space="preserve"><value>The file could not be handed to the device.</value></data>
+  <data name="ContactsImportNoApp" xml:space="preserve"><value>The device has no Contacts app that can import vCard files.</value></data>
+  <data name="ContactsImportNotVcardFormat" xml:space="preserve"><value>“{0}” is not a vCard file (.vcf).</value></data>
+  <data name="ContactsImportSending" xml:space="preserve"><value>Handing the file to the device …</value></data>
+  <data name="ContactsImportStartedFormat" xml:space="preserve"><value>{0} contacts were handed to the Contacts app on the device. Unlock the device, choose where to save them (e.g. Google) and confirm. Then click “Refresh”.</value></data>
+  <data name="ContactsLoadFailed" xml:space="preserve"><value>The contacts could not be read.</value></data>
+  <data name="ContactsLoading" xml:space="preserve"><value>Reading the contacts …</value></data>
+  <data name="ContactsNeedDevice" xml:space="preserve"><value>Connect a device to see its contacts.</value></data>
+  <data name="ContactsNoMatch" xml:space="preserve"><value>No contact matches the search.</value></data>
+  <data name="ContactsNoName" xml:space="preserve"><value>(no name)</value></data>
+  <data name="ContactsOrganization" xml:space="preserve"><value>Company</value></data>
+  <data name="ContactsPhones" xml:space="preserve"><value>Phone</value></data>
+  <data name="ContactsSearch" xml:space="preserve"><value>Search name, number or e-mail</value></data>
+  <data name="ContactsSelectHint" xml:space="preserve"><value>Select a contact to see the details. Ctrl and Shift select several.</value></data>
+  <data name="ContactsStoredIn" xml:space="preserve"><value>Stored in</value></data>
+  <data name="ContactsSubtitle" xml:space="preserve"><value>The contacts of the device, from all its accounts (Google, phone, SIM …).</value></data>
+  <data name="ContactsTypeHome" xml:space="preserve"><value>Home</value></data>
+  <data name="ContactsTypeHomeFax" xml:space="preserve"><value>Home fax</value></data>
+  <data name="ContactsTypeMain" xml:space="preserve"><value>Main</value></data>
+  <data name="ContactsTypeMobile" xml:space="preserve"><value>Mobile</value></data>
+  <data name="ContactsTypeOther" xml:space="preserve"><value>Other</value></data>
+  <data name="ContactsTypePager" xml:space="preserve"><value>Pager</value></data>
+  <data name="ContactsTypeWork" xml:space="preserve"><value>Work</value></data>
+  <data name="ContactsTypeWorkFax" xml:space="preserve"><value>Work fax</value></data>
+  <data name="ContactsTypeWorkMobile" xml:space="preserve"><value>Work mobile</value></data>
+  <data name="CrashAdviceFreeMemory" xml:space="preserve"><value>The app keeps running out of memory. Close other apps, free up storage and restart the phone. If it goes on, the app itself is most likely the cause.</value></data>
+  <data name="CrashAdviceHangs" xml:space="preserve"><value>The app keeps freezing. Update it and restart the phone. If the storage is almost full, free up space.</value></data>
+  <data name="CrashAdvicePermission" xml:space="preserve"><value>The app keeps lacking a permission. Check its permissions in the phone’s settings.</value></data>
+  <data name="CrashAdviceSystemUnstable" xml:space="preserve"><value>Android itself ran into problems more than once. Install available system updates. If it goes on, the hardware can be involved too (battery or storage, for example). This is a hint, not a diagnosis.</value></data>
+  <data name="CrashAdviceUpdateApp" xml:space="preserve"><value>This keeps happening. Update the app in the Play Store. If that doesn’t help, clear the app’s cache or reinstall it.</value></data>
+  <data name="CrashAnalyzing" xml:space="preserve"><value>Reading the reports …</value></data>
+  <data name="CrashClearHistory" xml:space="preserve"><value>Forget collected reports</value></data>
+  <data name="CrashClearHistoryHint" xml:space="preserve"><value>Deletes the reports this PC collected for the device. Those still on the phone (the last few days) show up again.</value></data>
+  <data name="CrashCountFormat" xml:space="preserve"><value>{0} entries</value></data>
+  <data name="CrashGone" xml:space="preserve"><value>Android has deleted this report in the meantime.</value></data>
+  <data name="CrashGroupAccessibleFormat" xml:space="preserve"><value>{0}, {1} times, {2}</value></data>
+  <data name="CrashGroupAndroid" xml:space="preserve"><value>Android itself</value></data>
+  <data name="CrashGroupCountFormat" xml:space="preserve"><value>{0}×</value></data>
+  <data name="CrashGroupDayOne" xml:space="preserve"><value>on 1 day</value></data>
+  <data name="CrashGroupDaysFormat" xml:space="preserve"><value>on {0} days</value></data>
+  <data name="CrashGroupLastFormat" xml:space="preserve"><value>last {0}</value></data>
+  <data name="CrashGroupSameCauseFormat" xml:space="preserve"><value>Same cause {0} times: {1}</value></data>
+  <data name="CrashGroupUnknown" xml:space="preserve"><value>Unknown app</value></data>
+  <data name="CrashHintAbort" xml:space="preserve"><value>The app stopped itself because something unexpected happened. Updating or reinstalling the app often helps.</value></data>
+  <data name="CrashHintGeneric" xml:space="preserve"><value>The app stopped unexpectedly. Updating the app often helps; the technical report is below.</value></data>
+  <data name="CrashHintMainThreadBlocked" xml:space="preserve"><value>The app was busy for too long and didn't react to input. This happens with slow storage, little free space or a bug in the app.</value></data>
+  <data name="CrashHintNativeMemory" xml:space="preserve"><value>The app accessed memory it shouldn't have. This is a bug in the app or one of its libraries; an update may fix it.</value></data>
+  <data name="CrashHintNullReference" xml:space="preserve"><value>A programming error in the app. Updating the app usually fixes it; otherwise clearing its cache or reporting it to the developer helps.</value></data>
+  <data name="CrashHintOutOfMemory" xml:space="preserve"><value>The app ran out of memory. Closing other apps or restarting the phone can help; if it keeps happening, it is a bug in the app.</value></data>
+  <data name="CrashHintPermission" xml:space="preserve"><value>The app was missing a permission. Check the app's permissions in the phone's settings.</value></data>
+  <data name="CrashHintSystemLog" xml:space="preserve"><value>A record Android keeps after a start or restart. It is background information, not a problem.</value></data>
+  <data name="CrashHintSystemRestart" xml:space="preserve"><value>A part of Android itself stopped. If this happens often, a system update or a restart can help.</value></data>
+  <data name="CrashHistoryFailed" xml:space="preserve"><value>The overview couldn’t be created.</value></data>
+  <data name="CrashKindAnr" xml:space="preserve"><value>App not responding</value></data>
+  <data name="CrashKindAppCrash" xml:space="preserve"><value>App stopped</value></data>
+  <data name="CrashKindNative" xml:space="preserve"><value>App crashed (native code)</value></data>
+  <data name="CrashKindSystem" xml:space="preserve"><value>System problem</value></data>
+  <data name="CrashKindSystemLog" xml:space="preserve"><value>System log</value></data>
+  <data name="CrashLoadFailed" xml:space="preserve"><value>The crash reports couldn't be loaded.</value></data>
+  <data name="CrashLoading" xml:space="preserve"><value>Loading …</value></data>
+  <data name="CrashMailIntro" xml:space="preserve"><value>What were you doing when it happened? (optional)</value></data>
+  <data name="CrashMailShortened" xml:space="preserve"><value>[The report was shortened for the e-mail.]</value></data>
+  <data name="CrashMailSubjectFormat" xml:space="preserve"><value>DroidDevice Studio crash report ({0})</value></data>
+  <data name="CrashNone" xml:space="preserve"><value>No crashes recorded. Android keeps reports for a few days.</value></data>
+  <data name="CrashNoticeDiscard" xml:space="preserve"><value>Discard</value></data>
+  <data name="CrashNoticeSend" xml:space="preserve"><value>Send by e-mail</value></data>
+  <data name="CrashNoticeSendHint" xml:space="preserve"><value>“Send by e-mail” opens your e-mail program with the report; you see everything before you send it. Long reports are shortened in the mail: to send the full report, attach the file from “View report”.</value></data>
+  <data name="CrashNoticeText" xml:space="preserve"><value>A short error report was saved on this PC. It contains the app and Windows version and the technical error: no device data, no personal files, and your Windows user name is removed. Nothing is sent unless you send it yourself by e-mail. It helps us fix the error.</value></data>
+  <data name="CrashNoticeTitle" xml:space="preserve"><value>DroidDevice Studio closed unexpectedly last time</value></data>
+  <data name="CrashNoticeView" xml:space="preserve"><value>View report</value></data>
+  <data name="CrashObservedHint" xml:space="preserve"><value>Android keeps reports for only a few days. This PC collects them every time the device is connected, for up to 30 days.</value></data>
+  <data name="CrashOpenFailed" xml:space="preserve"><value>This report couldn't be opened.</value></data>
+  <data name="CrashOverviewAppOne" xml:space="preserve"><value>in 1 app</value></data>
+  <data name="CrashOverviewAppsFormat" xml:space="preserve"><value>in {0} apps</value></data>
+  <data name="CrashOverviewNoneFormat" xml:space="preserve"><value>No problems since {0}.</value></data>
+  <data name="CrashOverviewProblemOne" xml:space="preserve"><value>1 problem</value></data>
+  <data name="CrashOverviewProblemsFormat" xml:space="preserve"><value>{0} problems</value></data>
+  <data name="CrashOverviewSinceFormat" xml:space="preserve"><value>since {0}</value></data>
+  <data name="CrashOverviewTitle" xml:space="preserve"><value>At a glance</value></data>
+  <data name="CrashShowSystemLogs" xml:space="preserve"><value>Show system logs</value></data>
+  <data name="CrashTagAudit" xml:space="preserve"><value>Security log</value></data>
+  <data name="CrashTagBoot" xml:space="preserve"><value>Device start</value></data>
+  <data name="CrashTagFsck" xml:space="preserve"><value>Storage check</value></data>
+  <data name="CrashTagLastKmsg" xml:space="preserve"><value>System log before the last restart</value></data>
+  <data name="CrashTagRecovery" xml:space="preserve"><value>Recovery log</value></data>
+  <data name="CrashWhatHappened" xml:space="preserve"><value>What happened</value></data>
+  <data name="DetailsFailed" xml:space="preserve"><value>The device information couldn't be read.</value></data>
+  <data name="DetailsLoading" xml:space="preserve"><value>Reading device information …</value></data>
+  <data name="DetailsNeedReady" xml:space="preserve"><value>More information appears once the device is connected and allowed.</value></data>
+  <data name="DeviceConnectedWireless" xml:space="preserve"><value>connected over Wi-Fi</value></data>
+  <data name="DeviceFieldAndroid" xml:space="preserve"><value>Android version</value></data>
+  <data name="DeviceFieldBaseband" xml:space="preserve"><value>Baseband</value></data>
+  <data name="DeviceFieldBuild" xml:space="preserve"><value>Build number</value></data>
+  <data name="DeviceFieldCapacity" xml:space="preserve"><value>Storage</value></data>
+  <data name="DeviceFieldChip" xml:space="preserve"><value>Processor</value></data>
+  <data name="DeviceFieldCodeName" xml:space="preserve"><value>Code name</value></data>
+  <data name="DeviceFieldImei1" xml:space="preserve"><value>IMEI 1</value></data>
+  <data name="DeviceFieldImei2" xml:space="preserve"><value>IMEI 2</value></data>
+  <data name="DeviceFieldKernel" xml:space="preserve"><value>Kernel</value></data>
+  <data name="DeviceFieldManufacturer" xml:space="preserve"><value>Manufacturer</value></data>
+  <data name="DeviceFieldMemory" xml:space="preserve"><value>RAM</value></data>
+  <data name="DeviceFieldModel" xml:space="preserve"><value>Model number</value></data>
+  <data name="DeviceFieldSecurityPatch" xml:space="preserve"><value>Security update</value></data>
+  <data name="DeviceFieldSerial" xml:space="preserve"><value>Serial number</value></data>
+  <data name="DeviceFromVendorFormat" xml:space="preserve"><value>{0} device</value></data>
+  <data name="DeviceOpenStorage" xml:space="preserve"><value>Show what uses the space …</value></data>
+  <data name="DeviceSectionBattery" xml:space="preserve"><value>Battery</value></data>
+  <data name="DeviceSectionIdentity" xml:space="preserve"><value>Identification</value></data>
+  <data name="DeviceSectionOverview" xml:space="preserve"><value>Overview</value></data>
+  <data name="DeviceSectionSamsung" xml:space="preserve"><value>Samsung</value></data>
+  <data name="DeviceSectionSecurity" xml:space="preserve"><value>Security</value></data>
+  <data name="DeviceSectionSetup" xml:space="preserve"><value>Setup &amp; account</value></data>
+  <data name="DeviceSectionStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="DevicesNone" xml:space="preserve"><value>No device connected</value></data>
+  <data name="DevicesNoneHint" xml:space="preserve"><value>Connect your Android phone or tablet with a USB cable and allow USB debugging.</value></data>
+  <data name="DeviceUnknownName" xml:space="preserve"><value>Android device</value></data>
+  <data name="DiagnosticsNeedDevice" xml:space="preserve"><value>Connect a device and allow USB debugging to see its reports and log.</value></data>
+  <data name="DiagnosticsSubtitle" xml:space="preserve"><value>What went wrong on the device, and what it is doing right now.</value></data>
+  <data name="DiagnosticsTabBattery" xml:space="preserve"><value>Battery</value></data>
+  <data name="DiagnosticsTabCharging" xml:space="preserve"><value>Charging &amp; accessories</value></data>
+  <data name="DiagnosticsTabCrashes" xml:space="preserve"><value>Crash reports</value></data>
+  <data name="DiagnosticsTabDetails" xml:space="preserve"><value>Device details</value></data>
+  <data name="DiagnosticsTabHardware" xml:space="preserve"><value>Hardware check</value></data>
+  <data name="DiagnosticsTabLog" xml:space="preserve"><value>Live log</value></data>
+  <data name="DiagnosticsTabPower" xml:space="preserve"><value>Power</value></data>
+  <data name="DiagnosticsTabStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="DriverCheckClock" xml:space="preserve"><value>The driver's signature couldn't be checked because the date and time of this PC are wrong. Correct them in Windows (Settings &gt; Time &amp; language), then try again.</value></data>
+  <data name="DriverDisabled" xml:space="preserve"><value>The phone's driver is turned off in the Windows Device Manager. Turn it on there, or reinstall the manufacturer's USB driver.</value></data>
+  <data name="DriverDownloadingFormat" xml:space="preserve"><value>Downloading the driver … {0:0} %</value></data>
+  <data name="DriverDownloadMismatch" xml:space="preserve"><value>The downloaded driver doesn't match the version this app checks, so it was not installed. Samsung may have released a new version: install it from Samsung's page.</value></data>
+  <data name="DriverFailed" xml:space="preserve"><value>The phone's driver is installed but doesn't start. Reinstalling the manufacturer's USB driver usually helps; restarting Windows sometimes does too.</value></data>
+  <data name="DriverInstall" xml:space="preserve"><value>Install driver</value></data>
+  <data name="DriverInstallCancelled" xml:space="preserve"><value>The installation was cancelled. The driver needs administrator rights; confirm the Windows prompt to install it.</value></data>
+  <data name="DriverInstalled" xml:space="preserve"><value>Driver installed. Unplug the phone and plug it back in. If it still doesn't show up, restart Windows.</value></data>
+  <data name="DriverInstallFailed" xml:space="preserve"><value>The driver couldn't be installed.</value></data>
+  <data name="DriverInstallFailedCodeFormat" xml:space="preserve"><value>The driver installer reported an error (code {0}).</value></data>
+  <data name="DriverInstalling" xml:space="preserve"><value>Installing the driver … Confirm the Windows prompt if it appears.</value></data>
+  <data name="DriverInstallManualHint" xml:space="preserve"><value>Try again, or install the driver from the manufacturer's page.</value></data>
+  <data name="DriverInstallTextFormat" xml:space="preserve"><value>DroidDevice Studio can install the {0} for you. It is downloaded from Samsung ({1:0} MB), checked for Samsung's signature and installed. Windows asks for administrator rights. By installing it you accept Samsung's license terms for the driver.</value></data>
+  <data name="DriverIssueTitleFormat" xml:space="preserve"><value>{0} device without a working driver</value></data>
+  <data name="DriverMissing" xml:space="preserve"><value>Windows has no driver for this phone, so it can't be reached over USB debugging. Install the manufacturer's USB driver, then unplug and reconnect the phone.</value></data>
+  <data name="DriverNotUsable" xml:space="preserve"><value>Windows uses a generic driver for this phone that USB debugging can't work with, so the phone doesn't show up. The manufacturer's USB driver fixes this.</value></data>
+  <data name="DriverOpenPage" xml:space="preserve"><value>Open the driver page</value></data>
+  <data name="DriverRepair" xml:space="preserve"><value>Repair</value></data>
+  <data name="DriverRepaired" xml:space="preserve"><value>Repaired. The phone should show up in a moment; if not, unplug it and plug it back in.</value></data>
+  <data name="DriverRepairedReplug" xml:space="preserve"><value>Repaired. Unplug the phone and plug it back in so Windows applies the change.</value></data>
+  <data name="DriverRepairing" xml:space="preserve"><value>Repairing … Confirm the Windows prompt if it appears.</value></data>
+  <data name="DriverRepairText" xml:space="preserve"><value>DroidDevice Studio can fix this without a download: it tells Windows' own driver that this is a USB debugging connection and restarts it. Windows asks for administrator rights.</value></data>
+  <data name="DumpCountFormat" xml:space="preserve"><value>{0:N0} of {1:N0}</value></data>
+  <data name="DumpExport" xml:space="preserve"><value>Export …</value></data>
+  <data name="DumpExportFailed" xml:space="preserve"><value>The file could not be saved.</value></data>
+  <data name="DumpExportHiddenNote" xml:space="preserve"><value>Personal values (serial number, Android ID, addresses, device name) are hidden.</value></data>
+  <data name="DumpExportPersonalNote" xml:space="preserve"><value>Contains personal values (serial number, Android ID, addresses, device name). Only share with people you trust.</value></data>
+  <data name="DumpFailed" xml:space="preserve"><value>The device details could not be read.</value></data>
+  <data name="DumpFileName" xml:space="preserve"><value>Device details</value></data>
+  <data name="DumpFileTypeHtml" xml:space="preserve"><value>Web page (easy to read)</value></data>
+  <data name="DumpHidePersonal" xml:space="preserve"><value>Hide personal values</value></data>
+  <data name="DumpLoading" xml:space="preserve"><value>Reading the device details …</value></data>
+  <data name="DumpOpenButton" xml:space="preserve"><value>All device details …</value></data>
+  <data name="DumpSearch" xml:space="preserve"><value>Search names and values</value></data>
+  <data name="DumpSection" xml:space="preserve"><value>Section</value></data>
+  <data name="DumpSectionAll" xml:space="preserve"><value>All sections</value></data>
+  <data name="DumpSectionCpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="DumpSectionDisplay" xml:space="preserve"><value>Display</value></data>
+  <data name="DumpSectionFeatures" xml:space="preserve"><value>Features</value></data>
+  <data name="DumpSectionGlobalSettings" xml:space="preserve"><value>Settings: global</value></data>
+  <data name="DumpSectionKernel" xml:space="preserve"><value>Kernel</value></data>
+  <data name="DumpSectionLibraries" xml:space="preserve"><value>Libraries</value></data>
+  <data name="DumpSectionMemory" xml:space="preserve"><value>Memory</value></data>
+  <data name="DumpSectionProperties" xml:space="preserve"><value>System properties</value></data>
+  <data name="DumpSectionSecureSettings" xml:space="preserve"><value>Settings: secure</value></data>
+  <data name="DumpSectionSystemSettings" xml:space="preserve"><value>Settings: system</value></data>
+  <data name="DumpTitle" xml:space="preserve"><value>Device details</value></data>
+  <data name="ErrorHintAdbServer" xml:space="preserve"><value>The Android connection service couldn't start. Close other Android tools (Android Studio, phone managers) or restart Windows, then try again.</value></data>
+  <data name="ErrorHintCertificate" xml:space="preserve"><value>The secure connection was rejected. Check the date and time of your computer.</value></data>
+  <data name="ErrorHintDeviceCommunication" xml:space="preserve"><value>The device didn't answer as expected. Unlock it, reconnect the cable and try again.</value></data>
+  <data name="ErrorHintDeviceDisconnected" xml:space="preserve"><value>The device was disconnected. Reconnect it and try again.</value></data>
+  <data name="ErrorHintDiskFull" xml:space="preserve"><value>Your computer's drive is full. Free up some space and try again.</value></data>
+  <data name="ErrorHintFileInUse" xml:space="preserve"><value>Another program is using the file. Close it and try again.</value></data>
+  <data name="ErrorHintNetwork" xml:space="preserve"><value>Check your internet connection and try again.</value></data>
+  <data name="ErrorHintNoAccess" xml:space="preserve"><value>No permission for this file or folder. Choose another location.</value></data>
+  <data name="ErrorHintNotAuthorized" xml:space="preserve"><value>Allow USB debugging on the phone: unlock it and tap Allow.</value></data>
+  <data name="ErrorHintTimeout" xml:space="preserve"><value>The device took too long to answer. Unlock it and try again.</value></data>
+  <data name="ErrorHintToolsDamaged" xml:space="preserve"><value>The download was incomplete or changed on the way. Try again; if it keeps failing, a proxy or security software may be interfering.</value></data>
+  <data name="EstimateExplanation" xml:space="preserve"><value>Values marked as estimate are derived from codes on the device and can be off.</value></data>
+  <data name="EstimateFormat" xml:space="preserve"><value>{0} (estimate)</value></data>
+  <data name="FastChargingLabel" xml:space="preserve"><value>Fast charging</value></data>
+  <data name="FastChargingOff" xml:space="preserve"><value>Off (phone settings)</value></data>
+  <data name="FastChargingOn" xml:space="preserve"><value>On (phone settings)</value></data>
+  <data name="FilesAccessibleFileFormat" xml:space="preserve"><value>{0}, {1}, {2}</value></data>
+  <data name="FilesAccessibleFolderFormat" xml:space="preserve"><value>{0}, folder</value></data>
+  <data name="FilesActionFailed" xml:space="preserve"><value>That didn’t work.</value></data>
+  <data name="FilesColumnModified" xml:space="preserve"><value>Modified</value></data>
+  <data name="FilesColumnName" xml:space="preserve"><value>Name</value></data>
+  <data name="FilesColumnSize" xml:space="preserve"><value>Size</value></data>
+  <data name="FilesConfirmDeleteFolderFormat" xml:space="preserve"><value>The folder “{0}” and everything in it will be deleted from the device for good. There is no recycle bin.</value></data>
+  <data name="FilesConfirmDeleteFormat" xml:space="preserve"><value>“{0}” will be deleted from the device for good. There is no recycle bin.</value></data>
+  <data name="FilesConfirmDeleteManyFormat" xml:space="preserve"><value>{0} items will be deleted from the device for good, folders with everything in them. There is no recycle bin.</value></data>
+  <data name="FilesCountFormat" xml:space="preserve"><value>{0} items</value></data>
+  <data name="FilesCreate" xml:space="preserve"><value>Create</value></data>
+  <data name="FilesCreatedFormat" xml:space="preserve"><value>Folder “{0}” created.</value></data>
+  <data name="FilesDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="FilesDeleteAndroidHint" xml:space="preserve"><value>Apps may need some of these files, for example under “Android”. Only delete what you know.</value></data>
+  <data name="FilesDeletedFormat" xml:space="preserve"><value>Deleted: {0}</value></data>
+  <data name="FilesDeletedManyFormat" xml:space="preserve"><value>{0} items deleted.</value></data>
+  <data name="FilesDeleteFailed" xml:space="preserve"><value>Deleting didn’t work.</value></data>
+  <data name="FilesDownload" xml:space="preserve"><value>Copy to PC …</value></data>
+  <data name="FilesDownloadedFormat" xml:space="preserve"><value>{0} files copied to the PC ({1}).</value></data>
+  <data name="FilesDownloadFailed" xml:space="preserve"><value>Copying to the PC didn’t work. Files that were only half copied have been removed again.</value></data>
+  <data name="FilesDownloadPickerTitle" xml:space="preserve"><value>Choose where to save on the PC</value></data>
+  <data name="FilesDropHereFormat" xml:space="preserve"><value>Copy to “{0}”</value></data>
+  <data name="FilesDropHint" xml:space="preserve"><value>or drop files and folders here</value></data>
+  <data name="FilesEmpty" xml:space="preserve"><value>This folder is empty.</value></data>
+  <data name="FilesFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="FilesHintAccessDenied" xml:space="preserve"><value>Android doesn’t allow access here. Some folders (for example of other apps) are protected.</value></data>
+  <data name="FilesHintNoSpace" xml:space="preserve"><value>The device storage is full. Free up space and try again.</value></data>
+  <data name="FilesHintNotFound" xml:space="preserve"><value>It is no longer there; maybe it was changed on the phone. Refresh the folder.</value></data>
+  <data name="FilesHintReadOnly" xml:space="preserve"><value>This storage can only be read (for example a locked SD card).</value></data>
+  <data name="FilesHintSystemDenied" xml:space="preserve"><value>Android doesn’t let USB debugging read this without root.</value></data>
+  <data name="FilesInternal" xml:space="preserve"><value>Internal storage</value></data>
+  <data name="FilesLoadFailed" xml:space="preserve"><value>This folder couldn’t be read.</value></data>
+  <data name="FilesLoading" xml:space="preserve"><value>Reading the folder …</value></data>
+  <data name="FilesNameEmpty" xml:space="preserve"><value>Enter a name.</value></data>
+  <data name="FilesNameInvalid" xml:space="preserve"><value>Names can’t contain / \ : * ? " &lt; &gt; | and can’t be “.” or “..”.</value></data>
+  <data name="FilesNameLabel" xml:space="preserve"><value>Name</value></data>
+  <data name="FilesNameTaken" xml:space="preserve"><value>Something with this name already exists here.</value></data>
+  <data name="FilesNameTooLong" xml:space="preserve"><value>This name is too long.</value></data>
+  <data name="FilesNeedDevice" xml:space="preserve"><value>Connect a device and allow USB debugging to see its files.</value></data>
+  <data name="FilesNewFolder" xml:space="preserve"><value>New folder</value></data>
+  <data name="FilesNewFolderDefault" xml:space="preserve"><value>New folder</value></data>
+  <data name="FilesNoMatch" xml:space="preserve"><value>Nothing in this folder matches your search.</value></data>
+  <data name="FilesOnlyHidden" xml:space="preserve"><value>This folder only has hidden files.</value></data>
+  <data name="FilesOpenBlockedFormat" xml:space="preserve"><value>“{0}” isn’t opened directly: it is a program or script, or has no file type. If you trust it, copy it to the PC first.</value></data>
+  <data name="FilesOpenedFormat" xml:space="preserve"><value>“{0}” is open on the PC. It is a copy: changes there don’t reach the device. To keep them, copy the file back.</value></data>
+  <data name="FilesOpenFailed" xml:space="preserve"><value>The file couldn’t be opened on the PC.</value></data>
+  <data name="FilesOpenOnPc" xml:space="preserve"><value>Open on PC</value></data>
+  <data name="FilesOpenOnPcTip" xml:space="preserve"><value>Copies the file to the PC and opens it with its program (also: double click or Enter). Changes stay in the copy.</value></data>
+  <data name="FilesRename" xml:space="preserve"><value>Rename</value></data>
+  <data name="FilesRenamedFormat" xml:space="preserve"><value>Renamed to “{0}”.</value></data>
+  <data name="FilesSafetyNote" xml:space="preserve"><value>Copies never overwrite anything: if a name is taken, the copy gets “(2)”.</value></data>
+  <data name="FilesSdCardFormat" xml:space="preserve"><value>SD card / USB ({0})</value></data>
+  <data name="FilesSearch" xml:space="preserve"><value>Search this folder</value></data>
+  <data name="FilesSelectedFormat" xml:space="preserve"><value>{0} selected</value></data>
+  <data name="FilesShowHidden" xml:space="preserve"><value>Show hidden files</value></data>
+  <data name="FilesShowInFolder" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="FilesSubtitle" xml:space="preserve"><value>The storage of the selected device: photos, downloads, documents and everything else apps keep there.</value></data>
+  <data name="FilesSystemArea" xml:space="preserve"><value>System (read only)</value></data>
+  <data name="FilesSystemHint" xml:space="preserve"><value>System area (expert mode): you can look around, open files and copy them to the PC, but nothing is changed here. Without root, Android keeps many folders closed (for example /data with the apps’ data).</value></data>
+  <data name="FilesTransferAmountFormat" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="FilesTransferDownloadingFormat" xml:space="preserve"><value>Copying “{0}” to the PC …</value></data>
+  <data name="FilesTransferPreparing" xml:space="preserve"><value>Preparing …</value></data>
+  <data name="FilesTransferUploadingFormat" xml:space="preserve"><value>Copying “{0}” to the device …</value></data>
+  <data name="FilesUp" xml:space="preserve"><value>Up</value></data>
+  <data name="FilesUpload" xml:space="preserve"><value>Copy to device …</value></data>
+  <data name="FilesUploadedFormat" xml:space="preserve"><value>{0} files copied to the device ({1}).</value></data>
+  <data name="FilesUploadFailed" xml:space="preserve"><value>Copying to the device didn’t work. Files that were only half copied have been removed again.</value></data>
+  <data name="FilesUploadFolder" xml:space="preserve"><value>Copy folder to device …</value></data>
+  <data name="FilesUploadFolderPickerTitle" xml:space="preserve"><value>Choose a folder to copy to the device</value></data>
+  <data name="FilesUploadPickerTitle" xml:space="preserve"><value>Choose files to copy to the device</value></data>
+  <data name="FilesVolumeFreeFormat" xml:space="preserve"><value>{0} free of {1}</value></data>
+  <data name="Hardware5G" xml:space="preserve"><value>5G</value></data>
+  <data name="HardwareBluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="HardwareCameraBack" xml:space="preserve"><value>Back camera</value></data>
+  <data name="HardwareCameraFront" xml:space="preserve"><value>Front camera</value></data>
+  <data name="HardwareCameras" xml:space="preserve"><value>Cameras</value></data>
+  <data name="HardwareDisplay" xml:space="preserve"><value>Display</value></data>
+  <data name="HardwareDisplayNumberFormat" xml:space="preserve"><value>Display {0}</value></data>
+  <data name="HardwareDisplaySizeFormat" xml:space="preserve"><value>{0} × {1} pixels</value></data>
+  <data name="HardwareDisplayValueFormat" xml:space="preserve"><value>{0} × {1} pixels, up to {2:0} Hz</value></data>
+  <data name="HardwareEsim" xml:space="preserve"><value>eSIM</value></data>
+  <data name="HardwareFace" xml:space="preserve"><value>Face unlock</value></data>
+  <data name="HardwareFailed" xml:space="preserve"><value>The hardware couldn't be read.</value></data>
+  <data name="HardwareFingerprint" xml:space="preserve"><value>Fingerprint</value></data>
+  <data name="HardwareFlash" xml:space="preserve"><value>Flash</value></data>
+  <data name="HardwareGroupCameras" xml:space="preserve"><value>Cameras</value></data>
+  <data name="HardwareGroupConnections" xml:space="preserve"><value>Connections</value></data>
+  <data name="HardwareGroupDisplays" xml:space="preserve"><value>Displays</value></data>
+  <data name="HardwareGroupSecurity" xml:space="preserve"><value>Unlocking</value></data>
+  <data name="HardwareGroupSensors" xml:space="preserve"><value>Sensors</value></data>
+  <data name="HardwareInfrared" xml:space="preserve"><value>Infrared (remote control)</value></data>
+  <data name="HardwareLoading" xml:space="preserve"><value>Reading the hardware …</value></data>
+  <data name="HardwareMegapixelsFormat" xml:space="preserve"><value>{0:0.#} megapixels</value></data>
+  <data name="HardwareMissing" xml:space="preserve"><value>Not present</value></data>
+  <data name="HardwareMobile" xml:space="preserve"><value>Mobile network</value></data>
+  <data name="HardwareNfc" xml:space="preserve"><value>NFC (contactless payment)</value></data>
+  <data name="HardwareNote" xml:space="preserve"><value>What the phone reports about itself. It says the part exists, not that it works: a broken sensor usually still shows up here.</value></data>
+  <data name="HardwarePresent" xml:space="preserve"><value>Present</value></data>
+  <data name="HardwareUnknown" xml:space="preserve"><value>Not known</value></data>
+  <data name="HardwareUsbHost" xml:space="preserve"><value>USB devices (OTG)</value></data>
+  <data name="HardwareUwb" xml:space="preserve"><value>Ultra-wideband (UWB)</value></data>
+  <data name="HardwareWifi" xml:space="preserve"><value>Wi-Fi</value></data>
+  <data name="HelpCable" xml:space="preserve"><value>Still nothing? Try another cable or USB port: some cables only charge.</value></data>
+  <data name="HelpConnectTitle" xml:space="preserve"><value>Connect a device</value></data>
+  <data name="HelpSamsungAutoBlocker" xml:space="preserve"><value>Samsung: if nothing happens, turn off Auto Blocker (Settings › Security and privacy › Auto Blocker). It blocks USB commands.</value></data>
+  <data name="HelpStep1" xml:space="preserve"><value>Turn on the developer options.</value></data>
+  <data name="HelpStep1Detail" xml:space="preserve"><value>Settings › About phone › Software information › tap "Build number" seven times. On Pixel: Settings › About phone › Build number.</value></data>
+  <data name="HelpStep2" xml:space="preserve"><value>Turn on USB debugging.</value></data>
+  <data name="HelpStep2Detail" xml:space="preserve"><value>Settings › Developer options › USB debugging.</value></data>
+  <data name="HelpStep3" xml:space="preserve"><value>Connect the cable and allow access.</value></data>
+  <data name="HelpStep3Detail" xml:space="preserve"><value>Unlock the phone. When "Allow USB debugging?" appears, tick "Always allow from this computer" and tap Allow.</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>Turn on USB debugging (once per phone)</value></data>
+  <data name="HintAuthorizing" xml:space="preserve"><value>The phone and this computer are exchanging keys. This usually takes only a moment.</value></data>
+  <data name="HintConnecting" xml:space="preserve"><value>Reading the device. This takes a few seconds.</value></data>
+  <data name="HintError" xml:space="preserve"><value>The device couldn't be read. Unplug it and reconnect, or try again.</value></data>
+  <data name="HintFastboot" xml:space="preserve"><value>The device is in the bootloader (fastboot). Restart it to get back to Android.</value></data>
+  <data name="HintLocked" xml:space="preserve"><value>The phone was restarted and hasn't been unlocked since. Until then Android keeps photos, files, accounts and app data encrypted, so most functions can't work yet. Unlock the phone once (PIN, pattern or password); the app continues by itself.</value></data>
+  <data name="HintOffline" xml:space="preserve"><value>The phone is connected but doesn't answer. Unlock it, or unplug and reconnect the cable.</value></data>
+  <data name="HintRecovery" xml:space="preserve"><value>The device is in recovery mode. Device information is only available once Android has started.</value></data>
+  <data name="HintRestarting" xml:space="preserve"><value>The device is restarting. It will appear again in a moment. You may need to unlock it.</value></data>
+  <data name="HintSideload" xml:space="preserve"><value>The device waits for an update over USB (sideload). Restart it to get back to Android.</value></data>
+  <data name="HintUnauthorized" xml:space="preserve"><value>Unlock the phone and tap Allow in "Allow USB debugging?". No dialog? Unplug and reconnect the cable. If it still doesn't appear: Developer options › Revoke USB debugging authorizations, then reconnect.</value></data>
+  <data name="ImeiNoTelephony" xml:space="preserve"><value>No IMEI: this device has no mobile network.</value></data>
+  <data name="ImeiNotPermitted" xml:space="preserve"><value>The IMEI isn't readable over USB on this device (Android or the manufacturer blocks it). Dial *#06# on the phone to see it.</value></data>
+  <data name="LocationActiveFormat" xml:space="preserve"><value>Simulated location: {0}</value></data>
+  <data name="LocationActiveHint" xml:space="preserve"><value>A notification on the phone shows this as long as it is on. It ends when you go back to the real location or restart the phone.</value></data>
+  <data name="LocationFailed" xml:space="preserve"><value>The location couldn’t be set.</value></data>
+  <data name="LocationForget" xml:space="preserve"><value>Remove</value></data>
+  <data name="LocationInputHint" xml:space="preserve"><value>Find the place on a map in your browser and copy the link or the coordinates (in Google Maps: right-click the place and click the numbers at the top). Paste it here.</value></data>
+  <data name="LocationInputInvalid" xml:space="preserve"><value>That isn’t a position. Paste coordinates (like 52.5163, 13.3777) or a link from Google Maps or OpenStreetMap. Place names don’t work here.</value></data>
+  <data name="LocationInputName" xml:space="preserve"><value>Coordinates or map link</value></data>
+  <data name="LocationLimits" xml:space="preserve"><value>Many apps notice a simulated location and ignore it or refuse to work, banking apps and some games for example. The list above stays on this PC only.</value></data>
+  <data name="LocationLimitsTitle" xml:space="preserve"><value>Good to know</value></data>
+  <data name="LocationNeedDevice" xml:space="preserve"><value>Connect a device and allow USB debugging to change its location.</value></data>
+  <data name="LocationNotAllowed" xml:space="preserve"><value>The phone didn’t allow the simulated location. In Developer options, check that “Select mock location app” is set to “DroidDevice Studio Companion”, then try again.</value></data>
+  <data name="LocationOpenGoogleMaps" xml:space="preserve"><value>Open Google Maps</value></data>
+  <data name="LocationOpenOpenStreetMap" xml:space="preserve"><value>Open OpenStreetMap</value></data>
+  <data name="LocationPreviewFormat" xml:space="preserve"><value>Understood: {0}</value></data>
+  <data name="LocationReal" xml:space="preserve"><value>The phone uses its real location.</value></data>
+  <data name="LocationRecentTitle" xml:space="preserve"><value>Used before</value></data>
+  <data name="LocationSet" xml:space="preserve"><value>Set location</value></data>
+  <data name="LocationSetTitle" xml:space="preserve"><value>Choose a place</value></data>
+  <data name="LocationShowOnMap" xml:space="preserve"><value>Show on map</value></data>
+  <data name="LocationStop" xml:space="preserve"><value>Use real location</value></data>
+  <data name="LocationStopFailed" xml:space="preserve"><value>The real location couldn’t be restored. Restarting the phone also ends the simulated location.</value></data>
+  <data name="LocationSubtitle" xml:space="preserve"><value>The phone reports a place you choose here instead of its real location, to every app.</value></data>
+  <data name="LocationUse" xml:space="preserve"><value>Use</value></data>
+  <data name="LocationWorking" xml:space="preserve"><value>Setting the location on the phone …</value></data>
+  <data name="LogClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="LogCopyHint" xml:space="preserve"><value>Select lines and press Ctrl+C to copy them.</value></data>
+  <data name="LogExport" xml:space="preserve"><value>Save …</value></data>
+  <data name="LogFileType" xml:space="preserve"><value>Text file</value></data>
+  <data name="LogLevel" xml:space="preserve"><value>Show</value></data>
+  <data name="LogLevelAll" xml:space="preserve"><value>All messages</value></data>
+  <data name="LogLevelErrors" xml:space="preserve"><value>Errors only</value></data>
+  <data name="LogLevelWarnings" xml:space="preserve"><value>Warnings and errors</value></data>
+  <data name="LogLineCountFormat" xml:space="preserve"><value>{0} of {1} lines</value></data>
+  <data name="LogPause" xml:space="preserve"><value>Pause scrolling</value></data>
+  <data name="LogSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="LogStart" xml:space="preserve"><value>Start</value></data>
+  <data name="LogStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="LogStreamFailed" xml:space="preserve"><value>The live log couldn't be started.</value></data>
+  <data name="LogWaitingForDevice" xml:space="preserve"><value>The connection to the device was interrupted. The log continues by itself as soon as the device is ready again.</value></data>
+  <data name="MediaAlbumFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="MediaAlbumNone" xml:space="preserve"><value>Without album</value></data>
+  <data name="MediaAllAlbums" xml:space="preserve"><value>All albums</value></data>
+  <data name="MediaConfirmDeleteFormat" xml:space="preserve"><value>{0} will be deleted from the device for good. There is no recycle bin here; a gallery that syncs with a cloud may delete it there too.</value></data>
+  <data name="MediaConfirmTrashFormat" xml:space="preserve"><value>Move {0} to the trash? It stays there for 30 days and can be restored in the phone’s gallery app. A gallery that syncs with a cloud may move it to the trash there too.</value></data>
+  <data name="MediaCountFormat" xml:space="preserve"><value>{0} photos, {1} videos</value></data>
+  <data name="MediaDelete" xml:space="preserve"><value>Delete</value></data>
+  <data name="MediaDeletedFormat" xml:space="preserve"><value>{0} deleted.</value></data>
+  <data name="MediaDeletePermanently" xml:space="preserve"><value>Delete permanently instead (frees the space right away)</value></data>
+  <data name="MediaDimensionsFormat" xml:space="preserve"><value>{0} × {1}</value></data>
+  <data name="MediaDownload" xml:space="preserve"><value>Copy to PC …</value></data>
+  <data name="MediaDropHere" xml:space="preserve"><value>Copy to the device</value></data>
+  <data name="MediaEmpty" xml:space="preserve"><value>No photos or videos on this device.</value></data>
+  <data name="MediaFieldAlbum" xml:space="preserve"><value>Album</value></data>
+  <data name="MediaFieldDate" xml:space="preserve"><value>Date</value></data>
+  <data name="MediaFieldDimensions" xml:space="preserve"><value>Dimensions</value></data>
+  <data name="MediaFieldDuration" xml:space="preserve"><value>Length</value></data>
+  <data name="MediaFieldPath" xml:space="preserve"><value>On the device</value></data>
+  <data name="MediaFieldSize" xml:space="preserve"><value>Size</value></data>
+  <data name="MediaKindAll" xml:space="preserve"><value>Photos and videos</value></data>
+  <data name="MediaKindImages" xml:space="preserve"><value>Photos only</value></data>
+  <data name="MediaKindVideos" xml:space="preserve"><value>Videos only</value></data>
+  <data name="MediaLoadFailed" xml:space="preserve"><value>The photos and videos couldn’t be read.</value></data>
+  <data name="MediaLoading" xml:space="preserve"><value>Reading photos and videos …</value></data>
+  <data name="MediaManyItemsFormat" xml:space="preserve"><value>{0} photos and videos</value></data>
+  <data name="MediaMoveToTrash" xml:space="preserve"><value>Move to trash</value></data>
+  <data name="MediaMtpConnectedFormat" xml:space="preserve"><value>Connected over “File transfer” (without USB debugging): {0}. The page shows the camera, picture, movie and download folders. Deleting is permanent here (no trash), and the large view is only as sharp as Windows’ preview.</value></data>
+  <data name="MediaMtpLocked" xml:space="preserve"><value>The phone is connected, but doesn’t share its storage. Unlock it, tap the USB notification and choose “File transfer”, then refresh.</value></data>
+  <data name="MediaNeedDevice" xml:space="preserve"><value>Connect a device and allow USB debugging to see its photos and videos. Without USB debugging: unlock the phone, tap the USB notification and choose “File transfer”.</value></data>
+  <data name="MediaNoMatch" xml:space="preserve"><value>Nothing in this selection.</value></data>
+  <data name="MediaNoThumbnails" xml:space="preserve"><value>Previews need the DroidDevice Studio helper app, which this build doesn’t contain.</value></data>
+  <data name="MediaNotMediaFormat" xml:space="preserve"><value>“{0}” is not a photo or video. Use the Files page for other files.</value></data>
+  <data name="MediaOneItemFormat" xml:space="preserve"><value>“{0}”</value></data>
+  <data name="MediaRestored" xml:space="preserve"><value>Restored from the trash.</value></data>
+  <data name="MediaRestoredPartlyFormat" xml:space="preserve"><value>Restored; {0} could not be brought back. Look for them in the gallery’s trash.</value></data>
+  <data name="MediaRestoreFailed" xml:space="preserve"><value>Restoring from the trash didn’t work. The items are in the gallery’s trash on the phone.</value></data>
+  <data name="MediaSelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="MediaSelectedFormat" xml:space="preserve"><value>{0} selected ({1})</value></data>
+  <data name="MediaSelectHint" xml:space="preserve"><value>Click to select, Ctrl or Shift for several.</value></data>
+  <data name="MediaSelectNone" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="MediaSubtitle" xml:space="preserve"><value>Everything the gallery on the selected device shows.</value></data>
+  <data name="MediaThumbnailsFailed" xml:space="preserve"><value>Previews couldn’t be loaded.</value></data>
+  <data name="MediaTrashedFormat" xml:space="preserve"><value>{0} moved to the trash. You can restore it in the phone’s gallery for 30 days.</value></data>
+  <data name="MediaTrashedPartlyFormat" xml:space="preserve"><value>{0} moved to the trash; {1} could not be moved (they are still there).</value></data>
+  <data name="MediaUndoTrash" xml:space="preserve"><value>Undo</value></data>
+  <data name="MediaUpload" xml:space="preserve"><value>Copy to device …</value></data>
+  <data name="MediaUploadFileType" xml:space="preserve"><value>Photos and videos</value></data>
+  <data name="MediaUploadHint" xml:space="preserve"><value>Copied photos go to the album “DroidDevice Studio”.</value></data>
+  <data name="MediaUploadPickerTitle" xml:space="preserve"><value>Choose photos and videos to copy to the device</value></data>
+  <data name="MediaViewerLoading" xml:space="preserve"><value>Loading the large picture …</value></data>
+  <data name="MediaViewerNext" xml:space="preserve"><value>Next</value></data>
+  <data name="MediaViewerOpen" xml:space="preserve"><value>View large</value></data>
+  <data name="MediaViewerOpenFailed" xml:space="preserve"><value>The original couldn’t be copied to the PC. Is the phone still connected?</value></data>
+  <data name="MediaViewerOpenOriginal" xml:space="preserve"><value>Open original on this PC</value></data>
+  <data name="MediaViewerPlay" xml:space="preserve"><value>Play on this PC</value></data>
+  <data name="MediaViewerPositionFormat" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="MediaViewerPrevious" xml:space="preserve"><value>Previous</value></data>
+  <data name="MediaViewerUnsupported" xml:space="preserve"><value>This file type can’t be opened on the PC.</value></data>
+  <data name="MessagesAccessDenied" xml:space="preserve"><value>This device doesn’t allow reading messages over USB debugging. Some manufacturers block it.</value></data>
+  <data name="MessagesAttachment" xml:space="preserve"><value>Attachment</value></data>
+  <data name="MessagesAttachmentSavedFormat" xml:space="preserve"><value>Saved as “{0}”.</value></data>
+  <data name="MessagesAttachmentSaveFailed" xml:space="preserve"><value>The attachment couldn’t be saved.</value></data>
+  <data name="MessagesAttachmentsMissingFormat" xml:space="preserve"><value>{0} attachments couldn’t be read and are missing from the backup.</value></data>
+  <data name="MessagesBackup" xml:space="preserve"><value>Back up …</value></data>
+  <data name="MessagesBackupTip" xml:space="preserve"><value>Saves a file in the format of the app “SMS Backup &amp; Restore”, which can put it back on any Android phone.</value></data>
+  <data name="MessagesCallsCountFormat" xml:space="preserve"><value>{0} calls</value></data>
+  <data name="MessagesDismiss" xml:space="preserve"><value>OK</value></data>
+  <data name="MessagesExportedFormat" xml:space="preserve"><value>{0} entries saved in “{1}”. The file contains personal data; keep it safe.</value></data>
+  <data name="MessagesExportFailed" xml:space="preserve"><value>The backup couldn’t be saved.</value></data>
+  <data name="MessagesLoadFailed" xml:space="preserve"><value>The messages couldn’t be read.</value></data>
+  <data name="MessagesLoading" xml:space="preserve"><value>Reading messages and calls …</value></data>
+  <data name="MessagesNeedDevice" xml:space="preserve"><value>Connect a device and allow USB debugging to see its messages.</value></data>
+  <data name="MessagesNoCalls" xml:space="preserve"><value>The call log is empty.</value></data>
+  <data name="MessagesNoMatch" xml:space="preserve"><value>Nothing matches your search.</value></data>
+  <data name="MessagesNoSms" xml:space="preserve"><value>There are no SMS or MMS on this device.</value></data>
+  <data name="MessagesRcsNote" xml:space="preserve"><value>SMS and MMS are shown. Chat messages (RCS, WhatsApp …) stay inside their app; Android doesn’t hand them out.</value></data>
+  <data name="MessagesReadingAttachmentsFormat" xml:space="preserve"><value>Reading attachments ({0} of {1}) …</value></data>
+  <data name="MessagesRestoreHint" xml:space="preserve"><value>To restore: copy the file to the phone and open it in “SMS Backup &amp; Restore”.</value></data>
+  <data name="MessagesSaveAttachment" xml:space="preserve"><value>Save …</value></data>
+  <data name="MessagesSaveText" xml:space="preserve"><value>Save as text …</value></data>
+  <data name="MessagesSaveTextTip" xml:space="preserve"><value>A readable text file, e.g. to print or to keep. It can’t be restored.</value></data>
+  <data name="MessagesSearch" xml:space="preserve"><value>Search names, numbers, text</value></data>
+  <data name="MessagesSelectHint" xml:space="preserve"><value>Select a conversation to read it.</value></data>
+  <data name="MessagesSmsCountFormat" xml:space="preserve"><value>{0} messages in {1} conversations</value></data>
+  <data name="MessagesStatusDraft" xml:space="preserve"><value>Draft</value></data>
+  <data name="MessagesStatusFailed" xml:space="preserve"><value>Not sent</value></data>
+  <data name="MessagesStatusQueued" xml:space="preserve"><value>Waiting to be sent</value></data>
+  <data name="MessagesSubtitle" xml:space="preserve"><value>SMS, MMS and the call log of the device.</value></data>
+  <data name="MessagesTabCalls" xml:space="preserve"><value>Calls</value></data>
+  <data name="MessagesTabSms" xml:space="preserve"><value>SMS &amp; MMS</value></data>
+  <data name="MessagesTextFileType" xml:space="preserve"><value>Text file</value></data>
+  <data name="MessagesUnknownNumber" xml:space="preserve"><value>Unknown number</value></data>
+  <data name="MessagesXmlFileType" xml:space="preserve"><value>Backup (SMS Backup &amp; Restore)</value></data>
+  <data name="MirrorAudio" xml:space="preserve"><value>Play the sound of the device on the PC</value></data>
+  <data name="MirrorAudioNote" xml:space="preserve"><value>Sound needs Android 11 or newer. This device is mirrored without sound.</value></data>
+  <data name="MirrorDescription" xml:space="preserve"><value>Shows the screen of the device in a window on the PC. You can use the device there with mouse and keyboard.</value></data>
+  <data name="MirrorDisconnected" xml:space="preserve"><value>Mirroring ended because the device was disconnected or is restarting.</value></data>
+  <data name="MirrorDisplay" xml:space="preserve"><value>Screen</value></data>
+  <data name="MirrorDisplayMain" xml:space="preserve"><value>Main screen</value></data>
+  <data name="MirrorDisplayNumberFormat" xml:space="preserve"><value>Screen {0}</value></data>
+  <data name="MirrorDisplaySizeFormat" xml:space="preserve"><value>{0} ({1} × {2})</value></data>
+  <data name="MirrorDownloadFailed" xml:space="preserve"><value>The mirroring tool could not be downloaded. Check the internet connection and try again.</value></data>
+  <data name="MirrorDownloading" xml:space="preserve"><value>Getting the mirroring tool ready (scrcpy, about 11 MB, only the first time) …</value></data>
+  <data name="MirrorFailed" xml:space="preserve"><value>Mirroring could not be started.</value></data>
+  <data name="MirrorFailedHint" xml:space="preserve"><value>Unlock the device and try again. On some devices (e.g. Xiaomi) mouse and keyboard also need “USB debugging (Security settings)” in the developer options.</value></data>
+  <data name="MirrorPlayRecording" xml:space="preserve"><value>Play</value></data>
+  <data name="MirrorQuality" xml:space="preserve"><value>Picture quality</value></data>
+  <data name="MirrorQualityFullHd" xml:space="preserve"><value>Full HD (1920 px)</value></data>
+  <data name="MirrorQualityOriginal" xml:space="preserve"><value>Original (sharpest)</value></data>
+  <data name="MirrorQualitySaver" xml:space="preserve"><value>Saving (for slow PCs or connections)</value></data>
+  <data name="MirrorRecord" xml:space="preserve"><value>Record a video (saved in Videos › DroidDevice Studio)</value></data>
+  <data name="MirrorRecordingHide" xml:space="preserve"><value>Hide</value></data>
+  <data name="MirrorRecordingSavedFormat" xml:space="preserve"><value>Recording saved in Videos › DroidDevice Studio as “{0}”.</value></data>
+  <data name="MirrorRunning" xml:space="preserve"><value>The mirror window is open. To end, close the window or click “Stop mirroring”.</value></data>
+  <data name="MirrorRunningRecording" xml:space="preserve"><value>The mirror window is open and recording. To end, close the window or click “Stop mirroring”; the video is saved then.</value></data>
+  <data name="MirrorScreenOff" xml:space="preserve"><value>Turn the screen of the device off meanwhile (it keeps working)</value></data>
+  <data name="MirrorStart" xml:space="preserve"><value>Start mirroring</value></data>
+  <data name="MirrorStop" xml:space="preserve"><value>Stop mirroring</value></data>
+  <data name="MirrorTips" xml:space="preserve"><value>In the window: right-click = Back, middle-click = Home. Copy and paste work between the PC and the device.</value></data>
+  <data name="MirrorTitle" xml:space="preserve"><value>Screen mirroring</value></data>
+  <data name="MirrorWindowRemembered" xml:space="preserve"><value>The window opens where you left it last time.</value></data>
+  <data name="MirrorWindowReset" xml:space="preserve"><value>Reset window position</value></data>
+  <data name="NavApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="NavBackup" xml:space="preserve"><value>Backup</value></data>
+  <data name="NavContacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="NavDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="NavDiagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="NavFiles" xml:space="preserve"><value>Files</value></data>
+  <data name="NavLocation" xml:space="preserve"><value>Location</value></data>
+  <data name="NavMedia" xml:space="preserve"><value>Photos &amp; videos</value></data>
+  <data name="NavMessages" xml:space="preserve"><value>Messages</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="NavStart" xml:space="preserve"><value>Start</value></data>
+  <data name="NavStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="NavTransfer" xml:space="preserve"><value>Transfer</value></data>
+  <data name="PercentFormat" xml:space="preserve"><value>{0} %</value></data>
+  <data name="PowerCelsiusFormat" xml:space="preserve"><value>{0:0.0} °C</value></data>
+  <data name="PowerChargerLabel" xml:space="preserve"><value>Charger offers</value></data>
+  <data name="PowerCharging" xml:space="preserve"><value>Charging</value></data>
+  <data name="PowerFailed" xml:space="preserve"><value>The device couldn't be restarted.</value></data>
+  <data name="PowerFull" xml:space="preserve"><value>Fully charged</value></data>
+  <data name="PowerLoading" xml:space="preserve"><value>Reading values …</value></data>
+  <data name="PowerMilliampsFormat" xml:space="preserve"><value>{0:N0} mA</value></data>
+  <data name="PowerNoEffect" xml:space="preserve"><value>The device didn't react. Unlock it and try again.</value></data>
+  <data name="PowerNotCharging" xml:space="preserve"><value>Connected, not charging</value></data>
+  <data name="PowerNotReported" xml:space="preserve"><value>Not reported by the phone</value></data>
+  <data name="PowerNowTitle" xml:space="preserve"><value>Right now</value></data>
+  <data name="PowerOffSent" xml:space="preserve"><value>The device is turning off.</value></data>
+  <data name="PowerOnBattery" xml:space="preserve"><value>Running on battery</value></data>
+  <data name="PowerSending" xml:space="preserve"><value>Sending …</value></data>
+  <data name="PowerStateLabel" xml:space="preserve"><value>State</value></data>
+  <data name="PowerThermalNote" xml:space="preserve"><value>Values as the phone reports them. Above 45 °C a phone usually slows down to protect itself.</value></data>
+  <data name="PowerThermalTitle" xml:space="preserve"><value>Temperatures</value></data>
+  <data name="PowerThrottleCritical" xml:space="preserve"><value>Hot: the phone is slowing down strongly and may close apps or turn off.</value></data>
+  <data name="PowerThrottleLight" xml:space="preserve"><value>Slightly warm: the phone holds back a little.</value></data>
+  <data name="PowerThrottleModerate" xml:space="preserve"><value>Warm: the phone is slowing down noticeably to cool off.</value></data>
+  <data name="PowerThrottleNone" xml:space="preserve"><value>Normal: the phone isn't slowing down because of heat.</value></data>
+  <data name="PowerThrottleUnknown" xml:space="preserve"><value>The phone doesn't report whether it is slowing down.</value></data>
+  <data name="PowerVoltageLabel" xml:space="preserve"><value>Voltage</value></data>
+  <data name="PowerVoltsFormat" xml:space="preserve"><value>{0:0.00} V</value></data>
+  <data name="PowerWattsFormat" xml:space="preserve"><value>{0:0.0} W</value></data>
+  <data name="PowerWattsLabel" xml:space="preserve"><value>Power</value></data>
+  <data name="RegionEurope" xml:space="preserve"><value>Europe (open firmware)</value></data>
+  <data name="RestoreApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="RestoreAppsHint" xml:space="preserve"><value>Installs missing apps and older versions; without their data.</value></data>
+  <data name="RestoreAppsNoData" xml:space="preserve"><value>Apps start fresh: sign in again where needed. Updates come from the Play Store as usual.</value></data>
+  <data name="RestoreBackupLabel" xml:space="preserve"><value>Backup</value></data>
+  <data name="RestoreCancelled" xml:space="preserve"><value>Restore cancelled</value></data>
+  <data name="RestoreContacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="RestoreContactsHint" xml:space="preserve"><value>Opens the import of the Contacts app on the phone: unlock it, choose the account and confirm. Contacts already there may show up twice.</value></data>
+  <data name="RestoreDone" xml:space="preserve"><value>Restore complete</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>The restore couldn’t be completed.</value></data>
+  <data name="RestoreFiles" xml:space="preserve"><value>Photos and files</value></data>
+  <data name="RestoreFilesHint" xml:space="preserve"><value>Copies back what’s missing on the device, to its old place.</value></data>
+  <data name="RestoreMessages" xml:space="preserve"><value>Messages and call log</value></data>
+  <data name="RestoreMessagesHint" xml:space="preserve"><value>Puts the file into Download on the phone. Open it there with the app “SMS Backup &amp; Restore” to bring the messages back.</value></data>
+  <data name="RestoreOtherDevice" xml:space="preserve"><value>This backup comes from another device. That’s fine, e.g. when moving to a new phone.</value></data>
+  <data name="RestorePassword" xml:space="preserve"><value>Password of this backup</value></data>
+  <data name="RestoreResultAppsFailedFormat" xml:space="preserve"><value>Not installed: {0}</value></data>
+  <data name="RestoreResultAppsFormat" xml:space="preserve"><value>{0} apps installed, {1} were already up to date.</value></data>
+  <data name="RestoreResultContacts" xml:space="preserve"><value>The Contacts app is open on the phone: unlock it, choose the account and confirm the import.</value></data>
+  <data name="RestoreResultContactsNoApp" xml:space="preserve"><value>The phone has no app that imports contacts from a file.</value></data>
+  <data name="RestoreResultFilesFormat" xml:space="preserve"><value>{0} files copied back, {1} were already on the device.</value></data>
+  <data name="RestoreResultMessagesFormat" xml:space="preserve"><value>Messages are in “{0}” on the phone. Open “SMS Backup &amp; Restore” there and choose “Restore”.</value></data>
+  <data name="RestoreResultNoCardFormat" xml:space="preserve"><value>{0} files belong on an SD card that isn’t in the device right now. Insert that card and restore again.</value></data>
+  <data name="RestoreSettingsAllSame" xml:space="preserve"><value>All saved settings are already set like this on the device.</value></data>
+  <data name="RestoreSettingsAppliedFormat" xml:space="preserve"><value>{0} settings applied.</value></data>
+  <data name="RestoreSettingsApply" xml:space="preserve"><value>Apply selected</value></data>
+  <data name="RestoreSettingsChangeFormat" xml:space="preserve"><value>Now: {0}  →  From the backup: {1}</value></data>
+  <data name="RestoreSettingsCompare" xml:space="preserve"><value>Compare settings …</value></data>
+  <data name="RestoreSettingsDifferentFormat" xml:space="preserve"><value>{0} settings differ ({1} are already the same):</value></data>
+  <data name="RestoreSettingsFailed" xml:space="preserve"><value>The settings couldn’t be read or applied.</value></data>
+  <data name="RestoreSettingsHint" xml:space="preserve"><value>Compare first: you see what would change and pick what to take over. Works on another phone too; what it doesn’t have is left out.</value></data>
+  <data name="RestoreSettingsLoading" xml:space="preserve"><value>Reading settings …</value></data>
+  <data name="RestoreSettingsNotOnDeviceFormat" xml:space="preserve"><value>{0}: this device doesn’t have this setting.</value></data>
+  <data name="RestoreSettingsTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="RestoreSettingsToneMissingFormat" xml:space="preserve"><value>{0}: the tone “{1}” doesn’t exist on this device.</value></data>
+  <data name="RestoreSettingsWifiFormat" xml:space="preserve"><value>{0} saved Wi-Fi networks: {1}. Android doesn’t hand out their passwords, so connect to them again on the phone. If you set up the phone with your Google account, Google brings them back by itself.</value></data>
+  <data name="RestoreSnapshotLabel" xml:space="preserve"><value>Contacts and messages from</value></data>
+  <data name="RestoreStageApps" xml:space="preserve"><value>Installing apps …</value></data>
+  <data name="RestoreStageContacts" xml:space="preserve"><value>Opening the Contacts app …</value></data>
+  <data name="RestoreStageFiles" xml:space="preserve"><value>Copying files back …</value></data>
+  <data name="RestoreStageMessages" xml:space="preserve"><value>Copying messages to the phone …</value></data>
+  <data name="RestoreStart" xml:space="preserve"><value>Restore</value></data>
+  <data name="RestoreSubtitle" xml:space="preserve"><value>Onto the connected device. Nothing on it is overwritten or deleted.</value></data>
+  <data name="RestoreTitle" xml:space="preserve"><value>Restore</value></data>
+  <data name="RestoreWrongPassword" xml:space="preserve"><value>Wrong password.</value></data>
+  <data name="RestoreWrongPasswordHint" xml:space="preserve"><value>Nothing was changed on the device. Check the password (upper and lower case count) and try again.</value></data>
+  <data name="SamsungFieldColor" xml:space="preserve"><value>Color</value></data>
+  <data name="SamsungFieldManufactured" xml:space="preserve"><value>Manufactured</value></data>
+  <data name="SamsungFieldProductCode" xml:space="preserve"><value>Product code</value></data>
+  <data name="SamsungFieldRegion" xml:space="preserve"><value>Region (CSC)</value></data>
+  <data name="ScreenshotClose" xml:space="preserve"><value>Close preview</value></data>
+  <data name="ScreenshotFailed" xml:space="preserve"><value>The screenshot couldn’t be taken.</value></data>
+  <data name="ScreenshotHintNoImage" xml:space="preserve"><value>The device didn’t deliver an image. Turn the screen on, unlock the device and try again.</value></data>
+  <data name="ScreenshotOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="ScreenshotPreviewName" xml:space="preserve"><value>Screenshot preview</value></data>
+  <data name="ScreenshotSavedFormat" xml:space="preserve"><value>Saved in Pictures › DroidDevice Studio as “{0}”.</value></data>
+  <data name="ScreenshotSaveFailed" xml:space="preserve"><value>The screenshot couldn’t be saved on this PC.</value></data>
+  <data name="ScreenshotSecureNote" xml:space="preserve"><value>Apps that protect their content, such as banking or streaming apps, appear black.</value></data>
+  <data name="ScreenshotShowInFolder" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="ScreenshotTake" xml:space="preserve"><value>Take screenshot</value></data>
+  <data name="ScreenshotTaking" xml:space="preserve"><value>Taking the screenshot …</value></data>
+  <data name="SecurityBootGreen" xml:space="preserve"><value>Original</value></data>
+  <data name="SecurityBootGreenExplanation" xml:space="preserve"><value>At startup Android confirmed that the system comes from the manufacturer.</value></data>
+  <data name="SecurityBootloader" xml:space="preserve"><value>Bootloader</value></data>
+  <data name="SecurityBootloaderLocked" xml:space="preserve"><value>Locked</value></data>
+  <data name="SecurityBootloaderLockedExplanation" xml:space="preserve"><value>Only software from the manufacturer can start.</value></data>
+  <data name="SecurityBootloaderUnlocked" xml:space="preserve"><value>Unlocked</value></data>
+  <data name="SecurityBootloaderUnlockedExplanation" xml:space="preserve"><value>Modified software can start. Banking apps and Google Wallet often stop working; when buying a used device, be careful.</value></data>
+  <data name="SecurityBootOrange" xml:space="preserve"><value>Not checked</value></data>
+  <data name="SecurityBootOrangeExplanation" xml:space="preserve"><value>Because the bootloader is unlocked, Android doesn’t check the system at startup.</value></data>
+  <data name="SecurityBootRed" xml:space="preserve"><value>Check failed</value></data>
+  <data name="SecurityBootRedExplanation" xml:space="preserve"><value>The system is damaged or was modified.</value></data>
+  <data name="SecurityBootYellow" xml:space="preserve"><value>Own signature</value></data>
+  <data name="SecurityBootYellowExplanation" xml:space="preserve"><value>The system is signed with someone else’s key, for example a custom ROM.</value></data>
+  <data name="SecurityEncrypted" xml:space="preserve"><value>On</value></data>
+  <data name="SecurityEncryptedExplanation" xml:space="preserve"><value>Your data is stored encrypted on the device.</value></data>
+  <data name="SecurityEncryption" xml:space="preserve"><value>Encryption</value></data>
+  <data name="SecurityFrp" xml:space="preserve"><value>Factory reset protection</value></data>
+  <data name="SecurityFrpActiveExplanation" xml:space="preserve"><value>After a factory reset the device asks for this Google account. Before selling or handing it in for repair, remove the account in Settings › Accounts.</value></data>
+  <data name="SecurityFrpActiveManyFormat" xml:space="preserve"><value>Active ({0} Google accounts)</value></data>
+  <data name="SecurityFrpActiveOne" xml:space="preserve"><value>Active (1 Google account)</value></data>
+  <data name="SecurityFrpInactive" xml:space="preserve"><value>Not active</value></data>
+  <data name="SecurityFrpInactiveExplanation" xml:space="preserve"><value>No Google account is signed in. After a reset the device is free to set up.</value></data>
+  <data name="SecurityFrpSamsungAccount" xml:space="preserve"><value>A Samsung account is signed in as well; if its reactivation lock is on, the device also asks for it.</value></data>
+  <data name="SecurityKnox" xml:space="preserve"><value>Samsung Knox</value></data>
+  <data name="SecurityKnoxIntact" xml:space="preserve"><value>Intact</value></data>
+  <data name="SecurityKnoxIntactExplanation" xml:space="preserve"><value>Knox is unchanged; Samsung Wallet and Secure Folder work.</value></data>
+  <data name="SecurityKnoxTripped" xml:space="preserve"><value>Tripped</value></data>
+  <data name="SecurityKnoxTrippedExplanation" xml:space="preserve"><value>Unofficial software ran on this device once. This can’t be undone; Samsung Wallet, Secure Folder and some warranty services no longer work.</value></data>
+  <data name="SecurityNotEncrypted" xml:space="preserve"><value>Off</value></data>
+  <data name="SecurityNotEncryptedExplanation" xml:space="preserve"><value>Your data is stored unencrypted. Anyone with the device in hand could read it with tools.</value></data>
+  <data name="SecurityOemUnlock" xml:space="preserve"><value>OEM unlocking</value></data>
+  <data name="SecurityOemUnlockAllowed" xml:space="preserve"><value>Allowed</value></data>
+  <data name="SecurityOemUnlockAllowedExplanation" xml:space="preserve"><value>Developer options allow unlocking the bootloader. If you don’t need it, turn it off.</value></data>
+  <data name="SecurityOemUnlockNotAllowed" xml:space="preserve"><value>Not allowed</value></data>
+  <data name="SecurityOemUnlockNotAllowedExplanation" xml:space="preserve"><value>The bootloader can’t be unlocked without changing this in developer options first.</value></data>
+  <data name="SecurityPatch" xml:space="preserve"><value>Security update</value></data>
+  <data name="SecurityPatchOldFormat" xml:space="preserve"><value>The last security update is {0} months old. Check in Settings › Software update whether a newer one is available.</value></data>
+  <data name="SecurityPatchRecentExplanation" xml:space="preserve"><value>The device has a recent security update.</value></data>
+  <data name="SecurityRoot" xml:space="preserve"><value>Root access</value></data>
+  <data name="SecurityRootDebugBuild" xml:space="preserve"><value>Developer firmware</value></data>
+  <data name="SecurityRootDebugBuildExplanation" xml:space="preserve"><value>This is not a normal retail firmware; it allows deeper access than usual.</value></data>
+  <data name="SecurityRootFound" xml:space="preserve"><value>Found</value></data>
+  <data name="SecurityRootFoundExplanation" xml:space="preserve"><value>Apps can get full control over the device.</value></data>
+  <data name="SecurityRootNone" xml:space="preserve"><value>Not found</value></data>
+  <data name="SecurityRootNoneExplanation" xml:space="preserve"><value>No root access detected. Hidden root (for example Magisk) can’t be detected reliably without root.</value></data>
+  <data name="SecuritySelinux" xml:space="preserve"><value>App isolation (SELinux)</value></data>
+  <data name="SecuritySelinuxOff" xml:space="preserve"><value>Off</value></data>
+  <data name="SecuritySelinuxOffExplanation" xml:space="preserve"><value>The protection that keeps apps apart is off. That only happens with modified software.</value></data>
+  <data name="SecuritySelinuxOn" xml:space="preserve"><value>Active</value></data>
+  <data name="SecuritySelinuxOnExplanation" xml:space="preserve"><value>The protection that keeps apps apart is on.</value></data>
+  <data name="SecuritySummaryGood" xml:space="preserve"><value>The device is in its factory state: original system, locked bootloader, no root.</value></data>
+  <data name="SecuritySummaryUnknown" xml:space="preserve"><value>The security state couldn’t be read completely.</value></data>
+  <data name="SecuritySummaryWarning" xml:space="preserve"><value>The device was changed from its factory state. Details below.</value></data>
+  <data name="SecurityUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="SecurityUnknownExplanation" xml:space="preserve"><value>The device doesn’t report this.</value></data>
+  <data name="SecurityVerifiedBoot" xml:space="preserve"><value>System check at startup</value></data>
+  <data name="SensorAccelerometer" xml:space="preserve"><value>Motion (accelerometer)</value></data>
+  <data name="SensorBarometer" xml:space="preserve"><value>Air pressure (barometer)</value></data>
+  <data name="SensorCompass" xml:space="preserve"><value>Compass</value></data>
+  <data name="SensorGyroscope" xml:space="preserve"><value>Rotation (gyroscope)</value></data>
+  <data name="SensorHeartRate" xml:space="preserve"><value>Heart rate</value></data>
+  <data name="SensorHinge" xml:space="preserve"><value>Hinge angle (foldable)</value></data>
+  <data name="SensorLight" xml:space="preserve"><value>Light (auto brightness)</value></data>
+  <data name="SensorProximity" xml:space="preserve"><value>Proximity (screen off at the ear)</value></data>
+  <data name="SensorSteps" xml:space="preserve"><value>Step counter</value></data>
+  <data name="SettingAlarm" xml:space="preserve"><value>Alarm sound</value></data>
+  <data name="SettingAutoBrightness" xml:space="preserve"><value>Adaptive brightness</value></data>
+  <data name="SettingAutoRotate" xml:space="preserve"><value>Auto-rotate</value></data>
+  <data name="SettingAutoTime" xml:space="preserve"><value>Automatic date and time</value></data>
+  <data name="SettingAutoTimeZone" xml:space="preserve"><value>Automatic time zone</value></data>
+  <data name="SettingDialpadTones" xml:space="preserve"><value>Dial pad tones</value></data>
+  <data name="SettingFontScale" xml:space="preserve"><value>Font size</value></data>
+  <data name="SettingHaptic" xml:space="preserve"><value>Vibration feedback</value></data>
+  <data name="SettingLockSounds" xml:space="preserve"><value>Screen lock sound</value></data>
+  <data name="SettingMinutesFormat" xml:space="preserve"><value>{0} min</value></data>
+  <data name="SettingNotification" xml:space="preserve"><value>Notification sound</value></data>
+  <data name="SettingOff" xml:space="preserve"><value>Off</value></data>
+  <data name="SettingOn" xml:space="preserve"><value>On</value></data>
+  <data name="SettingRingtone" xml:space="preserve"><value>Ringtone</value></data>
+  <data name="SettingRingtone2" xml:space="preserve"><value>Ringtone (SIM 2)</value></data>
+  <data name="SettingsAbout" xml:space="preserve"><value>ABOUT</value></data>
+  <data name="SettingsAppLicense" xml:space="preserve"><value>License (GPL-3.0)</value></data>
+  <data name="SettingsAboutText" xml:space="preserve"><value>Free, open source (GNU GPL v3) and made for everyone. Uses Google's official Android platform-tools, downloaded from Google.</value></data>
+  <data name="SettingScreenTimeout" xml:space="preserve"><value>Screen timeout</value></data>
+  <data name="SettingSecondsFormat" xml:space="preserve"><value>{0} s</value></data>
+  <data name="SettingsExpert" xml:space="preserve"><value>EXPERT MODE</value></data>
+  <data name="SettingsExpertMode" xml:space="preserve"><value>Expert mode</value></data>
+  <data name="SettingsExpertModeText" xml:space="preserve"><value>Shows tools for experienced users: restarting into recovery, bootloader or Samsung's download mode, system apps (list, remove, restore), the read-only system area on the Files page and the raw device dumps under Diagnostics. Off by default.</value></data>
+  <data name="SettingsExportLogs" xml:space="preserve"><value>Save logs …</value></data>
+  <data name="SettingsGeneral" xml:space="preserve"><value>GENERAL</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsLanguageSystemFormat" xml:space="preserve"><value>Windows setting ({0})</value></data>
+  <data name="SettingsLicenses" xml:space="preserve"><value>Third-party licenses</value></data>
+  <data name="SettingsLogsExportedFormat" xml:space="preserve"><value>Saved as {0}.</value></data>
+  <data name="SettingsLogsExportFailed" xml:space="preserve"><value>The logs couldn't be saved.</value></data>
+  <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Open data folder</value></data>
+  <data name="SettingsOpenLogFolder" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="SettingsSourceCode" xml:space="preserve"><value>Source code</value></data>
+  <data name="SettingsPrivacy" xml:space="preserve"><value>Privacy policy</value></data>
+  <data name="SettingsRestartHint" xml:space="preserve"><value>Takes effect after a restart.</value></data>
+  <data name="SettingsRestartNow" xml:space="preserve"><value>Restart now</value></data>
+  <data name="SettingsSupport" xml:space="preserve"><value>SUPPORT</value></data>
+  <data name="SettingsSupportText" xml:space="preserve"><value>For a support request, save the app's logs as a zip file and attach it. The logs contain no IMEI, serial numbers or accounts.</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="SettingsThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="SettingsThemeSystem" xml:space="preserve"><value>Like Windows</value></data>
+  <data name="SettingsUpdates" xml:space="preserve"><value>VERSION</value></data>
+  <data name="SettingsVersionFormat" xml:space="preserve"><value>DroidDevice Studio {0}</value></data>
+  <data name="SettingsZipFileType" xml:space="preserve"><value>Zip file</value></data>
+  <data name="SettingTime12" xml:space="preserve"><value>12 hours</value></data>
+  <data name="SettingTime24" xml:space="preserve"><value>24 hours</value></data>
+  <data name="SettingTimeFormat" xml:space="preserve"><value>Time format</value></data>
+  <data name="SettingTouchSounds" xml:space="preserve"><value>Touch sounds</value></data>
+  <data name="SettingVibrateWhenRinging" xml:space="preserve"><value>Vibrate when ringing</value></data>
+  <data name="SettingVolumeAlarm" xml:space="preserve"><value>Alarm volume</value></data>
+  <data name="SettingVolumeMedia" xml:space="preserve"><value>Media volume</value></data>
+  <data name="SettingVolumeNotification" xml:space="preserve"><value>Notification volume</value></data>
+  <data name="SettingVolumeRing" xml:space="preserve"><value>Ring volume</value></data>
+  <data name="SettingVolumeValueFormat" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="SetupDownloadText" xml:space="preserve"><value>Downloading Google's official Android tools (about 8 MB). This happens only once.</value></data>
+  <data name="SetupDownloadTitle" xml:space="preserve"><value>Getting ready</value></data>
+  <data name="SetupFailed" xml:space="preserve"><value>The Android tools couldn't be set up.</value></data>
+  <data name="SetupFailedTitle" xml:space="preserve"><value>Couldn't get ready</value></data>
+  <data name="SetupKnoxGuard" xml:space="preserve"><value>Samsung Knox Guard</value></data>
+  <data name="SetupKnoxGuardActive" xml:space="preserve"><value>Enrolled</value></data>
+  <data name="SetupKnoxGuardActiveExplanation" xml:space="preserve"><value>The phone is registered with Samsung Knox Guard, usually because it was bought on credit or belongs to a company. The provider can lock it remotely until it is released.</value></data>
+  <data name="SetupKnoxGuardLocked" xml:space="preserve"><value>Locked</value></data>
+  <data name="SetupKnoxGuardLockedExplanation" xml:space="preserve"><value>The provider has locked the phone with Samsung Knox Guard (often for missed payments). Only the provider can unlock it.</value></data>
+  <data name="SetupManagement" xml:space="preserve"><value>Managed by</value></data>
+  <data name="SetupManagementCompany" xml:space="preserve"><value>A company or school</value></data>
+  <data name="SetupManagementCompanyExplanation" xml:space="preserve"><value>An organization manages the whole phone and can lock or erase it. When buying it, ask for proof that it was released.</value></data>
+  <data name="SetupManagementNone" xml:space="preserve"><value>Nobody</value></data>
+  <data name="SetupManagementNoneExplanation" xml:space="preserve"><value>No company or school manages this phone.</value></data>
+  <data name="SetupManagementWork" xml:space="preserve"><value>Work profile</value></data>
+  <data name="SetupManagementWorkExplanation" xml:space="preserve"><value>A work profile is set up next to the private apps. The organization manages only that profile.</value></data>
+  <data name="SetupScreenLock" xml:space="preserve"><value>Screen lock</value></data>
+  <data name="SetupScreenLockNone" xml:space="preserve"><value>None</value></data>
+  <data name="SetupScreenLockNoneExplanation" xml:space="preserve"><value>Anyone can unlock the phone. For everyday use, set up a PIN.</value></data>
+  <data name="SetupScreenLockPassword" xml:space="preserve"><value>Password</value></data>
+  <data name="SetupScreenLockPattern" xml:space="preserve"><value>Pattern</value></data>
+  <data name="SetupScreenLockPin" xml:space="preserve"><value>PIN</value></data>
+  <data name="SetupScreenLockSetExplanation" xml:space="preserve"><value>A code protects the phone. Only the kind is read, never the code.</value></data>
+  <data name="SetupSim" xml:space="preserve"><value>SIM card</value></data>
+  <data name="SetupSimAbsent" xml:space="preserve"><value>No card</value></data>
+  <data name="SetupSimAbsentExplanation" xml:space="preserve"><value>Whether the phone has a carrier lock only shows with a SIM card from another carrier.</value></data>
+  <data name="SetupSimDisabled" xml:space="preserve"><value>Blocked</value></data>
+  <data name="SetupSimDisabledExplanation" xml:space="preserve"><value>The card is blocked. Only its carrier can unblock or replace it.</value></data>
+  <data name="SetupSimNetworkLocked" xml:space="preserve"><value>Carrier lock (SIM lock)</value></data>
+  <data name="SetupSimNetworkLockedExplanation" xml:space="preserve"><value>The phone doesn’t accept cards of this carrier. Only the original carrier can remove the lock.</value></data>
+  <data name="SetupSimPin" xml:space="preserve"><value>Waiting for PIN</value></data>
+  <data name="SetupSimPinExplanation" xml:space="preserve"><value>The card waits for its PIN. That is not a fault.</value></data>
+  <data name="SetupSimPuk" xml:space="preserve"><value>PUK needed</value></data>
+  <data name="SetupSimPukExplanation" xml:space="preserve"><value>The PIN was entered wrong too often. The PUK is in the carrier’s documents.</value></data>
+  <data name="SetupSimReady" xml:space="preserve"><value>Inserted</value></data>
+  <data name="SetupSimReadyExplanation" xml:space="preserve"><value>The phone accepts this card.</value></data>
+  <data name="SetupSimSlotFormat" xml:space="preserve"><value>SIM {0}</value></data>
+  <data name="SetupSummaryAccount" xml:space="preserve"><value>Set up and signed in: after a reset the phone asks for the account. Remove it before passing the phone on.</value></data>
+  <data name="SetupSummaryBound" xml:space="preserve"><value>The phone is bound to a provider, a company or a carrier. See below.</value></data>
+  <data name="SetupSummaryFree" xml:space="preserve"><value>Set up and not bound to any account or company.</value></data>
+  <data name="SetupSummaryNotSetUp" xml:space="preserve"><value>The phone isn’t set up yet.</value></data>
+  <data name="SetupWizard" xml:space="preserve"><value>Setup</value></data>
+  <data name="SetupWizardDone" xml:space="preserve"><value>Finished</value></data>
+  <data name="SetupWizardDoneExplanation" xml:space="preserve"><value>The setup assistant of the first start was completed.</value></data>
+  <data name="SetupWizardOpen" xml:space="preserve"><value>Not finished</value></data>
+  <data name="SetupWizardOpenExplanation" xml:space="preserve"><value>The setup assistant is still running. Some features only work after it.</value></data>
+  <data name="ShowDetails" xml:space="preserve"><value>Show details</value></data>
+  <data name="SidebarDevices" xml:space="preserve"><value>DEVICES</value></data>
+  <data name="SidebarDriverHint" xml:space="preserve"><value>A phone is connected but has no working driver. See Start.</value></data>
+  <data name="SizeGigabytesFormat" xml:space="preserve"><value>{0} GB</value></data>
+  <data name="SizeKilobytesFormat" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="SizeMegabytesFormat" xml:space="preserve"><value>{0} MB</value></data>
+  <data name="StartSubtitle" xml:space="preserve"><value>Pick a task. Everything works with the USB cable, nothing to install on the phone.</value></data>
+  <data name="StartTitle" xml:space="preserve"><value>What would you like to do?</value></data>
+  <data name="StateAuthorizing" xml:space="preserve"><value>Checking permission …</value></data>
+  <data name="StateConnecting" xml:space="preserve"><value>Connecting …</value></data>
+  <data name="StateError" xml:space="preserve"><value>Problem</value></data>
+  <data name="StateFastboot" xml:space="preserve"><value>Bootloader (fastboot)</value></data>
+  <data name="StateLocked" xml:space="preserve"><value>Not unlocked yet</value></data>
+  <data name="StateOffline" xml:space="preserve"><value>Not responding</value></data>
+  <data name="StateReady" xml:space="preserve"><value>Connected</value></data>
+  <data name="StateRecovery" xml:space="preserve"><value>Recovery mode</value></data>
+  <data name="StateRestarting" xml:space="preserve"><value>Restarting …</value></data>
+  <data name="StateSideload" xml:space="preserve"><value>Sideload mode</value></data>
+  <data name="StateUnauthorized" xml:space="preserve"><value>Waiting for permission</value></data>
+  <data name="StorageAppDetailFormat" xml:space="preserve"><value>App {0} · data {1}</value></data>
+  <data name="StorageBreakdownApps" xml:space="preserve"><value>Largest apps</value></data>
+  <data name="StorageBreakdownCategories" xml:space="preserve"><value>Overview</value></data>
+  <data name="StorageBreakdownFailed" xml:space="preserve"><value>The storage could not be measured.</value></data>
+  <data name="StorageBreakdownFolders" xml:space="preserve"><value>Largest folders</value></data>
+  <data name="StorageBreakdownFresh" xml:space="preserve"><value>Measured just now. Sizes are rounded like on the phone (1 GB = 1 000 MB).</value></data>
+  <data name="StorageBreakdownListsNote" xml:space="preserve"><value>Percentages in the lists are shares of the used space. An app's size includes its data in Android/data, which is why that folder isn't listed.</value></data>
+  <data name="StorageBreakdownLoading" xml:space="preserve"><value>Measuring the storage … this takes a few seconds.</value></data>
+  <data name="StorageBreakdownStale" xml:space="preserve"><value>Android could not re-measure the apps right now, so their sizes can be up to a day old. Folders were measured just now.</value></data>
+  <data name="StorageBreakdownStart" xml:space="preserve"><value>Show what uses the space</value></data>
+  <data name="StorageCacheFormat" xml:space="preserve"><value>{0} of this is cache: temporary files the apps can download again. Android clears it by itself when space runs low.</value></data>
+  <data name="StorageCategoryAppMedia" xml:space="preserve"><value>Media from apps</value></data>
+  <data name="StorageCategoryAppMediaText" xml:space="preserve"><value>Photos, videos and voice messages that apps such as WhatsApp keep in their own folder.</value></data>
+  <data name="StorageCategoryApps" xml:space="preserve"><value>Apps</value></data>
+  <data name="StorageCategoryAppsText" xml:space="preserve"><value>The apps with everything they store: settings, offline content, game data, cache.</value></data>
+  <data name="StorageCategoryAudio" xml:space="preserve"><value>Music &amp; audio</value></data>
+  <data name="StorageCategoryDocuments" xml:space="preserve"><value>Documents</value></data>
+  <data name="StorageCategoryDownloads" xml:space="preserve"><value>Downloads</value></data>
+  <data name="StorageCategoryFree" xml:space="preserve"><value>Free</value></data>
+  <data name="StorageCategoryOtherFiles" xml:space="preserve"><value>Other files</value></data>
+  <data name="StorageCategoryOtherFilesText" xml:space="preserve"><value>Everything else in the internal storage, by folder below.</value></data>
+  <data name="StorageCategoryPhotosVideos" xml:space="preserve"><value>Photos &amp; videos</value></data>
+  <data name="StorageCategorySystem" xml:space="preserve"><value>System &amp; other</value></data>
+  <data name="StorageCategorySystemText" xml:space="preserve"><value>Android itself, temporary files and anything apps keep out of reach.</value></data>
+  <data name="StorageExplanation" xml:space="preserve"><value>Usable space is less than the advertised size: Android itself takes part of it.</value></data>
+  <data name="StorageFolderAppMedia" xml:space="preserve"><value>Android/media (media from apps)</value></data>
+  <data name="StorageFreeFormat" xml:space="preserve"><value>{0} free</value></data>
+  <data name="StorageHealthTitle" xml:space="preserve"><value>Condition</value></data>
+  <data name="StorageKindEmmc" xml:space="preserve"><value>eMMC (simpler flash memory)</value></data>
+  <data name="StorageKindLabel" xml:space="preserve"><value>Type of storage</value></data>
+  <data name="StorageKindUfs" xml:space="preserve"><value>UFS (fast flash memory)</value></data>
+  <data name="StorageKindUnknown" xml:space="preserve"><value>Not known</value></data>
+  <data name="StorageNeedDevice" xml:space="preserve"><value>Connect a device to see what uses its storage.</value></data>
+  <data name="StorageOpenAppHint" xml:space="preserve"><value>Click to open this app on the Apps page.</value></data>
+  <data name="StorageOpenFolderHint" xml:space="preserve"><value>Click to open this folder on the Files page.</value></data>
+  <data name="StorageReserveNormal" xml:space="preserve"><value>Spare blocks: normal</value></data>
+  <data name="StorageReserveUrgent" xml:space="preserve"><value>Spare blocks: almost used up. Back up your data.</value></data>
+  <data name="StorageReserveWarning" xml:space="preserve"><value>Spare blocks: 80 % used, the memory is wearing out</value></data>
+  <data name="StorageSectionBreakdown" xml:space="preserve"><value>What uses the space</value></data>
+  <data name="StorageShareBelowOne" xml:space="preserve"><value>&lt; 1 %</value></data>
+  <data name="StorageShareFormat" xml:space="preserve"><value>{0:0} %</value></data>
+  <data name="StorageSpeedClassFormat" xml:space="preserve"><value>{0} (estimate from the reading speed)</value></data>
+  <data name="StorageSpeedClassLabel" xml:space="preserve"><value>Comparable to</value></data>
+  <data name="StorageSpeedFailed" xml:space="preserve"><value>The speed test didn't work.</value></data>
+  <data name="StorageSpeedHint" xml:space="preserve"><value>Writes 256 MB to the phone's storage, reads it back and deletes the file again. Takes a few seconds. Apps running at the same time can lower the result.</value></data>
+  <data name="StorageSpeedNoSpace" xml:space="preserve"><value>Not enough free space: the test needs about 1.3 GB.</value></data>
+  <data name="StorageSpeedRead" xml:space="preserve"><value>Reading</value></data>
+  <data name="StorageSpeedReadUnavailable" xml:space="preserve"><value>Can't be measured on this phone (it would only measure the memory cache).</value></data>
+  <data name="StorageSpeedRunning" xml:space="preserve"><value>Measuring …</value></data>
+  <data name="StorageSpeedStart" xml:space="preserve"><value>Start speed test</value></data>
+  <data name="StorageSpeedTitle" xml:space="preserve"><value>Speed test</value></data>
+  <data name="StorageSpeedValueFormat" xml:space="preserve"><value>{0:N0} MB/s</value></data>
+  <data name="StorageSpeedWrite" xml:space="preserve"><value>Writing</value></data>
+  <data name="StorageSubtitle" xml:space="preserve"><value>What fills your device, and what can go.</value></data>
+  <data name="StorageUsedFormat" xml:space="preserve"><value>{0} of {1} used</value></data>
+  <data name="StorageWearExceeded" xml:space="preserve"><value>Past its rated life: back up your data soon.</value></data>
+  <data name="StorageWearLabel" xml:space="preserve"><value>Wear</value></data>
+  <data name="StorageWearUnavailable" xml:space="preserve"><value>Not available: this phone doesn't let apps or the PC read these values (common, e.g. on Samsung).</value></data>
+  <data name="StorageWearUsedFormat" xml:space="preserve"><value>{0}–{1} % of the rated life used (the memory's own estimate)</value></data>
+  <data name="TaskApps" xml:space="preserve"><value>Manage apps</value></data>
+  <data name="TaskAppsDescription" xml:space="preserve"><value>See the installed apps, disable or remove them.</value></data>
+  <data name="TaskBackup" xml:space="preserve"><value>Back up everything</value></data>
+  <data name="TaskBackupDescription" xml:space="preserve"><value>Photos, files, apps, contacts and messages on the PC, and back again.</value></data>
+  <data name="TaskContacts" xml:space="preserve"><value>Back up contacts</value></data>
+  <data name="TaskContactsDescription" xml:space="preserve"><value>View contacts, save them as a vCard file and bring them back.</value></data>
+  <data name="TaskDeviceInfo" xml:space="preserve"><value>Device information</value></data>
+  <data name="TaskDeviceInfoDescription" xml:space="preserve"><value>Model, IMEI, storage, battery health and more.</value></data>
+  <data name="TaskDiagnostics" xml:space="preserve"><value>Find out why an app crashes</value></data>
+  <data name="TaskDiagnosticsDescription" xml:space="preserve"><value>Crash reports explained in plain words, plus the live log.</value></data>
+  <data name="TaskFiles" xml:space="preserve"><value>Copy files</value></data>
+  <data name="TaskFilesDescription" xml:space="preserve"><value>Browse the device storage, copy files and folders in both directions.</value></data>
+  <data name="TaskLocation" xml:space="preserve"><value>Change location</value></data>
+  <data name="TaskLocationDescription" xml:space="preserve"><value>Let the phone report another place, for testing apps.</value></data>
+  <data name="TaskMedia" xml:space="preserve"><value>Photos &amp; videos</value></data>
+  <data name="TaskMediaDescription" xml:space="preserve"><value>See the photos and videos, copy them to the PC or to the device.</value></data>
+  <data name="TaskMessages" xml:space="preserve"><value>Messages &amp; calls</value></data>
+  <data name="TaskMessagesDescription" xml:space="preserve"><value>Read SMS, MMS and the call log, back them up on the PC.</value></data>
+  <data name="TaskStorage" xml:space="preserve"><value>Free up space on the device</value></data>
+  <data name="TaskStorageDescription" xml:space="preserve"><value>See what fills the storage, clear caches and remove what you no longer need.</value></data>
+  <data name="TaskTransfer" xml:space="preserve"><value>Move to a new phone</value></data>
+  <data name="TaskTransferDescription" xml:space="preserve"><value>Photos, files, apps, contacts and messages from phone to phone</value></data>
+  <data name="TemperatureFormat" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="ThermalBattery" xml:space="preserve"><value>Battery</value></data>
+  <data name="ThermalCpu" xml:space="preserve"><value>Processor</value></data>
+  <data name="ThermalGpu" xml:space="preserve"><value>Graphics</value></data>
+  <data name="ThermalModem" xml:space="preserve"><value>Mobile radio</value></data>
+  <data name="ThermalOther" xml:space="preserve"><value>Other</value></data>
+  <data name="ThermalSkin" xml:space="preserve"><value>Housing</value></data>
+  <data name="ThermalUsb" xml:space="preserve"><value>USB port</value></data>
+  <data name="TransferAppsFormat" xml:space="preserve"><value>Apps: {0} (another {1} are already on the target phone)</value></data>
+  <data name="TransferAppsHint" xml:space="preserve"><value>Only the apps themselves: their data and sign-ins stay on the old phone. Sign in again in each app afterwards.</value></data>
+  <data name="TransferCancelled" xml:space="preserve"><value>Transfer cancelled</value></data>
+  <data name="TransferCancelledHint" xml:space="preserve"><value>Everything copied so far stays on the target phone. Check again to continue with the rest.</value></data>
+  <data name="TransferCheck" xml:space="preserve"><value>Check what's missing</value></data>
+  <data name="TransferCheckFailed" xml:space="preserve"><value>The phones could not be compared.</value></data>
+  <data name="TransferChecking" xml:space="preserve"><value>Comparing both phones …</value></data>
+  <data name="TransferContacts" xml:space="preserve"><value>Contacts</value></data>
+  <data name="TransferContactsHint" xml:space="preserve"><value>At the end, the Contacts app opens on the target phone: unlock it, choose the account and confirm. Contacts that are already there may appear twice.</value></data>
+  <data name="TransferDone" xml:space="preserve"><value>Transfer finished</value></data>
+  <data name="TransferExistingFormat" xml:space="preserve"><value>{0} files are already on the target phone and stay as they are.</value></data>
+  <data name="TransferFailed" xml:space="preserve"><value>The transfer stopped. Check that both phones are still connected; what was copied stays on the target phone.</value></data>
+  <data name="TransferFrom" xml:space="preserve"><value>From</value></data>
+  <data name="TransferMediaFormat" xml:space="preserve"><value>Photos and videos: {0} files ({1})</value></data>
+  <data name="TransferMessagesHint" xml:space="preserve"><value>Put on the target phone as a file in “Download”. Open it there with the app “SMS Backup &amp; Restore” to bring the messages in.</value></data>
+  <data name="TransferNeedTwo" xml:space="preserve"><value>Connect both phones (USB or Wi-Fi) and allow USB debugging on each.</value></data>
+  <data name="TransferNothingChosen" xml:space="preserve"><value>Choose at least one part that has something to copy.</value></data>
+  <data name="TransferOtherFormat" xml:space="preserve"><value>Other files: {0} files ({1})</value></data>
+  <data name="TransferResultAppsFormat" xml:space="preserve"><value>{0} apps installed.</value></data>
+  <data name="TransferResultContactsFormat" xml:space="preserve"><value>The Contacts app is open on the target phone with {0} contacts: unlock it, choose the account and confirm the import.</value></data>
+  <data name="TransferResultFilesFormat" xml:space="preserve"><value>{0} files copied ({1}).</value></data>
+  <data name="TransferResultMessagesFormat" xml:space="preserve"><value>{0} messages and {1} calls are in “{2}” on the target phone. Open “SMS Backup &amp; Restore” there and choose “Restore”.</value></data>
+  <data name="TransferResultNoContacts" xml:space="preserve"><value>The source phone has no contacts to copy.</value></data>
+  <data name="TransferSameDevice" xml:space="preserve"><value>Choose two different phones.</value></data>
+  <data name="TransferSpaceFormat" xml:space="preserve"><value>The target phone has only {0} free, but {1} is needed. Leave something out or make space on it first.</value></data>
+  <data name="TransferStageApps" xml:space="preserve"><value>Copying apps …</value></data>
+  <data name="TransferStageContacts" xml:space="preserve"><value>Opening the Contacts app on the target phone …</value></data>
+  <data name="TransferStageFiles" xml:space="preserve"><value>Copying files …</value></data>
+  <data name="TransferStageMessages" xml:space="preserve"><value>Copying messages …</value></data>
+  <data name="TransferStart" xml:space="preserve"><value>Start transfer</value></data>
+  <data name="TransferSubtitle" xml:space="preserve"><value>Copies photos, files, apps, contacts and messages from one phone to another, for example when you get a new phone. The data goes through this PC. Nothing is deleted or overwritten on either phone.</value></data>
+  <data name="TransferSwap" xml:space="preserve"><value>Swap</value></data>
+  <data name="TransferTo" xml:space="preserve"><value>To</value></data>
+  <data name="TransferWhatTitle" xml:space="preserve"><value>What should go over?</value></data>
+  <data name="UpdateAvailableFormat" xml:space="preserve"><value>Version {0} is available.</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>Couldn’t check for updates.</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Checking for updates …</value></data>
+  <data name="UpdateDownload" xml:space="preserve"><value>Download update</value></data>
+  <data name="UpdateDownloadFailed" xml:space="preserve"><value>The update couldn’t be downloaded.</value></data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve"><value>Downloading version {0} … {1} %</value></data>
+  <data name="UpdateFailedShort" xml:space="preserve"><value>The last update attempt failed.</value></data>
+  <data name="UpdateReady" xml:space="preserve"><value>The update is ready. It is installed when the app restarts.</value></data>
+  <data name="UpdateRestart" xml:space="preserve"><value>Restart and install</value></data>
+  <data name="UpdateSourceHint" xml:space="preserve"><value>Updates come from GitHub (cjrlabs/DroidDeviceStudio-OSS) and are only installed if they carry our signature.</value></data>
+  <data name="UpdateSidebarHint" xml:space="preserve"><value>Update available</value></data>
+  <data name="UpdateSignatureFailed" xml:space="preserve"><value>The update didn’t pass the signature check and was not installed. Please report this to us.</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Updates are only available in the installed version.</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>You’re up to date.</value></data>
+  <data name="UsbAudioConnected" xml:space="preserve"><value>Connected (USB)</value></data>
+  <data name="UsbDevicesLabel" xml:space="preserve"><value>USB devices on the phone</value></data>
+  <data name="UsbModeCharging" xml:space="preserve"><value>Charging only</value></data>
+  <data name="UsbModeFiles" xml:space="preserve"><value>File transfer</value></data>
+  <data name="UsbModeLabel" xml:space="preserve"><value>USB connection used for</value></data>
+  <data name="UsbModeMidi" xml:space="preserve"><value>MIDI</value></data>
+  <data name="UsbModePhotos" xml:space="preserve"><value>Photos (PTP)</value></data>
+  <data name="UsbModeTethering" xml:space="preserve"><value>USB tethering (internet for the PC)</value></data>
+  <data name="UsbRoleHostPowered" xml:space="preserve"><value>A USB device is plugged into the phone; the phone is charged at the same time</value></data>
+  <data name="UsbRoleLabel" xml:space="preserve"><value>USB port</value></data>
+  <data name="UsbRolePhoneCharges" xml:space="preserve"><value>The phone takes power from the other side</value></data>
+  <data name="UsbRolePhoneHost" xml:space="preserve"><value>A USB device is plugged into the phone and powered by it</value></data>
+  <data name="UsbRolePhoneSupplies" xml:space="preserve"><value>The phone gives power to the other side</value></data>
+  <data name="VoltageFormat" xml:space="preserve"><value>{0} V</value></data>
+  <data name="WipeAccountAdvice" xml:space="preserve"><value>Keeping the phone: have the password ready. Selling or giving it away: remove the accounts first on the phone (Settings › Accounts), then erase.</value></data>
+  <data name="WipeAccountGoogle" xml:space="preserve"><value>A Google account is signed in. After erasing, the phone asks for this account during setup (theft protection, “FRP”). Without its password the phone can’t be set up again.</value></data>
+  <data name="WipeAccountSamsung" xml:space="preserve"><value>A Samsung account is signed in as well: Samsung’s reactivation lock asks for it too.</value></data>
+  <data name="WipeAccountTitle" xml:space="preserve"><value>The phone stays locked to an account</value></data>
+  <data name="WipeBackupHint" xml:space="preserve"><value>Save what you want to keep first, for example with a backup on this PC.</value></data>
+  <data name="WipeChecking" xml:space="preserve"><value>Checking the accounts on the phone …</value></data>
+  <data name="WipeConfirmLabelFormat" xml:space="preserve"><value>To confirm, type the device name: {0}</value></data>
+  <data name="WipeConsequencesFormat" xml:space="preserve"><value>Everything on {0} is erased: photos, messages, apps, accounts and settings. The phone then starts as on the first day. This can’t be undone. A memory card stays as it is.</value></data>
+  <data name="WipeFailed" xml:space="preserve"><value>The phone couldn’t be erased from the PC. Nothing was deleted. You can start the reset on the phone instead (below).</value></data>
+  <data name="WipeNoAccount" xml:space="preserve"><value>No Google account is signed in: after erasing, the phone can be set up without asking for an account.</value></data>
+  <data name="WipeNow" xml:space="preserve"><value>Erase now</value></data>
+  <data name="WipeOnPhone" xml:space="preserve"><value>You can also start the reset on the phone yourself and confirm it there.</value></data>
+  <data name="WipeOnPhoneTitle" xml:space="preserve"><value>Or on the phone</value></data>
+  <data name="WipeOpen" xml:space="preserve"><value>Erase device …</value></data>
+  <data name="WipeOpenBackup" xml:space="preserve"><value>Go to backup</value></data>
+  <data name="WipeOpenSettings" xml:space="preserve"><value>Open reset settings on the phone</value></data>
+  <data name="WipeProtectHint" xml:space="preserve"><value>Your phone may warn about an “unsafe app” built for an older Android version: that is DroidDevice Studio’s erase helper. Android only allows erasing from the PC for apps of that kind. Tap “More details” › “Install anyway”. If the phone refuses to erase, the helper is removed again at once.</value></data>
+  <data name="WipeProtectWaiting" xml:space="preserve"><value>Confirm on the phone if it warns about an unsafe app (“More details” › “Install anyway”).</value></data>
+  <data name="WipeRefused" xml:space="preserve"><value>This phone doesn’t let the PC erase it (newer Android versions only allow that for company-managed phones). Nothing was deleted. Open the reset settings on the phone and confirm there, with your PIN.</value></data>
+  <data name="WipeRefusedTitle" xml:space="preserve"><value>Erase on the phone</value></data>
+  <data name="WipeSettingsFailed" xml:space="preserve"><value>The settings couldn’t be opened on the phone.</value></data>
+  <data name="WipeSettingsFallback" xml:space="preserve"><value>The settings are open on the phone. Search there for “Reset” and choose to erase all data.</value></data>
+  <data name="WipeSettingsResetList" xml:space="preserve"><value>“Reset” is open on the phone. Tap “Factory data reset”, check what is listed and confirm with your PIN.</value></data>
+  <data name="WipeSettingsSystem" xml:space="preserve"><value>“System” is open on the phone. Tap “Reset options”, then “Erase all data (factory reset)”, and confirm with your PIN.</value></data>
+  <data name="WipeStarted" xml:space="preserve"><value>It restarts and erases everything; that takes a few minutes. Then it shows the setup as on the first day. It disappears from the device list meanwhile.</value></data>
+  <data name="WipeStartedTitle" xml:space="preserve"><value>The phone is being erased</value></data>
+  <data name="WipeTitle" xml:space="preserve"><value>Erase device</value></data>
+  <data name="WipeWorking" xml:space="preserve"><value>Asking the phone to erase itself …</value></data>
+  <data name="WiredHeadsetConnected" xml:space="preserve"><value>Connected (headphone jack)</value></data>
+  <data name="WiredLabel" xml:space="preserve"><value>Headphones by cable</value></data>
+  <data name="WiredNone" xml:space="preserve"><value>None connected</value></data>
+  <data name="WirelessAddress" xml:space="preserve"><value>IP address &amp; port</value></data>
+  <data name="WirelessCode" xml:space="preserve"><value>Pairing code</value></data>
+  <data name="WirelessCodeStep" xml:space="preserve"><value>On the phone, under Wireless debugging, tap "Pair device with pairing code" and enter the address and the code it shows.</value></data>
+  <data name="WirelessConnecting" xml:space="preserve"><value>Paired. Connecting …</value></data>
+  <data name="WirelessDisconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="WirelessDisconnectFailed" xml:space="preserve"><value>The Wi-Fi connection could not be ended.</value></data>
+  <data name="WirelessDone" xml:space="preserve"><value>Connected. From now on the phone connects by itself whenever wireless debugging is on and it is in the same network.</value></data>
+  <data name="WirelessFailed" xml:space="preserve"><value>Pairing failed.</value></data>
+  <data name="WirelessIntro" xml:space="preserve"><value>Without a cable: phone and PC need to be in the same network. Pairing is needed once per phone; after that it connects by itself.</value></data>
+  <data name="WirelessNewCode" xml:space="preserve"><value>New code</value></data>
+  <data name="WirelessOpen" xml:space="preserve"><value>Connect over Wi-Fi …</value></data>
+  <data name="WirelessPair" xml:space="preserve"><value>Pair</value></data>
+  <data name="WirelessPairing" xml:space="preserve"><value>Pairing …</value></data>
+  <data name="WirelessQrName" xml:space="preserve"><value>QR code for pairing</value></data>
+  <data name="WirelessStep1" xml:space="preserve"><value>On the phone, open Settings › Developer options › Wireless debugging and turn it on.</value></data>
+  <data name="WirelessStep1Hint" xml:space="preserve"><value>Needs Android 11 or newer. On Samsung the developer options are at the end of the settings, below "About phone".</value></data>
+  <data name="WirelessStep2" xml:space="preserve"><value>Tap "Pair device with QR code" and scan this code with the scanner that opens. Not with the camera app: it takes the code for a Wi-Fi login and reports a wrong password.</value></data>
+  <data name="WirelessTitle" xml:space="preserve"><value>Connect over Wi-Fi</value></data>
+  <data name="WirelessUnreachable" xml:space="preserve"><value>The phone could not be reached. Are phone and PC in the same network? Guest networks often keep devices from seeing each other.</value></data>
+  <data name="WirelessUsbButton" xml:space="preserve"><value>Use over Wi-Fi</value></data>
+  <data name="WirelessUsbDoneFormat" xml:space="preserve"><value>{0} is now also connected over Wi-Fi. You can unplug the cable.</value></data>
+  <data name="WirelessUsbFailed" xml:space="preserve"><value>Switching to Wi-Fi did not work.</value></data>
+  <data name="WirelessUsbNoWifi" xml:space="preserve"><value>The phone is not in a Wi-Fi network.</value></data>
+  <data name="WirelessUsbText" xml:space="preserve"><value>Switches a connected phone to Wi-Fi as well, without the developer menu and with any Android version. Then you can unplug the cable. This lasts until the phone restarts.</value></data>
+  <data name="WirelessUsbTitle" xml:space="preserve"><value>Phone on the cable? It is even simpler</value></data>
+  <data name="WirelessUsbWorking" xml:space="preserve"><value>Switching to Wi-Fi …</value></data>
+  <data name="WirelessUseCode" xml:space="preserve"><value>Use a pairing code instead</value></data>
+  <data name="WirelessUseQr" xml:space="preserve"><value>Back to the QR code</value></data>
+  <data name="WirelessWaiting" xml:space="preserve"><value>Waiting for the phone …</value></data>
+  <data name="WirelessWrongCode" xml:space="preserve"><value>Pairing failed: the code did not match. The code is only valid while the dialog on the phone is open.</value></data>
+</root>

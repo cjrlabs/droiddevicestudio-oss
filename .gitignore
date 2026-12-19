@@ -1,0 +1,38 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+*.suo
+artifacts/
+publish/
+
+# IDE / OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+# Android / Gradle (companion app)
+companion/.gradle/
+companion/**/build/
+companion/local.properties
+*.keystore
+*.jks
+
+# Raw device dumps contain IMEI/IMSI/serials/accounts – never commit
+spikes/probe/out/
+
+# Saved IMEI-Tool panel page (contains account e-mail + balance); content is summarized in docs/API.md
+imei-tool.com api docs/
+
+# Pinned ADB/Fastboot binaries are fetched by script, never committed
+tools/platform-tools/
+
+# Test output
+TestResults/
+
+# Update signing key: never commit
+update-signing.key
+*.pem

@@ -1,0 +1,218 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.FilesPageView"
+             x:DataType="vm:FilesPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="Button.crumb">
+      <Setter Property="Padding" Value="6,2" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="Button.column">
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+  </UserControl.Styles>
+
+  <!-- The whole page takes dropped files and folders: they go into the open folder. -->
+  <Grid x:Name="DropTarget" DragDrop.AllowDrop="True" Background="Transparent">
+  <DockPanel Margin="{DynamicResource PagePadding}">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavFiles}" />
+      <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.FilesSubtitle}" />
+    </StackPanel>
+
+    <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap"
+               IsVisible="{Binding IsUnavailable}" Text="{Binding UnavailableText}" />
+
+    <DockPanel IsVisible="{Binding IsAvailable}">
+      <!-- Storage (only when there is more than one) and free space. -->
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,8">
+        <ComboBox ItemsSource="{Binding Volumes}" SelectedItem="{Binding SelectedVolume}" IsVisible="{Binding HasSeveralVolumes}"
+                  MinWidth="220" IsEnabled="{Binding CanAct}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate DataType="vm:VolumeItemViewModel">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding SelectedVolume.SpaceText, FallbackValue=''}" />
+      </StackPanel>
+
+      <!-- Path: every step is clickable. -->
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="4" Margin="0,0,0,8">
+        <Button Content="{x:Static res:Strings.FilesUp}" Command="{Binding GoUpCommand}" IsEnabled="{Binding CanGoUp}" />
+        <ItemsControl ItemsSource="{Binding Breadcrumbs}" VerticalAlignment="Center">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="vm:BreadcrumbViewModel">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Classes="secondary" Text="›" VerticalAlignment="Center" Margin="2,0" IsVisible="{Binding ShowSeparator}" />
+                <Button Classes="crumb" Content="{Binding Name}"
+                        Command="{Binding $parent[UserControl].((vm:FilesPageViewModel)DataContext).OpenBreadcrumbCommand}"
+                        CommandParameter="{Binding}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <!-- System area (expert mode): read only, and why so much is locked. -->
+      <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,8" IsVisible="{Binding IsReadOnly}">
+        <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.FilesSystemHint}" />
+      </Border>
+
+      <!-- Toolbar: copy both ways first, then the folder actions. -->
+      <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,8">
+        <Button Classes="accent" Content="{x:Static res:Strings.FilesUpload}" Click="OnUploadClick" IsEnabled="{Binding CanWrite}" />
+        <Button Content="{x:Static res:Strings.FilesUploadFolder}" Click="OnUploadFolderClick" IsEnabled="{Binding CanWrite}" />
+        <Button Content="{x:Static res:Strings.FilesOpenOnPc}" Command="{Binding OpenSelectedOnPcCommand}" IsEnabled="{Binding CanOpenOnPc}"
+                ToolTip.Tip="{x:Static res:Strings.FilesOpenOnPcTip}" />
+        <Button Content="{x:Static res:Strings.FilesDownload}" Click="OnDownloadClick">
+          <Button.IsEnabled>
+            <MultiBinding Converter="{x:Static BoolConverters.And}">
+              <Binding Path="CanAct" />
+              <Binding Path="CanDownload" />
+            </MultiBinding>
+          </Button.IsEnabled>
+        </Button>
+        <Button Content="{x:Static res:Strings.FilesNewFolder}" Command="{Binding AskNewFolderCommand}" IsEnabled="{Binding CanWrite}" />
+        <Button Content="{x:Static res:Strings.FilesRename}" Command="{Binding AskRenameCommand}">
+          <Button.IsEnabled>
+            <MultiBinding Converter="{x:Static BoolConverters.And}">
+              <Binding Path="CanWrite" />
+              <Binding Path="HasSingleSelection" />
+            </MultiBinding>
+          </Button.IsEnabled>
+        </Button>
+        <Button Content="{x:Static res:Strings.FilesDelete}" Command="{Binding AskDeleteCommand}">
+          <Button.IsEnabled>
+            <MultiBinding Converter="{x:Static BoolConverters.And}">
+              <Binding Path="CanWrite" />
+              <Binding Path="HasSelection" />
+            </MultiBinding>
+          </Button.IsEnabled>
+        </Button>
+        <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding !IsLoading}" />
+      </WrapPanel>
+      <WrapPanel DockPanel.Dock="Top" ItemSpacing="12" LineSpacing="8" Margin="0,0,0,12">
+        <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.FilesSearch}" MinWidth="240"
+                 AutomationProperties.Name="{x:Static res:Strings.FilesSearch}" />
+        <CheckBox Content="{x:Static res:Strings.FilesShowHidden}" IsChecked="{Binding ShowHidden}" />
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding CountText}" IsVisible="{Binding ShowList}" />
+        <TextBlock Classes="caption" VerticalAlignment="Center" Text="{x:Static res:Strings.FilesDropHint}" IsVisible="{Binding !IsReadOnly}" />
+      </WrapPanel>
+
+      <!-- New folder / rename: a name field checked while typing. Delete: what exactly goes, and that it's final. -->
+      <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,12" IsVisible="{Binding IsEditing}">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="6" IsVisible="{Binding IsNaming}">
+            <TextBlock Classes="secondary" Text="{x:Static res:Strings.FilesNameLabel}" />
+            <TextBox x:Name="NameBox" Text="{Binding EditName}" MaxWidth="480" HorizontalAlignment="Left" MinWidth="320"
+                     AutomationProperties.Name="{x:Static res:Strings.FilesNameLabel}" KeyDown="OnNameKeyDown" />
+            <TextBlock Classes="caption" Foreground="{DynamicResource ErrorBrush}" TextWrapping="Wrap"
+                       IsVisible="{Binding HasNameProblem}" Text="{Binding NameProblemText}" />
+          </StackPanel>
+          <StackPanel Spacing="8" IsVisible="{Binding IsConfirmingDelete}">
+            <TextBlock TextWrapping="Wrap" Text="{Binding DeleteText}" />
+            <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding ShowDeleteAndroidHint}"
+                       Text="{x:Static res:Strings.FilesDeleteAndroidHint}" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="accent" Content="{Binding EditConfirmLabel}" Command="{Binding ConfirmEditCommand}"
+                    IsVisible="{Binding IsNaming}" IsEnabled="{Binding CanConfirmName}" />
+            <Button Classes="accent destructive" Content="{x:Static res:Strings.FilesDelete}" Command="{Binding ConfirmEditCommand}"
+                    IsVisible="{Binding IsConfirmingDelete}" />
+            <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelEditCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Copy progress, results and errors. -->
+      <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,12" IsVisible="{Binding IsTransferring}">
+        <StackPanel Spacing="8">
+          <TextBlock TextWrapping="Wrap" TextTrimming="CharacterEllipsis" Text="{Binding TransferText}" />
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+            <ProgressBar VerticalAlignment="Center" Minimum="0" Maximum="100" Value="{Binding TransferValue}"
+                         IsIndeterminate="{Binding IsTransferIndeterminate}" />
+            <TextBlock Grid.Column="1" Classes="secondary" VerticalAlignment="Center" Text="{Binding TransferAmount}" />
+            <Button Grid.Column="2" Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelTransferCommand}" />
+          </Grid>
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.FilesSafetyNote}" />
+        </StackPanel>
+      </Border>
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12" IsVisible="{Binding HasTransferMessage}">
+        <SelectableTextBlock Classes="secondary" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding TransferMessage}" />
+        <Button Classes="plain" Content="{x:Static res:Strings.FilesShowInFolder}" Command="{Binding ShowDownloadedCommand}"
+                IsVisible="{Binding CanShowDownloaded}" />
+      </StackPanel>
+      <ContentControl DockPanel.Dock="Top" Content="{Binding TransferError}" IsVisible="{Binding HasTransferError}" Margin="0,0,0,12" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" Margin="0,0,0,12"
+                 IsVisible="{Binding HasActionMessage}" Text="{Binding ActionMessage}" />
+      <ContentControl DockPanel.Dock="Top" Content="{Binding ActionError}" IsVisible="{Binding HasActionError}" Margin="0,0,0,12" />
+
+      <!-- Transparency: what the app asked the device. -->
+      <views:DetailsDisclosure DockPanel.Dock="Bottom" Margin="0,12,0,0" Text="{Binding CommandsText}" />
+
+      <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" Margin="0,0,0,12" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.FilesLoading}" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding ShowEmpty}" Text="{Binding EmptyText}" />
+
+      <!-- The folder: name, size, modified; folders first. Header click sorts. -->
+      <DockPanel IsVisible="{Binding ShowList}">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,110,170" Margin="40,0,12,4">
+          <Button Classes="column" Command="{Binding SortByCommand}" CommandParameter="{x:Static vm:FileSort.Name}">
+            <TextBlock Classes="caption" Text="{x:Static res:Strings.FilesColumnName}" />
+          </Button>
+          <Button Grid.Column="1" Classes="column" Command="{Binding SortByCommand}" CommandParameter="{x:Static vm:FileSort.Size}">
+            <TextBlock Classes="caption" Text="{x:Static res:Strings.FilesColumnSize}" />
+          </Button>
+          <Button Grid.Column="2" Classes="column" Command="{Binding SortByCommand}" CommandParameter="{x:Static vm:FileSort.Modified}">
+            <TextBlock Classes="caption" Text="{x:Static res:Strings.FilesColumnModified}" />
+          </Button>
+        </Grid>
+        <ListBox x:Name="FileList" Classes="devices" ItemsSource="{Binding Items}" SelectionMode="Multiple"
+                 SelectionChanged="OnSelectionChanged" DoubleTapped="OnDoubleTapped" KeyDown="OnListKeyDown">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem" x:DataType="vm:FileItemViewModel">
+              <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+            </Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="vm:FileItemViewModel">
+              <Grid ColumnDefinitions="28,*,110,170" Margin="0,2">
+                <Path Classes="icon" Data="{StaticResource IconContent}" IsVisible="{Binding IsDirectory}" VerticalAlignment="Center" />
+                <Path Classes="icon" Data="{StaticResource IconFile}" IsVisible="{Binding !IsDirectory}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                           VerticalAlignment="Center" ToolTip.Tip="{Binding Name}" />
+                <TextBlock Grid.Column="2" Classes="secondary" Text="{Binding SizeText}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3" Classes="secondary" Text="{Binding ModifiedText}" VerticalAlignment="Center" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </DockPanel>
+  </DockPanel>
+
+  <!-- Shown while files hover over the page. -->
+  <Border x:Name="DropOverlay" IsVisible="False" IsHitTestVisible="False" Margin="12"
+          Background="{DynamicResource AccentSoftBrush}" CornerRadius="{DynamicResource RadiusL}">
+    <Grid>
+      <Rectangle Stroke="{DynamicResource AccentBrush}" StrokeThickness="2" StrokeDashArray="4,3"
+                 RadiusX="12" RadiusY="12" />
+      <TextBlock Classes="title" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding DropText}" />
+    </Grid>
+  </Border>
+  </Grid>
+</UserControl>

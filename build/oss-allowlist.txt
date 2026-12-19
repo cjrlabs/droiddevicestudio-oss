@@ -1,0 +1,7 @@
+# Values build/publish-oss.ps1 may publish although they look like private data. One per line.
+# Only add values that are public on purpose; never a real device's IMEI or serial.
+
+# Example IMEI from public documentation (Wikipedia), used in parser tests.
+490154203237518
+# The contact address for crash reports.
+hallo@cjrlabs.com

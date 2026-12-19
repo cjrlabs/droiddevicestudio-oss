@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:controls="using:DroidDeviceStudio.App.Controls"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             x:Class="DroidDeviceStudio.App.Views.WirelessView"
+             x:DataType="vm:WirelessViewModel"
+             Background="{DynamicResource WindowBrush}">
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="760" HorizontalAlignment="Left" Spacing="20">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.WirelessTitle}" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.WirelessIntro}" />
+        </StackPanel>
+        <Button Grid.Column="1" VerticalAlignment="Top" Content="{x:Static res:Strings.ActionClose}" Command="{Binding CloseCommand}" />
+      </Grid>
+
+      <!-- QR code (Android 11+). The code is black on white in both themes: cameras read it best. -->
+      <Border Classes="card" IsVisible="{Binding UseQr}">
+        <Grid ColumnDefinitions="Auto,*">
+          <Border Width="220" Height="220" CornerRadius="8" ClipToBounds="True" VerticalAlignment="Top">
+            <controls:QrCodeView Text="{Binding QrText}" AutomationProperties.Name="{x:Static res:Strings.WirelessQrName}" />
+          </Border>
+          <StackPanel Grid.Column="1" Margin="24,0,0,0" Spacing="14">
+            <Grid ColumnDefinitions="24,*" RowDefinitions="Auto,Auto" RowSpacing="12">
+              <TextBlock Classes="secondary" Text="1" />
+              <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{x:Static res:Strings.WirelessStep1}" />
+              <TextBlock Grid.Row="1" Classes="secondary" Text="2" />
+              <TextBlock Grid.Row="1" Grid.Column="1" TextWrapping="Wrap" Text="{x:Static res:Strings.WirelessStep2}" />
+            </Grid>
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.WirelessStep1Hint}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsWorking}">
+              <ProgressBar IsIndeterminate="True" Width="80" VerticalAlignment="Center" />
+              <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding StatusText}" />
+            </StackPanel>
+            <TextBlock TextWrapping="Wrap" IsVisible="{Binding IsDone}" Text="{Binding StatusText}" />
+            <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{x:Static res:Strings.WirelessNewCode}" Command="{Binding StartQrCommand}" IsVisible="{Binding !IsWorking}" />
+              <Button Content="{x:Static res:Strings.WirelessUseCode}" Command="{Binding ShowCodeCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Pairing code: when the camera can't read the screen. -->
+      <Border Classes="card" IsVisible="{Binding UseCode}">
+        <StackPanel Spacing="14">
+          <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.WirelessCodeStep}" />
+          <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.WirelessAddress}" />
+              <TextBox Width="220" Text="{Binding CodeAddress}" PlaceholderText="192.168.178.20:37123"
+                       AutomationProperties.Name="{x:Static res:Strings.WirelessAddress}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.WirelessCode}" />
+              <TextBox Width="120" MaxLength="6" Text="{Binding PairingCode}" PlaceholderText="123456"
+                       AutomationProperties.Name="{x:Static res:Strings.WirelessCode}" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsWorking}">
+            <ProgressBar IsIndeterminate="True" Width="80" VerticalAlignment="Center" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding StatusText}" />
+          </StackPanel>
+          <TextBlock TextWrapping="Wrap" IsVisible="{Binding IsDone}" Text="{Binding StatusText}" />
+          <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="accent" Content="{x:Static res:Strings.WirelessPair}" Command="{Binding PairWithCodeCommand}" />
+            <Button Content="{x:Static res:Strings.WirelessUseQr}" Command="{Binding ShowQrCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Phone on the cable: no developer menu needed, any Android version. -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="headline" Text="{x:Static res:Strings.WirelessUsbTitle}" />
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.WirelessUsbText}" />
+            <ItemsControl ItemsSource="{Binding Devices}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:DeviceItemViewModel">
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,4" IsVisible="{Binding CanSwitchToWifi}">
+                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                      <TextBlock Text="{Binding Title}" />
+                      <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="{x:Static res:Strings.WirelessUsbButton}"
+                            IsEnabled="{Binding $parent[ItemsControl].((vm:WirelessViewModel)DataContext).IsUsbIdle}"
+                            Command="{Binding $parent[ItemsControl].((vm:WirelessViewModel)DataContext).SwitchToWifiCommand}"
+                            CommandParameter="{Binding}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="secondary" IsVisible="{Binding IsSwitching}" Text="{x:Static res:Strings.WirelessUsbWorking}" />
+            <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasUsbMessage}" Text="{Binding UsbMessage}" />
+            <ContentControl Content="{Binding UsbError}" IsVisible="{Binding HasUsbError}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

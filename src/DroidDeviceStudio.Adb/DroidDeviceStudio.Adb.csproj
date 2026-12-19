@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- cfgmgr32 interop (driver check). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <!-- ADB/Fastboot access, device monitor, ICommandRunner. -->
+  <ItemGroup>
+    <PackageReference Include="AdvancedSharpAdbClient" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DroidDeviceStudio.Adb.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDeviceStudio.Core\DroidDeviceStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

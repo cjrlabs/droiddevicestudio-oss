@@ -1,0 +1,18 @@
+Latency: 1ms [512B Data Write]
+Data-Free: 103221760K / 115249236K total = 89% free
+Cache-Free: 103221760K / 115249236K total = 89% free
+System-Free: 0K / 1081868K total = 0% free
+File-based Encryption: true
+App Size: 5295071232
+App Data Size: 3590230476
+App Cache Size: 459630080
+Photos Size: 0
+Videos Size: 0
+Audio Size: 0
+Downloads Size: 0
+System Size: 128000000000
+Other Size: 303104
+Package Names: ["com.google.android.youtube","com.google.android.apps.tips","com.verizon.services","com.google.android.calculator"]
+App Sizes: [186025472,49305088,12288,10988032]
+App Data Sizes: [0,10277551,0,0]
+Cache Sizes: [0,7692288,0,0]

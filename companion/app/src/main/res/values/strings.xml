@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidDevice Studio Companion</string>
+    <string name="location_title">Simulated location</string>
+    <string name="location_text">Location set by the PC: %1$.5f, %2$.5f</string>
+    <string name="location_channel">Simulated location</string>
+</resources>

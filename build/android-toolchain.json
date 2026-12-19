@@ -1,0 +1,24 @@
+{
+  "_comment": "Pinned toolchain for the companion app (build/setup-android.ps1). Hashes checked against the vendors' own checksums on 2026-12-03: Adoptium API (SHA-256), services.gradle.org (.sha256), Google repository2-3.xml (SHA-1 967ec3b35648fec8bb5720e2745b04073767a1ce).",
+  "jdk": {
+    "version": "17.0.21.1+2",
+    "url": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip",
+    "sha256": "eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87",
+    "folder": "jdk-17.0.21.1+2"
+  },
+  "gradle": {
+    "version": "9.9.3",
+    "url": "https://services.gradle.org/distributions/gradle-9.9.3-bin.zip",
+    "sha256": "4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b",
+    "folder": "gradle-9.9.3"
+  },
+  "cmdlineTools": {
+    "version": "17093898",
+    "url": "https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip",
+    "sha256": "38b020bc7228564ced7ca5657410569f2528e1a64d4987d9a3eb5ca19c2fdf4a"
+  },
+  "sdkPackages": [
+    "platforms;android-37.0",
+    "build-tools;37.0.0"
+  ]
+}

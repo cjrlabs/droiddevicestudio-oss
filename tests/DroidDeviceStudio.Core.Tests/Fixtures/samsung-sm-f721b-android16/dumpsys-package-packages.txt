@@ -1,0 +1,375 @@
+Packages:
+  Package [com.samsung.android.calendar] (f36404e):
+    appId=10232
+    pkg=Package{c05556f com.samsung.android.calendar}
+    codePath=/data/app/~~oW75ULaF2DSXcjNZRAddmw==/com.samsung.android.calendar-TCF1L_rDWCEO8YmFqTezmA==
+    resourcePath=/data/app/~~oW75ULaF2DSXcjNZRAddmw==/com.samsung.android.calendar-TCF1L_rDWCEO8YmFqTezmA==
+    legacyNativeLibraryDir=/data/app/~~oW75ULaF2DSXcjNZRAddmw==/com.samsung.android.calendar-TCF1L_rDWCEO8YmFqTezmA==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1270301000 minSdk=34 targetSdk=36
+    minExtensionVersions=[]
+    versionName=12.7.03.1
+    hiddenApiEnforcementPolicy=0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesPackages=[com.android.providers.calendar, com.sec.android.app.samsungapps, com.samsung.android.app.contacts, com.samsung.android.app.reminder, com.samsung.android.voc, com.sec.android.daemonapp, com.samsung.android.email.provider, com.google.android.apps.maps, com.samsung.android.service.stplatform, com.samsung.android.mobileservice, com.osp.app.signin, com.sec.android.app.myfiles, com.sec.android.app.launcher, com.example.testrecorder, com.samsung.android.spay, com.samsung.android.spaymini, com.samsung.android.scsp.configurator, com.google.android.apps.meetings, com.google.android.gm, com.samsung.android.mcfds, com.samsung.android.smartthings.headless, com.samsung.android.oneconnect, com.samsung.android.intellivoiceservice]
+    queriesIntents=[Intent { act=android.speech.action.RECOGNIZE_SPEECH }, Intent { act=android.speech.action.WEB_SEARCH }, Intent { act=android.intent.action.VIEW cat=[android.intent.category.DEFAULT,android.intent.category.BROWSABLE] dat=https://meet.google.com/... }, Intent { act=com.samsung.android.scs.asr.action.SEARCH_LANGPACK }, Intent { act=com.samsung.android.utils.asset.action.REMOTE_ASSETS_INFO }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      textmining
+      com.android.extensions.appfunctions
+      org.apache.http.legacy
+      androidx.window.extensions
+      androidx.window.sidecar
+      com.samsung.android.spensdk.framework-v1
+      SmpsManager
+    usesOptionalNativeLibraries:
+      libSDKRecognitionText.spensdk.samsung.so
+      libSDKRecognitionText.so
+      libSDKRecognitionOCR.spenocr.samsung.so
+      libSDKMoireDetector.spenocr.samsung.so
+      libStride.camera.samsung.so
+    usesLibraryFiles:
+      /system_ext/framework/com.android.extensions.appfunctions.jar
+      /system/framework/org.apache.http.legacy.jar
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+      /system/framework/SmpsManager.jar
+      libSDKRecognitionText.spensdk.samsung.so
+      libSDKRecognitionOCR.spenocr.samsung.so
+      libSDKMoireDetector.spenocr.samsung.so
+      libStride.camera.samsung.so
+    timeStamp=2025-12-21 15:07:18
+    lastUpdateTime=2025-12-21 15:07:23
+    installerPackageName=com.sec.android.app.samsungapps
+    installerPackageUid=10083
+    initiatingPackageName=com.sec.android.app.samsungapps
+    originatingPackageName=null
+    category=manifest: -1, override: 7, by user: -1
+    packageSource=0
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{127627c version:3, signatures:[b378e95c], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA UPDATED_SYSTEM_APP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    componentsDeclared=126
+    declared permissions:
+      com.sec.android.app.calendar.permission.READ_CALENDAR_SETTINGS: prot=signature|privileged
+      com.sec.android.app.calendar.permission.WRITE_CALENDAR_SETTINGS: prot=signature|privileged
+      com.sec.android.app.calendar.permission.OPEN_CALENDAR_SETTINGS: prot=signature|privileged
+      com.samsung.android.calendar.permission.DUMP_CALENDAR_UI: prot=signature
+      com.samsung.android.calendar.permission.READ_STICKERS: prot=signature|privileged
+      com.samsung.android.calendar.permission.WRITE_STICKERS: prot=signature|privileged
+      com.samsung.android.calendar.permission.READ_CALENDAR_DATA: prot=signature|privileged
+      com.samsung.android.calendar.permission.WRITE_CALENDAR_DATA: prot=signature|privileged
+      com.samsung.android.app.calendar.permission.USE_ICALENDAR_SERVICE: prot=normal
+      com.samsung.android.chinaholiday.permission.READ_CHINA_HOLIDAY: prot=signature|privileged
+      com.samsung.android.chinaholiday.permission.WRITE_CHINA_HOLIDAY: prot=signature
+      com.samsung.android.holiday.permission.READ_HOLIDAY: prot=signature|privileged
+      com.samsung.android.holiday.permission.WRITE_HOLIDAY: prot=signature
+      com.samsung.android.calendar.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    install permissions:
+    User 0: ceDataInode=4937 deDataInode=1661 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.samsung.android.calendar
+      firstInstallTime=2022-01-01 01:00:00
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      lastDisabledCaller: com.sec.android.app.samsungapps
+      gids=[3002, 3003]
+      runtime permissions:
+      enabledComponents:
+        androidx.work.impl.background.systemjob.SystemJobService
+  Package [com.samsung.android.knox.zt.framework] (7bae530):
+    appId=1000
+    sharedUser=SharedUserSetting{fd69c7 android.uid.system/1000}
+    pkg=Package{a9f49a2 com.samsung.android.knox.zt.framework}
+    codePath=/system/priv-app/KnoxZtFramework
+    resourcePath=/system/priv-app/KnoxZtFramework
+    legacyNativeLibraryDir=/system/priv-app/KnoxZtFramework/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=120009000 minSdk=28 targetSdk=35
+    minExtensionVersions=[]
+    versionName=1.2.00.9
+    hiddenApiEnforcementPolicy=0
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ SYSTEM HAS_CODE ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE DIRECT_BOOT_AWARE PRIVILEGED PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      ztsdk
+      samsungkeystoreutils
+      androidx.camera.extensions.impl
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system/framework/ztsdk.jar
+      /system/framework/samsungkeystoreutils.jar
+      /system/framework/sec_camerax_impl.jar
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2022-01-01 01:00:00
+    lastUpdateTime=2022-01-01 01:00:00
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=null
+    originatingPackageName=null
+    category=manifest: -1, override: -1, by user: -1
+    packageSource=0
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{38de633 version:3, signatures:[b378e95c], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ SYSTEM HAS_CODE ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE DIRECT_BOOT_AWARE PRIVILEGED PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    componentsDeclared=10
+    declared permissions:
+      com.samsung.android.knox.zt.permission.ACCESS_PROVIDER: prot=signature|privileged
+      com.samsung.android.knox.zt.framework.permission.LAUNCH_TD_SETUP: prot=signature
+      com.samsung.android.knox.zt.framework.permission.LAUNCH_FACE_SETUP: prot=signature
+      com.samsung.android.knox.zt.framework.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    User 0: ceDataInode=5161 deDataInode=2029 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=2 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.samsung.android.knox.zt.framework
+      firstInstallTime=2022-01-01 01:00:00
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      lastDisabledCaller: android
+  Package [com.sec.android.app.popupcalculator] (6778f7e):
+    appId=10397
+    pkg=Package{814acdf com.sec.android.app.popupcalculator}
+    codePath=/data/app/~~RiLYnr0vDwR2hznPlrQgzw==/com.sec.android.app.popupcalculator-zYaDAydWp-dquIGqwPKMLQ==
+    resourcePath=/data/app/~~RiLYnr0vDwR2hznPlrQgzw==/com.sec.android.app.popupcalculator-zYaDAydWp-dquIGqwPKMLQ==
+    legacyNativeLibraryDir=/data/app/~~RiLYnr0vDwR2hznPlrQgzw==/com.sec.android.app.popupcalculator-zYaDAydWp-dquIGqwPKMLQ==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1250024000 minSdk=36 targetSdk=36
+    minExtensionVersions=[]
+    versionName=12.5.00.24
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2026-03-26 10:08:57
+    lastUpdateTime=2026-03-26 10:09:04
+    installerPackageName=com.sec.android.app.samsungapps
+    installerPackageUid=10083
+    initiatingPackageName=com.sec.android.app.samsungapps
+    originatingPackageName=null
+    category=manifest: -1, override: -1, by user: -1
+    packageSource=0
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{f3bd2c version:3, signatures:[1d7faccb], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA LARGE_HEAP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    componentsDeclared=19
+    declared permissions:
+      com.sec.android.app.popupcalculator.CalculatorProvider.permission.READ: prot=signature|privileged
+      com.sec.android.app.popupcalculator.CalculatorProvider.permission.WRITE: prot=signature|privileged
+      com.sec.android.app.popupcalculator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    install permissions:
+    User 0: ceDataInode=129083 deDataInode=119377 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=4 instant=false virtual=false quarantined=false
+      installReason=4
+      dataDir=/data/user/0/com.sec.android.app.popupcalculator
+      firstInstallTime=2025-02-15 13:46:05
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      lastDisabledCaller: auto_disabler
+      gids=[3003]
+  Package [com.google.android.apps.translate] (c72e5cb):
+    appId=10375
+    pkg=Package{4f1e1a8 com.google.android.apps.translate}
+    codePath=/data/app/~~CXolphNG6F6srbJhhS2K5Q==/com.google.android.apps.translate-3lYy-7X6ei0PwZlpuIhYfQ==
+    resourcePath=/data/app/~~CXolphNG6F6srbJhhS2K5Q==/com.google.android.apps.translate-3lYy-7X6ei0PwZlpuIhYfQ==
+    legacyNativeLibraryDir=/data/app/~~CXolphNG6F6srbJhhS2K5Q==/com.google.android.apps.translate-3lYy-7X6ei0PwZlpuIhYfQ==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=700229162 minSdk=26 targetSdk=35
+    minExtensionVersions=[]
+    versionName=9.21.36.816661266.2-release
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE HAS_DOMAIN_URLS PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesPackages=[com.google.android.apps.handwriting.ime, com.google.android.googlequicksearchbox, com.google.android.apps.chrome, com.google.android.googlequicksearchbox]
+    queriesIntents=[Intent { act=android.intent.action.TTS_SERVICE }, Intent { act=androidx.xr.projected.ACTION_BIND }, Intent { act=android.intent.action.VIEW dat=https:/... }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      org.apache.http.legacy
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesOptionalNativeLibraries:
+      libedgetpu_util.so
+      libedgetpu_client.google.so
+    usesLibraryFiles:
+      /system/framework/org.apache.http.legacy.jar
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+    timeStamp=2025-10-14 02:33:15
+    lastUpdateTime=2025-10-14 02:33:30
+    installerPackageName=com.android.vending
+    installerPackageUid=10270
+    initiatingPackageName=com.android.vending
+    originatingPackageName=null
+    updateOwnerPackageName=com.android.vending
+    category=manifest: -1, override: 7, by user: -1
+    packageSource=0
+    appMetadataFilePath=/data/app/~~CXolphNG6F6srbJhhS2K5Q==/com.google.android.apps.translate-3lYy-7X6ei0PwZlpuIhYfQ==/app.metadata
+    appMetadataSource=2
+    signatures=PackageSignatures{dae74c1 version:3, signatures:[7d3bce25], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE HAS_DOMAIN_URLS PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    componentsDeclared=38
+    declared permissions:
+      com.google.android.apps.translate.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    install permissions:
+    User 0: ceDataInode=62464 deDataInode=62420 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=4 instant=false virtual=false quarantined=false
+      installReason=4
+      dataDir=/data/user/0/com.google.android.apps.translate
+      firstInstallTime=2025-02-09 23:19:26
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      lastDisabledCaller: auto_disabler
+      gids=[3003]
+      runtime permissions:
+      enabledComponents:
+        androidx.work.impl.background.systemalarm.RescheduleReceiver
+        androidx.work.impl.background.systemjob.SystemJobService
+Hidden system packages:
+  Package [com.samsung.android.calendar] (45186f8):
+    appId=10232
+    pkg=Package{9a637d1 com.samsung.android.calendar}
+    codePath=/system/app/SamsungCalendar
+    resourcePath=/system/app/SamsungCalendar
+    legacyNativeLibraryDir=/system/app/SamsungCalendar/lib
+    extractNativeLibs=true
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1270209000 minSdk=34 targetSdk=36
+    minExtensionVersions=[]
+    versionName=12.7.02.9
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=0
+    flags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesPackages=[com.android.providers.calendar, com.sec.android.app.samsungapps, com.samsung.android.app.contacts, com.samsung.android.app.reminder, com.samsung.android.voc, com.sec.android.daemonapp, com.samsung.android.email.provider, com.google.android.apps.maps, com.samsung.android.service.stplatform, com.samsung.android.mobileservice, com.osp.app.signin, com.sec.android.app.myfiles, com.sec.android.app.launcher, com.example.testrecorder, com.samsung.android.spay, com.samsung.android.spaymini, com.samsung.android.scsp.configurator, com.google.android.apps.meetings, com.google.android.gm, com.samsung.android.mcfds, com.samsung.android.smartthings.headless, com.samsung.android.oneconnect, com.samsung.android.intellivoiceservice]
+    queriesIntents=[Intent { act=android.speech.action.RECOGNIZE_SPEECH }, Intent { act=android.speech.action.WEB_SEARCH }, Intent { act=android.intent.action.VIEW cat=[android.intent.category.DEFAULT,android.intent.category.BROWSABLE] dat=https://meet.google.com/... }, Intent { act=com.samsung.android.scs.asr.action.SEARCH_LANGPACK }, Intent { act=com.samsung.android.utils.asset.action.REMOTE_ASSETS_INFO }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      textmining
+      com.android.extensions.appfunctions
+      org.apache.http.legacy
+      androidx.window.extensions
+      androidx.window.sidecar
+      com.samsung.android.spensdk.framework-v1
+      SmpsManager
+    usesOptionalNativeLibraries:
+      libSDKRecognitionText.spensdk.samsung.so
+      libSDKRecognitionText.so
+      libSDKRecognitionOCR.spenocr.samsung.so
+      libSDKMoireDetector.spenocr.samsung.so
+      libStride.camera.samsung.so
+    timeStamp=2022-01-01 01:00:00
+    lastUpdateTime=1970-01-01 00:59:59
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=null
+    originatingPackageName=null
+    category=manifest: -1, override: -1, by user: -1
+    packageSource=0
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{d6da236 version:0, signatures:[], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ SYSTEM HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_REQUEST_LEGACY_EXTERNAL_STORAGE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    componentsDeclared=126
+    declared permissions:
+      com.sec.android.app.calendar.permission.READ_CALENDAR_SETTINGS: prot=signature|privileged
+      com.sec.android.app.calendar.permission.WRITE_CALENDAR_SETTINGS: prot=signature|privileged
+      com.sec.android.app.calendar.permission.OPEN_CALENDAR_SETTINGS: prot=signature|privileged
+      com.samsung.android.calendar.permission.DUMP_CALENDAR_UI: prot=signature
+      com.samsung.android.calendar.permission.READ_STICKERS: prot=signature|privileged
+      com.samsung.android.calendar.permission.WRITE_STICKERS: prot=signature|privileged
+      com.samsung.android.calendar.permission.READ_CALENDAR_DATA: prot=signature|privileged
+      com.samsung.android.calendar.permission.WRITE_CALENDAR_DATA: prot=signature|privileged
+      com.samsung.systemui.permission.KEYGUARD_IMAGE: prot=signature|privileged
+      com.samsung.android.app.calendar.permission.USE_ICALENDAR_SERVICE: prot=normal
+      com.samsung.android.chinaholiday.permission.READ_CHINA_HOLIDAY: prot=signature|privileged
+      com.samsung.android.chinaholiday.permission.WRITE_CHINA_HOLIDAY: prot=signature
+      com.samsung.android.holiday.permission.READ_HOLIDAY: prot=signature|privileged
+      com.samsung.android.holiday.permission.WRITE_HOLIDAY: prot=signature
+      com.samsung.android.calendar.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    install permissions:
+    User 0: ceDataInode=0 deDataInode=0 installed=true hidden=false suspended=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.samsung.android.calendar
+      firstInstallTime=1970-01-01 00:59:59
+      uninstallReason=0
+      gids=[3002, 3003]
+      runtime permissions:

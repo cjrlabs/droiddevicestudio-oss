@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- IMEI-Tool.com client (TAC, blacklist). Only the user's own key, never a secret of ours. -->
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDeviceStudio.Core\DroidDeviceStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

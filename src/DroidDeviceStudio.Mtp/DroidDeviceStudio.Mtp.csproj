@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Photos and videos over MTP ("File transfer" on the phone), for phones without USB debugging. Windows' own WinRT
+    storage API (Windows.Devices.Portable.StorageDevice) works under Native AOT; classic COM interop (the MediaDevices
+    library) doesn't. Hence the Windows target framework here and in the App.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DroidDeviceStudio.Core\DroidDeviceStudio.Core.csproj" />
+    <ProjectReference Include="..\DroidDeviceStudio.Device\DroidDeviceStudio.Device.csproj" />
+  </ItemGroup>
+</Project>

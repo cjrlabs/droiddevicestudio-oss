@@ -1,0 +1,150 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!--
+    Design tokens. Calm, neutral surfaces; one accent; status colors only for status.
+    Hierarchy comes from surface tone, spacing and type weight, not from borders.
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <Color x:Key="WindowColor">#F5F5F7</Color>
+      <Color x:Key="SidebarColor">#ECECEF</Color>
+      <Color x:Key="CardColor">#FFFFFF</Color>
+      <Color x:Key="CardHoverColor">#FAFAFB</Color>
+      <Color x:Key="TextPrimaryColor">#1D1D1F</Color>
+      <Color x:Key="TextSecondaryColor">#6E6E73</Color>
+      <Color x:Key="TextTertiaryColor">#8E8E93</Color>
+      <Color x:Key="SeparatorColor">#14000000</Color>
+      <!-- Brand teal (branding/README.md). White text on it: 5.0:1. -->
+      <Color x:Key="AccentColor">#007F66</Color>
+      <Color x:Key="AccentSoftColor">#1A007F66</Color>
+      <Color x:Key="SelectionColor">#14000000</Color>
+      <Color x:Key="SuccessColor">#248A3D</Color>
+      <!-- Only used for status dots: clearly orange next to ErrorColor, 3.2:1 on white. -->
+      <Color x:Key="WarningColor">#D97706</Color>
+      <Color x:Key="ErrorColor">#D70015</Color>
+      <Color x:Key="NeutralStatusColor">#8E8E93</Color>
+      <!-- Chart colors (validated for CVD separation; fixed order, never cycled): 1-7 categorical, 8 neutral, 9 empty track. -->
+      <Color x:Key="Chart1Color">#257DE0</Color>
+      <Color x:Key="Chart2Color">#F47230</Color>
+      <Color x:Key="Chart3Color">#00B894</Color>
+      <Color x:Key="Chart4Color">#F2A600</Color>
+      <Color x:Key="Chart5Color">#EE7FAC</Color>
+      <Color x:Key="Chart6Color">#008A17</Color>
+      <Color x:Key="Chart7Color">#6A4CE2</Color>
+      <Color x:Key="Chart8Color">#8E8E93</Color>
+      <Color x:Key="Chart9Color">#E5E5EA</Color>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <Color x:Key="WindowColor">#1C1C1E</Color>
+      <Color x:Key="SidebarColor">#161618</Color>
+      <Color x:Key="CardColor">#2C2C2E</Color>
+      <Color x:Key="CardHoverColor">#323234</Color>
+      <Color x:Key="TextPrimaryColor">#F5F5F7</Color>
+      <Color x:Key="TextSecondaryColor">#A1A1A6</Color>
+      <Color x:Key="TextTertiaryColor">#7C7C80</Color>
+      <Color x:Key="SeparatorColor">#1FFFFFFF</Color>
+      <!-- Light teal for marks and lines on dark backgrounds. Accent buttons keep #007F66 (Fluent's SystemAccentColor) with white text. -->
+      <Color x:Key="AccentColor">#40CFAE</Color>
+      <Color x:Key="AccentSoftColor">#2640CFAE</Color>
+      <Color x:Key="SelectionColor">#1FFFFFFF</Color>
+      <Color x:Key="SuccessColor">#30D158</Color>
+      <Color x:Key="WarningColor">#FF9F0A</Color>
+      <Color x:Key="ErrorColor">#FF453A</Color>
+      <Color x:Key="NeutralStatusColor">#8E8E93</Color>
+      <!-- Chart colors (validated for CVD separation; fixed order, never cycled): 1-7 categorical, 8 neutral, 9 empty track. -->
+      <Color x:Key="Chart1Color">#338CED</Color>
+      <Color x:Key="Chart2Color">#E76624</Color>
+      <Color x:Key="Chart3Color">#00A888</Color>
+      <Color x:Key="Chart4Color">#D28E05</Color>
+      <Color x:Key="Chart5Color">#E24D8B</Color>
+      <Color x:Key="Chart6Color">#0AAC23</Color>
+      <Color x:Key="Chart7Color">#9887EF</Color>
+      <Color x:Key="Chart8Color">#7C7C80</Color>
+      <Color x:Key="Chart9Color">#3A3A3C</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Fluent controls (check boxes, switches, selection) take the brand colour instead of the Windows accent.
+       Fluent picks Dark1 in the light theme and Light2 in the dark theme. -->
+  <Color x:Key="SystemAccentColor">#007F66</Color>
+  <Color x:Key="SystemAccentColorDark1">#007F66</Color>
+  <Color x:Key="SystemAccentColorDark2">#006652</Color>
+  <Color x:Key="SystemAccentColorDark3">#004D3E</Color>
+  <Color x:Key="SystemAccentColorLight1">#1FA586</Color>
+  <Color x:Key="SystemAccentColorLight2">#40CFAE</Color>
+  <Color x:Key="SystemAccentColorLight3">#86E3CD</Color>
+
+  <!-- The brand mark (branding/mark.svg), drawn in the accent colour so it follows the theme. -->
+  <StreamGeometry x:Key="LogoMark">F0 M60,32H124A96.0,96.0 0 0 1 124,224H60A24,24 0 0 1 36,200V56A24,24 0 0 1 60,32ZM138,112.81V72A12,12 0 0 1 162,72V184A12,12 0 0 1 150,196H118A44,44 0 1 1 138,112.81ZM118,132A20,20 0 1 0 118,172A20,20 0 1 0 118,132Z</StreamGeometry>
+
+  <SolidColorBrush x:Key="WindowBrush" Color="{DynamicResource WindowColor}" />
+  <SolidColorBrush x:Key="SidebarBrush" Color="{DynamicResource SidebarColor}" />
+  <SolidColorBrush x:Key="CardBrush" Color="{DynamicResource CardColor}" />
+  <SolidColorBrush x:Key="CardHoverBrush" Color="{DynamicResource CardHoverColor}" />
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="{DynamicResource TextPrimaryColor}" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="{DynamicResource TextSecondaryColor}" />
+  <SolidColorBrush x:Key="TextTertiaryBrush" Color="{DynamicResource TextTertiaryColor}" />
+  <SolidColorBrush x:Key="SeparatorBrush" Color="{DynamicResource SeparatorColor}" />
+  <SolidColorBrush x:Key="AccentBrush" Color="{DynamicResource AccentColor}" />
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="{DynamicResource AccentSoftColor}" />
+  <SolidColorBrush x:Key="SelectionBrush" Color="{DynamicResource SelectionColor}" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="{DynamicResource SuccessColor}" />
+  <SolidColorBrush x:Key="WarningBrush" Color="{DynamicResource WarningColor}" />
+  <SolidColorBrush x:Key="ErrorBrush" Color="{DynamicResource ErrorColor}" />
+  <SolidColorBrush x:Key="NeutralStatusBrush" Color="{DynamicResource NeutralStatusColor}" />
+  <SolidColorBrush x:Key="Chart1Brush" Color="{DynamicResource Chart1Color}" />
+  <SolidColorBrush x:Key="Chart2Brush" Color="{DynamicResource Chart2Color}" />
+  <SolidColorBrush x:Key="Chart3Brush" Color="{DynamicResource Chart3Color}" />
+  <SolidColorBrush x:Key="Chart4Brush" Color="{DynamicResource Chart4Color}" />
+  <SolidColorBrush x:Key="Chart5Brush" Color="{DynamicResource Chart5Color}" />
+  <SolidColorBrush x:Key="Chart6Brush" Color="{DynamicResource Chart6Color}" />
+  <SolidColorBrush x:Key="Chart7Brush" Color="{DynamicResource Chart7Color}" />
+  <SolidColorBrush x:Key="Chart8Brush" Color="{DynamicResource Chart8Color}" />
+  <SolidColorBrush x:Key="Chart9Brush" Color="{DynamicResource Chart9Color}" />
+  <!-- Video length on photo tiles: dark in both themes, it sits on the picture. -->
+  <SolidColorBrush x:Key="MediaBadgeBrush" Color="#99000000" />
+  <!-- Full-screen media view: dark in both themes, like a photo viewer. -->
+  <SolidColorBrush x:Key="ViewerBackdropBrush" Color="#F2101012" />
+  <SolidColorBrush x:Key="ViewerControlBrush" Color="#33FFFFFF" />
+  <SolidColorBrush x:Key="ViewerControlHoverBrush" Color="#55FFFFFF" />
+  <SolidColorBrush x:Key="ViewerControlPressedBrush" Color="#22FFFFFF" />
+  <SolidColorBrush x:Key="ViewerTextBrush" Color="#FFFFFFFF" />
+  <SolidColorBrush x:Key="ViewerSecondaryTextBrush" Color="#CCFFFFFF" />
+
+  <!-- Spacing scale (4-pt grid). -->
+  <Thickness x:Key="PagePadding">40,32,40,32</Thickness>
+  <Thickness x:Key="CardPadding">20,16</Thickness>
+  <x:Double x:Key="SpaceS">8</x:Double>
+  <x:Double x:Key="SpaceM">12</x:Double>
+  <x:Double x:Key="SpaceL">16</x:Double>
+  <x:Double x:Key="SpaceXL">24</x:Double>
+  <x:Double x:Key="SidebarWidth">232</x:Double>
+
+  <CornerRadius x:Key="RadiusS">6</CornerRadius>
+  <CornerRadius x:Key="RadiusM">10</CornerRadius>
+  <CornerRadius x:Key="RadiusL">14</CornerRadius>
+
+  <!-- Line icons, 20x20 grid, drawn with a 1.5 stroke (see Path.icon style). Own artwork. -->
+  <StreamGeometry x:Key="IconStart">M3,9.5 L10,3.5 L17,9.5 M5,8 L5,16.5 L15,16.5 L15,8 M8.5,16.5 L8.5,12 L11.5,12 L11.5,16.5</StreamGeometry>
+  <StreamGeometry x:Key="IconDevice">M7,2.5 L13,2.5 A1.5,1.5 0 0 1 14.5,4 L14.5,16 A1.5,1.5 0 0 1 13,17.5 L7,17.5 A1.5,1.5 0 0 1 5.5,16 L5.5,4 A1.5,1.5 0 0 1 7,2.5 Z M9,15 L11,15</StreamGeometry>
+  <StreamGeometry x:Key="IconApps">M4.5,3 L7.5,3 A1.5,1.5 0 0 1 9,4.5 L9,7.5 A1.5,1.5 0 0 1 7.5,9 L4.5,9 A1.5,1.5 0 0 1 3,7.5 L3,4.5 A1.5,1.5 0 0 1 4.5,3 Z M12.5,3 L15.5,3 A1.5,1.5 0 0 1 17,4.5 L17,7.5 A1.5,1.5 0 0 1 15.5,9 L12.5,9 A1.5,1.5 0 0 1 11,7.5 L11,4.5 A1.5,1.5 0 0 1 12.5,3 Z M4.5,11 L7.5,11 A1.5,1.5 0 0 1 9,12.5 L9,15.5 A1.5,1.5 0 0 1 7.5,17 L4.5,17 A1.5,1.5 0 0 1 3,15.5 L3,12.5 A1.5,1.5 0 0 1 4.5,11 Z M12.5,11 L15.5,11 A1.5,1.5 0 0 1 17,12.5 L17,15.5 A1.5,1.5 0 0 1 15.5,17 L12.5,17 A1.5,1.5 0 0 1 11,15.5 L11,12.5 A1.5,1.5 0 0 1 12.5,11 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconDiagnostics">M2,10 L6,10 L8,5 L12,15 L14,10 L18,10</StreamGeometry>
+  <StreamGeometry x:Key="IconPhotos">M4,4.5 L16,4.5 A1.5,1.5 0 0 1 17.5,6 L17.5,14 A1.5,1.5 0 0 1 16,15.5 L4,15.5 A1.5,1.5 0 0 1 2.5,14 L2.5,6 A1.5,1.5 0 0 1 4,4.5 Z M2.5,12.5 L6.5,9 L10,12 L12.5,10 L17.5,14 M12,7.5 A1,1 0 1 0 14,7.5 A1,1 0 1 0 12,7.5</StreamGeometry>
+  <StreamGeometry x:Key="IconMessages">M4,4 L16,4 A1.5,1.5 0 0 1 17.5,5.5 L17.5,12.5 A1.5,1.5 0 0 1 16,14 L9,14 L5.5,17 L5.5,14 L4,14 A1.5,1.5 0 0 1 2.5,12.5 L2.5,5.5 A1.5,1.5 0 0 1 4,4 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconContacts">M7,6.5 A3,3 0 1 0 13,6.5 A3,3 0 1 0 7,6.5 Z M3.5,17 C3.5,13.4 6.4,11.5 10,11.5 C13.6,11.5 16.5,13.4 16.5,17</StreamGeometry>
+  <StreamGeometry x:Key="IconFile">M5.5,2.5 L11.5,2.5 L15.5,6.5 L15.5,16.5 A1,1 0 0 1 14.5,17.5 L5.5,17.5 A1,1 0 0 1 4.5,16.5 L4.5,3.5 A1,1 0 0 1 5.5,2.5 Z M11.5,2.5 L11.5,6.5 L15.5,6.5</StreamGeometry>
+  <StreamGeometry x:Key="IconContent">M2.5,5.5 A1,1 0 0 1 3.5,4.5 L7.5,4.5 L9.5,6.5 L16.5,6.5 A1,1 0 0 1 17.5,7.5 L17.5,15.5 A1,1 0 0 1 16.5,16.5 L3.5,16.5 A1,1 0 0 1 2.5,15.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconStorage">M3,11.5 L5.5,4 L14.5,4 L17,11.5 M3,11.5 L17,11.5 L17,15.5 A1,1 0 0 1 16,16.5 L4,16.5 A1,1 0 0 1 3,15.5 Z M13.5,14 L13.6,14</StreamGeometry>
+  <StreamGeometry x:Key="IconLocation">M10,17.5 C10,17.5 4.5,12.2 4.5,8 A5.5,5.5 0 0 1 15.5,8 C15.5,12.2 10,17.5 10,17.5 Z M8,8 A2,2 0 1 0 12,8 A2,2 0 1 0 8,8 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconWireless">M2.5,8 A11,11 0 0 1 17.5,8 M5,11 A7.5,7.5 0 0 1 15,11 M7.5,14 A3.6,3.6 0 0 1 12.5,14 M10,16.5 L10,16.6</StreamGeometry>
+  <StreamGeometry x:Key="IconTransfer">M3.5,3.5 L7.5,3.5 A1,1 0 0 1 8.5,4.5 L8.5,13.5 A1,1 0 0 1 7.5,14.5 L3.5,14.5 A1,1 0 0 1 2.5,13.5 L2.5,4.5 A1,1 0 0 1 3.5,3.5 Z M12.5,5.5 L16.5,5.5 A1,1 0 0 1 17.5,6.5 L17.5,15.5 A1,1 0 0 1 16.5,16.5 L12.5,16.5 A1,1 0 0 1 11.5,15.5 L11.5,6.5 A1,1 0 0 1 12.5,5.5 Z M9.6,10 L10.6,10 M9.9,8.9 L10.9,10 L9.9,11.1</StreamGeometry>
+  <StreamGeometry x:Key="IconBackup">M3,4.5 L17,4.5 L17,7.5 L3,7.5 Z M4,7.5 L4,15.5 A1,1 0 0 0 5,16.5 L15,16.5 A1,1 0 0 0 16,15.5 L16,7.5 M8,10.5 L12,10.5</StreamGeometry>
+  <StreamGeometry x:Key="IconFirmware">M10,3 L10,12 M6.5,8.5 L10,12 L13.5,8.5 M3.5,13 L3.5,15.5 A1,1 0 0 0 4.5,16.5 L15.5,16.5 A1,1 0 0 0 16.5,15.5 L16.5,13</StreamGeometry>
+  <StreamGeometry x:Key="IconTools">M3.5,3.5 L8.5,3.5 L8.5,8.5 L3.5,8.5 Z M11.5,3.5 L16.5,3.5 L16.5,8.5 L11.5,8.5 Z M3.5,11.5 L8.5,11.5 L8.5,16.5 L3.5,16.5 Z M11.5,11.5 L16.5,11.5 L16.5,16.5 L11.5,16.5 Z</StreamGeometry>
+  <StreamGeometry x:Key="IconSettings">M3,6 L5,6 M9,6 L17,6 M3,14 L11,14 M15,14 L17,14 M5,6 A2,2 0 1 0 9,6 A2,2 0 1 0 5,6 M11,14 A2,2 0 1 0 15,14 A2,2 0 1 0 11,14</StreamGeometry>
+  <StreamGeometry x:Key="IconCable">M10,2.5 L10,6.5 M7.5,6.5 L12.5,6.5 L12.5,10 A2.5,2.5 0 0 1 10,12.5 A2.5,2.5 0 0 1 7.5,10 Z M10,12.5 L10,17.5</StreamGeometry>
+  <StreamGeometry x:Key="IconChevron">M8,5 L13,10 L8,15</StreamGeometry>
+  <StreamGeometry x:Key="IconChevronLeft">M12,5 L7,10 L12,15</StreamGeometry>
+  <!-- Filled, not stroked: the play triangle on a video. -->
+  <StreamGeometry x:Key="IconPlay">M6,3.5 L16.5,10 L6,16.5 Z</StreamGeometry>
+</ResourceDictionary>

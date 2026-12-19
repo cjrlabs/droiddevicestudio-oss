@@ -1,0 +1,149 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.ContactsPageView"
+             x:DataType="vm:ContactsPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.avatar">
+      <Setter Property="Background" Value="{DynamicResource CardHoverBrush}" />
+      <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.avatar.small">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="CornerRadius" Value="18" />
+    </Style>
+    <Style Selector="Border.avatar.large">
+      <Setter Property="Width" Value="72" />
+      <Setter Property="Height" Value="72" />
+      <Setter Property="CornerRadius" Value="36" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel Margin="{DynamicResource PagePadding}">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavContacts}" />
+      <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.ContactsSubtitle}" />
+    </StackPanel>
+
+    <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap"
+               IsVisible="{Binding IsUnavailable}" Text="{Binding UnavailableText}" />
+
+    <DockPanel IsVisible="{Binding IsAvailable}">
+      <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,12">
+        <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.ContactsSearch}" MinWidth="260"
+                 AutomationProperties.Name="{x:Static res:Strings.ContactsSearch}" />
+        <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding !IsLoading}" />
+        <Button Classes="accent" Content="{x:Static res:Strings.ContactsExportAll}" Click="OnExportAllClick" IsEnabled="{Binding CanAct}" />
+        <Button Content="{x:Static res:Strings.ContactsExportSelected}" Click="OnExportSelectedClick" IsEnabled="{Binding CanExportSelected}" />
+        <Button Content="{x:Static res:Strings.ContactsImport}" Click="OnImportClick" IsEnabled="{Binding CanAct}" />
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding CountText}" IsVisible="{Binding ShowList}" />
+      </WrapPanel>
+
+      <!-- Backup/import progress and results. -->
+      <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,12" IsVisible="{Binding HasMessage}">
+        <StackPanel Spacing="10">
+          <TextBlock TextWrapping="Wrap" Text="{Binding Message}" />
+          <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsWorking}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8" IsVisible="{Binding !IsWorking}">
+            <Button Content="{x:Static res:Strings.ScreenshotShowInFolder}" Command="{Binding ShowExportInFolderCommand}" IsVisible="{Binding HasExport}" />
+            <Button Content="{x:Static res:Strings.ContactsDismiss}" Command="{Binding DismissMessageCommand}" />
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+      <ContentControl DockPanel.Dock="Top" Content="{Binding ActionError}" IsVisible="{Binding HasActionError}" Margin="0,0,0,12" />
+
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.ContactsLoading}" />
+      <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding ShowEmpty}" Text="{Binding EmptyText}" />
+
+      <Grid ColumnDefinitions="360,24,*" IsVisible="{Binding ShowList}">
+        <Border Classes="card" Padding="0">
+          <ListBox x:Name="ContactList" ItemsSource="{Binding Contacts}" SelectedItem="{Binding Current}" SelectionMode="Multiple"
+                   Background="Transparent" SelectionChanged="OnSelectionChanged">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem" x:DataType="vm:ContactItemViewModel">
+                <Setter Property="AutomationProperties.Name" Value="{Binding Name}" />
+              </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="vm:ContactItemViewModel">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                  <Border Classes="avatar small">
+                    <Panel>
+                      <TextBlock Text="{Binding Initial}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding ShowInitial}" />
+                      <Image Source="{Binding Photo}" Stretch="UniformToFill" IsVisible="{Binding HasPhoto}" />
+                    </Panel>
+                  </Border>
+                  <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="caption" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Border>
+
+        <TextBlock Grid.Column="2" Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding ShowSelectHint}"
+                   Text="{x:Static res:Strings.ContactsSelectHint}" />
+
+        <ScrollViewer Grid.Column="2" IsVisible="{Binding HasCurrent}">
+          <StackPanel Spacing="16" DataContext="{Binding Current}" x:DataType="vm:ContactItemViewModel" MaxWidth="560" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" Spacing="16">
+              <Border Classes="avatar large">
+                <Panel>
+                  <TextBlock Classes="largeTitle" Text="{Binding Initial}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding ShowInitial}" />
+                  <Image Source="{Binding Photo}" Stretch="UniformToFill" IsVisible="{Binding HasPhoto}" />
+                </Panel>
+              </Border>
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <SelectableTextBlock Classes="headline" TextWrapping="Wrap" Text="{Binding Name}" />
+                <SelectableTextBlock Classes="secondary" TextWrapping="Wrap" Text="{Binding Contact.Organization}" IsVisible="{Binding HasOrganization}" />
+              </StackPanel>
+            </StackPanel>
+
+            <Border Classes="card" IsVisible="{Binding HasPhones}">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="caption" Text="{x:Static res:Strings.ContactsPhones}" />
+                <ItemsControl ItemsSource="{Binding Phones}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:ContactLine">
+                      <Grid ColumnDefinitions="140,*" Margin="0,2">
+                        <TextBlock Classes="secondary" Text="{Binding Type}" TextTrimming="CharacterEllipsis" />
+                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card" IsVisible="{Binding HasEmails}">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="caption" Text="{x:Static res:Strings.ContactsEmails}" />
+                <ItemsControl ItemsSource="{Binding Emails}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:ContactLine">
+                      <Grid ColumnDefinitions="140,*" Margin="0,2">
+                        <TextBlock Classes="secondary" Text="{Binding Type}" TextTrimming="CharacterEllipsis" />
+                        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="2" IsVisible="{Binding HasAccounts}">
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.ContactsStoredIn}" />
+              <TextBlock TextWrapping="Wrap" Text="{Binding AccountsText}" />
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+    </DockPanel>
+  </DockPanel>
+</UserControl>

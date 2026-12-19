@@ -1,0 +1,387 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:controls="using:DroidDeviceStudio.App.Controls"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.DevicePageView"
+             x:DataType="vm:DevicePageViewModel">
+  <UserControl.Styles>
+    <!-- Label/value rows: label column keeps every card aligned; values can be copied. -->
+    <Style Selector="Grid.fields > TextBlock">
+      <Setter Property="Margin" Value="0,6" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="Grid.fields > SelectableTextBlock">
+      <Setter Property="Margin" Value="0,6" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+    <!-- Empty state: the connection assistant. -->
+    <ScrollViewer IsVisible="{Binding !Devices.HasSelection}">
+      <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="760" HorizontalAlignment="Left" Spacing="8">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.DevicesNone}" />
+        <TextBlock Classes="secondary" Text="{x:Static res:Strings.DevicesNoneHint}" Margin="0,0,0,14" />
+        <views:ConnectionHelpView DataContext="{Binding Devices}" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <ScrollViewer IsVisible="{Binding Devices.HasSelection}">
+      <Grid Margin="{DynamicResource PagePadding}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MaxWidth="880" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Spacing="20" DataContext="{Binding Devices.Selected}" x:DataType="vm:DeviceItemViewModel">
+
+          <!-- Header: what device, which state. -->
+          <StackPanel Spacing="4">
+            <TextBlock Classes="largeTitle" Text="{Binding Title}" />
+            <TextBlock Classes="secondary" Text="{Binding HeaderSubtitle}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Ellipse Classes="status" VerticalAlignment="Center"
+                       Classes.ok="{Binding IsOk}"
+                       Classes.attention="{Binding IsAttention}"
+                       Classes.error="{Binding IsError}" />
+              <TextBlock Classes="secondary" Text="{Binding StateText}" VerticalAlignment="Center" />
+              <!-- Over WLAN: end the connection here (the phone stays paired). -->
+              <Button Margin="8,0,0,0" IsVisible="{Binding IsWireless}" Content="{x:Static res:Strings.WirelessDisconnect}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).DisconnectCommand}" CommandParameter="{Binding}" />
+            </StackPanel>
+            <ContentControl Content="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).DisconnectError}"
+                            IsVisible="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).HasDisconnectError}" />
+          </StackPanel>
+
+          <!-- Guidance for every state that is not "ready". -->
+          <Border Classes="card" IsVisible="{Binding HasHint}">
+            <StackPanel Spacing="12">
+              <TextBlock Text="{Binding Hint}" />
+              <Button Classes="accent" HorizontalAlignment="Left" IsVisible="{Binding CanRetry}"
+                      Content="{x:Static res:Strings.ActionTryAgain}" Command="{Binding RetryCommand}" />
+              <views:DetailsDisclosure IsVisible="{Binding HasErrorDetails}" Text="{Binding ErrorDetails}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Screenshot: saved right away, preview below. -->
+          <StackPanel Spacing="10" IsVisible="{Binding ShowScreenshotAction}">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Button Content="{x:Static res:Strings.ScreenshotTake}" Command="{Binding TakeScreenshotCommand}"
+                      IsEnabled="{Binding CanTakeScreenshot}" />
+              <TextBlock Classes="secondary" VerticalAlignment="Center" TextWrapping="Wrap" Text="{Binding ScreenshotMessage}" />
+            </StackPanel>
+            <ContentControl Content="{Binding ScreenshotError}" IsVisible="{Binding HasScreenshotError}" />
+            <Border Classes="card" HorizontalAlignment="Left" IsVisible="{Binding HasScreenshot}">
+              <StackPanel Spacing="12">
+                <Button Classes="plain" Command="{Binding OpenScreenshotCommand}"
+                        AutomationProperties.Name="{x:Static res:Strings.ScreenshotPreviewName}"
+                        ToolTip.Tip="{x:Static res:Strings.ScreenshotOpen}">
+                  <Image Source="{Binding ScreenshotPreview}" MaxHeight="360" Stretch="Uniform" />
+                </Button>
+                <TextBlock Classes="caption" TextWrapping="Wrap" MaxWidth="320" Text="{x:Static res:Strings.ScreenshotSecureNote}" />
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                  <Button Content="{x:Static res:Strings.ScreenshotOpen}" Command="{Binding OpenScreenshotCommand}" />
+                  <Button Content="{x:Static res:Strings.ScreenshotShowInFolder}" Command="{Binding ShowScreenshotInFolderCommand}" />
+                  <Button Content="{x:Static res:Strings.ScreenshotClose}" Command="{Binding CloseScreenshotCommand}" />
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- Screen mirroring: scrcpy's own window; options are fixed while it runs. -->
+          <Border Classes="card" IsVisible="{Binding ShowMirrorAction}">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.MirrorTitle}" />
+              <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.MirrorDescription}" />
+              <StackPanel Spacing="6" IsEnabled="{Binding IsMirrorIdle}">
+                <CheckBox Content="{x:Static res:Strings.MirrorAudio}" IsChecked="{Binding MirrorAudio}" IsEnabled="{Binding CanMirrorAudio}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Margin="28,0,0,0" IsVisible="{Binding ShowMirrorAudioNote}"
+                           Text="{x:Static res:Strings.MirrorAudioNote}" />
+                <CheckBox Content="{x:Static res:Strings.MirrorScreenOff}" IsChecked="{Binding MirrorScreenOff}" />
+                <CheckBox Content="{x:Static res:Strings.MirrorRecord}" IsChecked="{Binding MirrorRecord}" />
+                <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,6,0,0">
+                  <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.MirrorQuality}" />
+                  <ComboBox ItemsSource="{Binding MirrorQualities}" SelectedItem="{Binding SelectedMirrorQuality}" MinWidth="260"
+                            AutomationProperties.Name="{x:Static res:Strings.MirrorQuality}">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate DataType="vm:SettingChoice">
+                        <TextBlock Text="{Binding Label}" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding HasSeveralMirrorDisplays}">
+                  <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.MirrorDisplay}" />
+                  <ComboBox ItemsSource="{Binding MirrorDisplays}" SelectedItem="{Binding SelectedMirrorDisplay}" MinWidth="260"
+                            AutomationProperties.Name="{x:Static res:Strings.MirrorDisplay}">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate DataType="vm:MirrorDisplayChoice">
+                        <TextBlock Text="{Binding Label}" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshMirrorDisplaysCommand}" IsEnabled="{Binding !IsLoadingMirrorDisplays}" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="12" IsVisible="{Binding HasSavedMirrorWindow}">
+                  <TextBlock Classes="caption" VerticalAlignment="Center" TextWrapping="Wrap" Text="{x:Static res:Strings.MirrorWindowRemembered}" />
+                  <Button Content="{x:Static res:Strings.MirrorWindowReset}" Command="{Binding ResetMirrorWindowCommand}" />
+                </StackPanel>
+              </StackPanel>
+              <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <Button Classes="accent" Content="{x:Static res:Strings.MirrorStart}" Command="{Binding StartMirrorCommand}"
+                        IsVisible="{Binding IsMirrorIdle}" IsEnabled="{Binding CanStartMirror}" />
+                <Button Content="{x:Static res:Strings.MirrorStop}" Command="{Binding StopMirrorCommand}" IsVisible="{Binding IsMirroring}" />
+              </WrapPanel>
+              <ProgressBar Maximum="100" Value="{Binding MirrorDownloadPercent}" IsVisible="{Binding IsDownloadingMirror}" />
+              <TextBlock TextWrapping="Wrap" Text="{Binding MirrorMessage}" IsVisible="{Binding HasMirrorMessage}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.MirrorTips}" IsVisible="{Binding IsMirroring}" />
+              <ContentControl Content="{Binding MirrorError}" IsVisible="{Binding HasMirrorError}" />
+              <StackPanel Spacing="8" IsVisible="{Binding HasRecording}">
+                <TextBlock TextWrapping="Wrap" Text="{Binding RecordingMessage}" />
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                  <Button Content="{x:Static res:Strings.MirrorPlayRecording}" Command="{Binding OpenRecordingCommand}" />
+                  <Button Content="{x:Static res:Strings.ScreenshotShowInFolder}" Command="{Binding ShowRecordingInFolderCommand}" />
+                  <Button Content="{x:Static res:Strings.MirrorRecordingHide}" Command="{Binding CloseRecordingCommand}" />
+                </WrapPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- Quick actions. Each one asks once, saying what will happen. -->
+          <StackPanel Spacing="10" IsVisible="{Binding HasPowerActions}">
+            <ItemsControl ItemsSource="{Binding PowerActions}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel ItemSpacing="8" LineSpacing="8" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:PowerActionViewModel">
+                  <Button Content="{Binding Label}"
+                          IsEnabled="{Binding $parent[ItemsControl].((vm:DeviceItemViewModel)DataContext).CanPowerAction}"
+                          Command="{Binding $parent[ItemsControl].((vm:DeviceItemViewModel)DataContext).RequestActionCommand}"
+                          CommandParameter="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button HorizontalAlignment="Left" Content="{x:Static res:Strings.WipeOpen}"
+                    IsVisible="{Binding CanWipe}"
+                    Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).OpenWipeCommand}" CommandParameter="{Binding}" />
+            <Border Classes="card" IsVisible="{Binding HasPendingAction}">
+              <StackPanel Spacing="12">
+                <TextBlock Text="{Binding PendingAction.Confirmation, FallbackValue=''}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{Binding PendingAction.Label, FallbackValue=''}" Command="{Binding ConfirmActionCommand}" />
+                  <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelActionCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <TextBlock Classes="secondary" IsVisible="{Binding HasPowerMessage}" Text="{Binding PowerMessage}" />
+            <ContentControl Content="{Binding PowerError}" IsVisible="{Binding HasPowerError}" />
+          </StackPanel>
+
+          <TextBlock Classes="secondary" IsVisible="{Binding ShowDetailsNeedReady}" Text="{x:Static res:Strings.DetailsNeedReady}" />
+          <TextBlock Classes="secondary" IsVisible="{Binding ShowDetailsLoading}" Text="{x:Static res:Strings.DetailsLoading}" />
+          <StackPanel Spacing="12" IsVisible="{Binding ShowDetailsError}">
+            <ContentControl Content="{Binding DetailsError}" />
+            <Button HorizontalAlignment="Left" Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshDetailsCommand}" />
+          </StackPanel>
+
+          <StackPanel Spacing="20" IsVisible="{Binding HasDetails}">
+            <!-- Overview -->
+            <StackPanel Spacing="8">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionOverview}" />
+              <Border Classes="card">
+                <Grid Classes="fields" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="{x:Static res:Strings.DeviceFieldModel}" />
+                  <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ModelText}" />
+                  <TextBlock Grid.Row="1" Text="{x:Static res:Strings.DeviceFieldManufacturer}" />
+                  <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ManufacturerText}" />
+                  <TextBlock Grid.Row="2" Text="{x:Static res:Strings.DeviceFieldChip}" />
+                  <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ChipText}" />
+                  <TextBlock Grid.Row="3" Text="{x:Static res:Strings.DeviceFieldCapacity}" />
+                  <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding CapacityText}" />
+                  <TextBlock Grid.Row="4" Text="{x:Static res:Strings.DeviceFieldMemory}" />
+                  <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MemoryText}" />
+                  <TextBlock Grid.Row="5" Text="{x:Static res:Strings.DeviceFieldAndroid}" />
+                  <SelectableTextBlock Grid.Row="5" Grid.Column="1" Text="{Binding AndroidText}" />
+                  <TextBlock Grid.Row="6" Text="{x:Static res:Strings.DeviceFieldSecurityPatch}" />
+                  <SelectableTextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SecurityPatchText}" />
+                  <TextBlock Grid.Row="7" Text="{x:Static res:Strings.DeviceFieldBuild}" />
+                  <SelectableTextBlock Grid.Row="7" Grid.Column="1" Text="{Binding BuildText}" />
+                  <TextBlock Grid.Row="8" Text="{x:Static res:Strings.DeviceFieldCodeName}" />
+                  <SelectableTextBlock Grid.Row="8" Grid.Column="1" Text="{Binding CodeNameText}" />
+                  <TextBlock Grid.Row="9" Text="{x:Static res:Strings.DeviceFieldKernel}" />
+                  <SelectableTextBlock Grid.Row="9" Grid.Column="1" Text="{Binding KernelText}" />
+                </Grid>
+              </Border>
+            </StackPanel>
+
+            <!-- Identity: serial and IMEI (personal; shown, never logged). -->
+            <StackPanel Spacing="8">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionIdentity}" />
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <Grid Classes="fields" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.DeviceFieldSerial}" />
+                    <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SerialNumberText}" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:Strings.DeviceFieldImei1}" IsVisible="{Binding HasImei}" />
+                    <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Imei1Text}" IsVisible="{Binding HasImei}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:Strings.DeviceFieldImei2}" IsVisible="{Binding HasImei2}" />
+                    <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Imei2Text}" IsVisible="{Binding HasImei2}" />
+                    <TextBlock Grid.Row="3" Text="{x:Static res:Strings.DeviceFieldBaseband}" IsVisible="{Binding HasBaseband}" />
+                    <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding BasebandText}" IsVisible="{Binding HasBaseband}" />
+                  </Grid>
+                  <TextBlock Classes="caption" IsVisible="{Binding HasImeiUnavailable}" Text="{Binding ImeiUnavailableText}" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- Storage -->
+            <StackPanel Spacing="8" IsVisible="{Binding HasStorage}">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionStorage}" />
+              <Border Classes="card">
+                <StackPanel Spacing="8">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding StorageUsedText}" />
+                    <TextBlock Grid.Column="1" Classes="secondary" Text="{Binding StorageFreeText}" />
+                  </Grid>
+                  <ProgressBar Maximum="100" Value="{Binding StorageUsedPercent}" />
+                  <TextBlock Classes="caption" Text="{x:Static res:Strings.StorageExplanation}" />
+                </StackPanel>
+              </Border>
+
+              <Button HorizontalAlignment="Left" Content="{x:Static res:Strings.DeviceOpenStorage}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).OpenStorageCommand}" />
+            </StackPanel>
+
+            <!-- Battery -->
+            <StackPanel Spacing="8" IsVisible="{Binding HasBattery}">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionBattery}" />
+              <Border Classes="card">
+                <Grid Classes="fields" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                  <TextBlock Grid.Row="0" Text="{x:Static res:Strings.BatteryFieldLevel}" />
+                  <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding BatteryLevelText}" />
+                  <TextBlock Grid.Row="1" Text="{x:Static res:Strings.BatteryFieldHealthPercent}" IsVisible="{Binding HasBatteryHealthPercent}" />
+                  <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding BatteryHealthPercentText}" IsVisible="{Binding HasBatteryHealthPercent}" />
+                  <TextBlock Grid.Row="2" Text="{x:Static res:Strings.BatteryFieldCondition}" />
+                  <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding BatteryConditionText}" />
+                  <TextBlock Grid.Row="3" Text="{x:Static res:Strings.BatteryFieldCycles}" IsVisible="{Binding HasBatteryCycles}" />
+                  <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding BatteryCyclesText}" IsVisible="{Binding HasBatteryCycles}" />
+                  <TextBlock Grid.Row="4" Text="{x:Static res:Strings.BatteryFieldFirstUse}" IsVisible="{Binding HasBatteryFirstUse}" />
+                  <SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding BatteryFirstUseText}" IsVisible="{Binding HasBatteryFirstUse}" />
+                  <TextBlock Grid.Row="5" Text="{x:Static res:Strings.BatteryFieldTemperature}" />
+                  <SelectableTextBlock Grid.Row="5" Grid.Column="1" Text="{Binding BatteryTemperatureText}" />
+                  <TextBlock Grid.Row="6" Text="{x:Static res:Strings.BatteryFieldVoltage}" />
+                  <SelectableTextBlock Grid.Row="6" Grid.Column="1" Text="{Binding BatteryVoltageText}" />
+                  <TextBlock Grid.Row="7" Text="{x:Static res:Strings.BatteryFieldTechnology}" />
+                  <SelectableTextBlock Grid.Row="7" Grid.Column="1" Text="{Binding BatteryTechnologyText}" />
+                  <TextBlock Grid.Row="8" Text="{x:Static res:Strings.BatteryFieldPower}" />
+                  <SelectableTextBlock Grid.Row="8" Grid.Column="1" Text="{Binding PowerSourceText}" />
+                </Grid>
+              </Border>
+              <Button HorizontalAlignment="Left" Content="{x:Static res:Strings.BatteryReportOpenButton}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).OpenBatteryReportCommand}" />
+            </StackPanel>
+
+            <!-- Setup & account: what binds the phone to someone (account, company, Knox Guard, carrier). -->
+            <StackPanel Spacing="8" IsVisible="{Binding HasSetup}">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionSetup}" />
+              <Border Classes="card">
+                <StackPanel Spacing="14">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Classes="status" VerticalAlignment="Center"
+                             Classes.ok="{Binding IsSetupGood}" Classes.attention="{Binding IsSetupWarning}" />
+                    <TextBlock FontWeight="Medium" TextWrapping="Wrap" Text="{Binding SetupSummary}" />
+                  </StackPanel>
+                  <ItemsControl ItemsSource="{Binding SetupItems}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="12" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate DataType="vm:SecurityItemViewModel">
+                        <Grid ColumnDefinitions="16,200,*" RowDefinitions="Auto,Auto">
+                          <Ellipse Classes="status" VerticalAlignment="Center"
+                                   Classes.ok="{Binding IsGood}" Classes.attention="{Binding IsWarning}" />
+                          <TextBlock Grid.Column="1" Classes="secondary" Text="{Binding Label}" />
+                          <SelectableTextBlock Grid.Column="2" Text="{Binding Value}" TextWrapping="Wrap" />
+                          <TextBlock Grid.Row="1" Grid.Column="2" Classes="caption" Margin="0,2,0,0" TextWrapping="Wrap"
+                                     Text="{Binding Explanation}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- Security: one summary sentence, then each item with what it means. -->
+            <StackPanel Spacing="8" IsVisible="{Binding HasSecurity}">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionSecurity}" />
+              <Border Classes="card">
+                <StackPanel Spacing="14">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Classes="status" VerticalAlignment="Center"
+                             Classes.ok="{Binding IsSecurityGood}" Classes.attention="{Binding IsSecurityWarning}" />
+                    <TextBlock FontWeight="Medium" TextWrapping="Wrap" Text="{Binding SecuritySummary}" />
+                  </StackPanel>
+                  <ItemsControl ItemsSource="{Binding SecurityItems}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Spacing="12" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate DataType="vm:SecurityItemViewModel">
+                        <Grid ColumnDefinitions="16,200,*" RowDefinitions="Auto,Auto">
+                          <Ellipse Classes="status" VerticalAlignment="Center"
+                                   Classes.ok="{Binding IsGood}" Classes.attention="{Binding IsWarning}" />
+                          <TextBlock Grid.Column="1" Classes="secondary" Text="{Binding Label}" />
+                          <SelectableTextBlock Grid.Column="2" Text="{Binding Value}" TextWrapping="Wrap" />
+                          <TextBlock Grid.Row="1" Grid.Column="2" Classes="caption" Margin="0,2,0,0" TextWrapping="Wrap"
+                                     Text="{Binding Explanation}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <!-- Samsung -->
+            <StackPanel Spacing="8" IsVisible="{Binding HasSamsung}">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionSamsung}" />
+              <Border Classes="card">
+                <StackPanel Spacing="6">
+                  <Grid Classes="fields" ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                    <TextBlock Grid.Row="0" Text="{x:Static res:Strings.SamsungFieldColor}" />
+                    <SelectableTextBlock Grid.Row="0" Grid.Column="1" Text="{Binding ColorText}" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:Strings.SamsungFieldRegion}" />
+                    <SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SalesCodeText}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:Strings.SamsungFieldProductCode}" />
+                    <SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ProductCodeText}" />
+                    <TextBlock Grid.Row="3" Text="{x:Static res:Strings.SamsungFieldManufactured}" IsVisible="{Binding HasManufactured}" />
+                    <SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding ManufacturedText}" IsVisible="{Binding HasManufactured}" />
+                  </Grid>
+                  <TextBlock Classes="caption" Text="{x:Static res:Strings.EstimateExplanation}" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshDetailsCommand}" />
+              <Button Content="{x:Static res:Strings.DumpOpenButton}" IsVisible="{Binding IsExpertMode}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).OpenDeviceDetailsCommand}" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Transparency: what the app asked the device. -->
+          <views:DetailsDisclosure Text="{Binding CommandsText}" />
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </Panel>
+</UserControl>

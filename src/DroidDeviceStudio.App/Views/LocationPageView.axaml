@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             x:Class="DroidDeviceStudio.App.Views.LocationPageView"
+             x:DataType="vm:LocationPageViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="760" HorizontalAlignment="Left" Spacing="20">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavLocation}" />
+        <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.LocationSubtitle}" />
+      </StackPanel>
+
+      <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding IsUnavailable}" Text="{Binding UnavailableText}" />
+
+      <StackPanel Spacing="20" IsVisible="{Binding IsAvailable}">
+        <!-- What the phone reports right now. -->
+        <Border Classes="card">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <Path Classes="icon" Data="{StaticResource IconLocation}" VerticalAlignment="Top" Margin="0,2,14,0" />
+            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+              <TextBlock Classes="headline" IsVisible="{Binding IsActive}" Text="{Binding ActiveText}" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" IsVisible="{Binding IsActive}" TextWrapping="Wrap" Text="{x:Static res:Strings.LocationActiveHint}" />
+              <TextBlock Classes="headline" IsVisible="{Binding !IsActive}" Text="{x:Static res:Strings.LocationReal}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding IsActive}" Margin="12,0,0,0">
+              <Button Content="{x:Static res:Strings.LocationShowOnMap}" Command="{Binding ShowActiveOnMapCommand}" />
+              <Button Classes="accent" Content="{x:Static res:Strings.LocationStop}" Command="{Binding StopCommand}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- New location: pasted coordinates or a link from a map in the browser. -->
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.LocationSetTitle}" />
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.LocationInputHint}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="{x:Static res:Strings.LocationOpenGoogleMaps}" Command="{Binding OpenGoogleMapsCommand}" />
+                <Button Content="{x:Static res:Strings.LocationOpenOpenStreetMap}" Command="{Binding OpenOpenStreetMapCommand}" />
+              </StackPanel>
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBox Text="{Binding InputText}" PlaceholderText="52.516275, 13.377704"
+                         AutomationProperties.Name="{x:Static res:Strings.LocationInputName}" />
+                <Button Grid.Column="1" Classes="accent" Content="{x:Static res:Strings.LocationSet}" Command="{Binding SetCommand}" />
+              </Grid>
+              <TextBlock Classes="caption" IsVisible="{Binding HasPreview}" Text="{Binding PreviewText}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding HasInputProblem}" Text="{Binding InputProblem}" />
+              <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsBusy}">
+                <ProgressBar IsIndeterminate="True" Width="80" VerticalAlignment="Center" />
+                <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.LocationWorking}" />
+              </StackPanel>
+              <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- Used before (only on this PC). -->
+        <StackPanel Spacing="8" IsVisible="{Binding HasRecent}">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.LocationRecentTitle}" />
+          <Border Classes="card">
+            <ItemsControl ItemsSource="{Binding Recent}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:RecentLocationViewModel">
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,4">
+                    <SelectableTextBlock VerticalAlignment="Center" Text="{Binding Text}" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                      <Button Content="{x:Static res:Strings.LocationUse}"
+                              Command="{Binding $parent[ItemsControl].((vm:LocationPageViewModel)DataContext).UseRecentCommand}" CommandParameter="{Binding}"
+                              IsEnabled="{Binding !$parent[ItemsControl].((vm:LocationPageViewModel)DataContext).IsBusy}" />
+                      <Button Content="{x:Static res:Strings.LocationShowOnMap}"
+                              Command="{Binding $parent[ItemsControl].((vm:LocationPageViewModel)DataContext).ShowOnMapCommand}" CommandParameter="{Binding}" />
+                      <Button Content="{x:Static res:Strings.LocationForget}"
+                              Command="{Binding $parent[ItemsControl].((vm:LocationPageViewModel)DataContext).ForgetRecentCommand}" CommandParameter="{Binding}" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+        </StackPanel>
+
+        <!-- Honest about the limits. -->
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.LocationLimitsTitle}" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.LocationLimits}" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

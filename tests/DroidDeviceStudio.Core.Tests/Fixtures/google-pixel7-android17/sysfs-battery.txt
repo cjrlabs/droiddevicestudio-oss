@@ -1,0 +1,3 @@
+cycle_count=447
+charge_full=3978000
+charge_full_design=4326000
