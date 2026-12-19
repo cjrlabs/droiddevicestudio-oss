@@ -14,9 +14,6 @@
     <Project Path="src/DroidDeviceStudio.Api/DroidDeviceStudio.Api.csproj" />
     <Project Path="src/DroidDeviceStudio.Mtp/DroidDeviceStudio.Mtp.csproj" />
   </Folder>
-  <Folder Name="/spikes/">
-    <Project Path="spikes/AdbSpike/AdbSpike.csproj" />
-  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/DroidDeviceStudio.Core.Tests/DroidDeviceStudio.Core.Tests.csproj" />
     <Project Path="tests/DroidDeviceStudio.Adb.Tests/DroidDeviceStudio.Adb.Tests.csproj" />
