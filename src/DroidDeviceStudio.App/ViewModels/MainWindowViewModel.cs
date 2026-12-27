@@ -11,6 +11,7 @@ public enum AppPage
     Start,
     Device,
     Apps,
+    Debloat,
     Media,
     Contacts,
     Messages,
@@ -27,7 +28,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
 {
     private readonly Dictionary<AppPage, PageViewModel> _pages;
 
-    public MainWindowViewModel(DevicesViewModel devices, SetupViewModel setup, AppsPageViewModel apps, MediaPageViewModel media, ContactsPageViewModel contacts, MessagesPageViewModel messages, BackupPageViewModel backup, TransferPageViewModel transfer, FilesPageViewModel files, DiagnosticsPageViewModel diagnostics, StorageBreakdownViewModel storage, LocationPageViewModel location, SettingsPageViewModel settings, UpdatesViewModel updates, WirelessViewModel wireless, IWirelessService wirelessService, WipeViewModel wipe, CrashNoticeViewModel crashNotice)
+    public MainWindowViewModel(DevicesViewModel devices, SetupViewModel setup, AppsPageViewModel apps, DebloatPageViewModel debloat, MediaPageViewModel media, ContactsPageViewModel contacts, MessagesPageViewModel messages, BackupPageViewModel backup, TransferPageViewModel transfer, FilesPageViewModel files, DiagnosticsPageViewModel diagnostics, StorageBreakdownViewModel storage, LocationPageViewModel location, SettingsPageViewModel settings, UpdatesViewModel updates, WirelessViewModel wireless, IWirelessService wirelessService, WipeViewModel wipe, CrashNoticeViewModel crashNotice)
     {
         Updates = updates;
         Wireless = wireless;
@@ -43,6 +44,7 @@ public sealed partial class MainWindowViewModel : ViewModelBase
                 Navigate(AppPage.Diagnostics);
             }, device => wipe.Open(device, () => Navigate(AppPage.Backup))),
             [AppPage.Apps] = apps,
+            [AppPage.Debloat] = debloat,
             [AppPage.Media] = media,
             [AppPage.Contacts] = contacts,
             [AppPage.Messages] = messages,

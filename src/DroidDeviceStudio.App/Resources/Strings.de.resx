@@ -513,6 +513,51 @@
   <data name="CrashTagLastKmsg" xml:space="preserve"><value>Systemprotokoll vor dem letzten Neustart</value></data>
   <data name="CrashTagRecovery" xml:space="preserve"><value>Recovery-Protokoll</value></data>
   <data name="CrashWhatHappened" xml:space="preserve"><value>Was ist passiert</value></data>
+  <data name="DebloatBrand" xml:space="preserve"><value>Hersteller</value></data>
+  <data name="DebloatChooseHint" xml:space="preserve"><value>Alle Apps auf dem Gerät. Als „Riskant“ markierte Apps können das Handy schwer benutzbar machen (Tastatur, Nachrichten, Dateiauswahl …).</value></data>
+  <data name="DebloatConfirmFormat" xml:space="preserve"><value>{0} Apps von {1} entfernen? System-Apps werden nur für diesen Benutzer entfernt: Sie bleiben im System, und „Wiederherstellen“ oder ein Zurücksetzen auf Werkseinstellungen holt sie zurück. Bis dahin können Funktionen ausfallen, die darauf aufbauen.</value></data>
+  <data name="DebloatConfirmRemove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="DebloatConfirmRiskyFormat" xml:space="preserve"><value>Vorsicht: {0} davon können das Handy schwer benutzbar machen: {1}.</value></data>
+  <data name="DebloatConfirmUserAppsFormat" xml:space="preserve"><value>{0} davon hast du selbst installiert. Sie werden endgültig deinstalliert, mit ihren Daten, und lassen sich hier nicht wiederherstellen: {1}.</value></data>
+  <data name="DebloatFailuresTitle" xml:space="preserve"><value>Hat nicht geklappt</value></data>
+  <data name="DebloatListEmpty" xml:space="preserve"><value>Keine App aus dieser Liste ist (noch) auf dem Gerät.</value></data>
+  <data name="DebloatListGoogle" xml:space="preserve"><value>Google-Apps</value></data>
+  <data name="DebloatListGoogleDescription" xml:space="preserve"><value>Vorinstallierte Google-Apps und -Dienste</value></data>
+  <data name="DebloatListHint" xml:space="preserve"><value>Empfohlene Apps sind angehakt, optionale hakst du selbst an, wenn du sie nicht brauchst. Riskante Apps sind in diesen Listen nicht enthalten.</value></data>
+  <data name="DebloatListManufacturer" xml:space="preserve"><value>Hersteller-Apps</value></data>
+  <data name="DebloatListManufacturerDescription" xml:space="preserve"><value>Nur die Apps deiner Marke</value></data>
+  <data name="DebloatListOnDeviceFormat" xml:space="preserve"><value>{0} der {1} Apps aus dieser Liste sind auf dem Gerät.</value></data>
+  <data name="DebloatListSystem" xml:space="preserve"><value>Android-Extras</value></data>
+  <data name="DebloatListSystemDescription" xml:space="preserve"><value>Vorinstallierte Extras von Android selbst</value></data>
+  <data name="DebloatListThirdParty" xml:space="preserve"><value>Apps von Drittanbietern</value></data>
+  <data name="DebloatListThirdPartyDescription" xml:space="preserve"><value>Vorinstallierte Apps anderer Firmen</value></data>
+  <data name="DebloatLoadFailed" xml:space="preserve"><value>Die Apps auf dem Gerät konnten nicht gelesen werden.</value></data>
+  <data name="DebloatLoading" xml:space="preserve"><value>Die Apps auf dem Gerät werden gelesen …</value></data>
+  <data name="DebloatNeedDevice" xml:space="preserve"><value>Verbinde ein Gerät und erlaube USB-Debugging, um Apps zu entfernen.</value></data>
+  <data name="DebloatNoMatch" xml:space="preserve"><value>Keine App passt zur Suche.</value></data>
+  <data name="DebloatOnlyKnown" xml:space="preserve"><value>Nur bekannte Bloatware</value></data>
+  <data name="DebloatProgressFormat" xml:space="preserve"><value>{0} von {1} Apps erledigt</value></data>
+  <data name="DebloatRestoreHint" xml:space="preserve"><value>Apps, die für diesen Benutzer entfernt oder deaktiviert sind, durch diese App oder ein anderes Programm. Wiederherstellen holt sie so zurück, wie sie auf dem Handy waren.</value></data>
+  <data name="DebloatRestoreNone" xml:space="preserve"><value>Auf diesem Gerät sind keine Apps entfernt oder deaktiviert.</value></data>
+  <data name="DebloatRiskOptional" xml:space="preserve"><value>Optional</value></data>
+  <data name="DebloatRiskRecommended" xml:space="preserve"><value>Empfohlen</value></data>
+  <data name="DebloatRiskRisky" xml:space="preserve"><value>Riskant</value></data>
+  <data name="DebloatSearch" xml:space="preserve"><value>Apps suchen</value></data>
+  <data name="DebloatSelectNone" xml:space="preserve"><value>Alle abwählen</value></data>
+  <data name="DebloatSelectRecommended" xml:space="preserve"><value>Empfohlene anhaken</value></data>
+  <data name="DebloatSelectedFormat" xml:space="preserve"><value>{0} ausgewählt</value></data>
+  <data name="DebloatStartRemove" xml:space="preserve"><value>Auswahl entfernen …</value></data>
+  <data name="DebloatStartRestore" xml:space="preserve"><value>Auswahl wiederherstellen</value></data>
+  <data name="DebloatSubtitle" xml:space="preserve"><value>Entfernt vorinstallierte Apps für diesen Benutzer. Sie bleiben im System: „Wiederherstellen“ oder ein Zurücksetzen auf Werkseinstellungen holt sie zurück.</value></data>
+  <data name="DebloatSummaryCancelled" xml:space="preserve"><value>Vor dem Ende abgebrochen.</value></data>
+  <data name="DebloatSummaryDisabledFormat" xml:space="preserve"><value>{0} stattdessen deaktiviert: Diese Android-Version erlaubt das Entfernen von System-Apps ohne Root nicht. Sie bleiben installiert, laufen aber nicht und sind ausgeblendet; „Wiederherstellen“ schaltet sie wieder ein.</value></data>
+  <data name="DebloatSummaryFailedFormat" xml:space="preserve"><value>{0} haben nicht geklappt, siehe unten.</value></data>
+  <data name="DebloatSummaryRemovedFormat" xml:space="preserve"><value>Fertig: {0} entfernt.</value></data>
+  <data name="DebloatSummaryRestoredFormat" xml:space="preserve"><value>Fertig: {0} wiederhergestellt.</value></data>
+  <data name="DebloatSummarySkippedFormat" xml:space="preserve"><value>{0} waren schon weg.</value></data>
+  <data name="DebloatTabChoose" xml:space="preserve"><value>Selbst auswählen</value></data>
+  <data name="DebloatTabLists" xml:space="preserve"><value>Fertige Listen</value></data>
+  <data name="DebloatTabRestore" xml:space="preserve"><value>Wiederherstellen</value></data>
   <data name="DetailsFailed" xml:space="preserve"><value>Die Geräteinformationen konnten nicht gelesen werden.</value></data>
   <data name="DetailsLoading" xml:space="preserve"><value>Geräteinformationen werden gelesen …</value></data>
   <data name="DetailsNeedReady" xml:space="preserve"><value>Weitere Informationen erscheinen, sobald das Gerät verbunden und freigegeben ist.</value></data>
@@ -904,6 +949,7 @@
   <data name="NavApps" xml:space="preserve"><value>Apps</value></data>
   <data name="NavBackup" xml:space="preserve"><value>Backup</value></data>
   <data name="NavContacts" xml:space="preserve"><value>Kontakte</value></data>
+  <data name="NavDebloat" xml:space="preserve"><value>Bloatware entfernen</value></data>
   <data name="NavDevice" xml:space="preserve"><value>Gerät</value></data>
   <data name="NavDiagnostics" xml:space="preserve"><value>Diagnose</value></data>
   <data name="NavFiles" xml:space="preserve"><value>Dateien</value></data>
@@ -1252,6 +1298,8 @@
   <data name="TaskBackupDescription" xml:space="preserve"><value>Fotos, Dateien, Apps, Kontakte und Nachrichten auf den PC und zurück.</value></data>
   <data name="TaskContacts" xml:space="preserve"><value>Kontakte sichern</value></data>
   <data name="TaskContactsDescription" xml:space="preserve"><value>Kontakte ansehen, als vCard-Datei sichern und zurückspielen.</value></data>
+  <data name="TaskDebloat" xml:space="preserve"><value>Bloatware entfernen</value></data>
+  <data name="TaskDebloatDescription" xml:space="preserve"><value>Vorinstallierte Apps entfernen, die du nicht brauchst, mit fertigen Listen.</value></data>
   <data name="TaskDeviceInfo" xml:space="preserve"><value>Geräteinformationen</value></data>
   <data name="TaskDeviceInfoDescription" xml:space="preserve"><value>Modell, IMEI, Speicher, Akkuzustand und mehr.</value></data>
   <data name="TaskDiagnostics" xml:space="preserve"><value>Herausfinden, warum eine App abstürzt</value></data>

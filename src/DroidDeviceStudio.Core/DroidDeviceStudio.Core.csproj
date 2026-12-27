@@ -1,3 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Domain models, service interfaces, capability system. No UI, no device I/O. -->
+  <ItemGroup>
+    <!-- Known bloatware with risk and notes, and the ready-made lists of the debloat page. -->
+    <EmbeddedResource Include="Debloat/catalog.json" LogicalName="DroidDeviceStudio.Core.Debloat.catalog.json" />
+  </ItemGroup>
 </Project>

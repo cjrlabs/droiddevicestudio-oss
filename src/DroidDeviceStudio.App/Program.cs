@@ -169,6 +169,7 @@ internal static class Program
         services.AddSingleton<IStorageBreakdownService, StorageBreakdownService>();
         services.AddSingleton<IDeviceDumpService, DeviceDumpService>();
         services.AddSingleton<IStorageCleanupService, StorageCleanupService>();
+        services.AddSingleton<IDebloatService, DebloatService>();
 
         // UI
         services.AddSingleton<AppSettings>();
@@ -181,6 +182,7 @@ internal static class Program
         services.AddSingleton<StorageBreakdownViewModel>();
         services.AddSingleton<DeviceDumpViewModel>();
         services.AddSingleton<AppsPageViewModel>();
+        services.AddSingleton<DebloatPageViewModel>();
         services.AddSingleton<FilesPageViewModel>();
         services.AddSingleton<MediaPageViewModel>();
         services.AddSingleton<ContactsPageViewModel>();

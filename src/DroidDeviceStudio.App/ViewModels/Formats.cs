@@ -31,6 +31,17 @@ internal static class Formats
     public static readonly CompositeFormat AppDisabled = CompositeFormat.Parse(Strings.AppDisabledFormat);
     public static readonly CompositeFormat AppEnabled = CompositeFormat.Parse(Strings.AppEnabledFormat);
     public static readonly CompositeFormat AppRemoved = CompositeFormat.Parse(Strings.AppRemovedFormat);
+    public static readonly CompositeFormat DebloatListOnDevice = CompositeFormat.Parse(Strings.DebloatListOnDeviceFormat);
+    public static readonly CompositeFormat DebloatSelected = CompositeFormat.Parse(Strings.DebloatSelectedFormat);
+    public static readonly CompositeFormat DebloatConfirm = CompositeFormat.Parse(Strings.DebloatConfirmFormat);
+    public static readonly CompositeFormat DebloatConfirmRisky = CompositeFormat.Parse(Strings.DebloatConfirmRiskyFormat);
+    public static readonly CompositeFormat DebloatConfirmUserApps = CompositeFormat.Parse(Strings.DebloatConfirmUserAppsFormat);
+    public static readonly CompositeFormat DebloatProgress = CompositeFormat.Parse(Strings.DebloatProgressFormat);
+    public static readonly CompositeFormat DebloatSummaryRemoved = CompositeFormat.Parse(Strings.DebloatSummaryRemovedFormat);
+    public static readonly CompositeFormat DebloatSummaryRestored = CompositeFormat.Parse(Strings.DebloatSummaryRestoredFormat);
+    public static readonly CompositeFormat DebloatSummaryDisabled = CompositeFormat.Parse(Strings.DebloatSummaryDisabledFormat);
+    public static readonly CompositeFormat DebloatSummarySkipped = CompositeFormat.Parse(Strings.DebloatSummarySkippedFormat);
+    public static readonly CompositeFormat DebloatSummaryFailed = CompositeFormat.Parse(Strings.DebloatSummaryFailedFormat);
     public static readonly CompositeFormat SecurityFrpActiveMany = CompositeFormat.Parse(Strings.SecurityFrpActiveManyFormat);
     public static readonly CompositeFormat SecurityPatchOld = CompositeFormat.Parse(Strings.SecurityPatchOldFormat);
     public static readonly CompositeFormat ScreenshotSaved = CompositeFormat.Parse(Strings.ScreenshotSavedFormat);

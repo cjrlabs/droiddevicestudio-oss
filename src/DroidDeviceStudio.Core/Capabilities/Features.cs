@@ -69,6 +69,13 @@ public static class Features
     /// <summary>Bring back a system app removed for the user (<c>pm install-existing</c>). Same switch as removing.</summary>
     public static readonly Capability SystemAppRestore = new("apps.system-restore", new() { ExpertMode = true, MinSdk = 21 });
 
+    /// <summary>
+    /// The debloat page: ready-made lists and free choice, removing many apps at once, and restoring them. For everyone
+    /// (decided 2026-12-27): the lists hold only safe packages, risky ones need a warning, and everything is restorable.
+    /// <c>pm uninstall --user</c> needs Android 5.0.
+    /// </summary>
+    public static readonly Capability Debloat = new("apps.debloat", new() { MinSdk = 21 });
+
     // Device page
     public static readonly Capability Screenshot = new("device.screenshot", new());
 
@@ -81,5 +88,5 @@ public static class Features
     public static readonly Capability ScreenMirror = new("device.mirror", new() { MinSdk = 21 });
 
     public static IReadOnlyList<Capability> All { get; } =
-        [FileBrowse, MediaBrowse, MediaThumbnails, MediaTrash, ContactsBrowse, VirtualLocation, DeviceWipe, MessagesBrowse, BackupCreate, AppList, AppLabels, AppInstall, AppInstallSplit, AppUninstall, AppExport, AppDisable, SystemAppList, SystemAppRemove, SystemAppRestore, Screenshot, SecurityStatus, SetupStatus, ScreenMirror];
+        [FileBrowse, MediaBrowse, MediaThumbnails, MediaTrash, ContactsBrowse, VirtualLocation, DeviceWipe, MessagesBrowse, BackupCreate, AppList, AppLabels, AppInstall, AppInstallSplit, AppUninstall, AppExport, AppDisable, SystemAppList, SystemAppRemove, SystemAppRestore, Debloat, Screenshot, SecurityStatus, SetupStatus, ScreenMirror];
 }

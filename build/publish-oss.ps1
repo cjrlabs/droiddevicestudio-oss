@@ -5,7 +5,7 @@
 .DESCRIPTION
   This repo stays private; its history must never become public (it holds device data from before the fixtures were
   anonymized). The public repo gets one commit per release instead: the files of the tag, limited to the paths in
-  $Include, plus the README from oss/.
+  $Include, plus README and screenshot from oss/.
 
   Before committing, every file is scanned for private data: IMEI-like numbers (15 digits with a valid Luhn check
   digit), e-mail addresses, private keys and key stores, and the entries of a local blocklist that is never committed
@@ -27,8 +27,15 @@ param(
     # Local clone of https://github.com/cjrlabs/DroidDeviceStudio-OSS.
     [string]$Target = (Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'DroidDeviceStudio-OSS'),
 
-    # Only scan and list what would be published; touches nothing in the public clone.
-    [switch]$DryRun
+    # Only scan, build and list what would be published; touches nothing in the public clone.
+    [switch]$DryRun,
+
+    # For a version that is already public: one more commit on top (no new tag), e.g. to fix the build.
+    # The text goes into the commit message: "DroidDevice Studio 1.0.1: <text>".
+    [string]$Fixup,
+
+    # Skip the check build (dotnet build + test of the exported tree, like CI).
+    [switch]$SkipBuild
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,8 +47,8 @@ $Include = @(
     'LICENSE', '.editorconfig', '.gitattributes', '.gitignore', 'Directory.Build.props', 'Directory.Packages.props',
     'DroidDeviceStudio.slnx', 'dotnet-tools.json', 'global.json', 'THIRD-PARTY-NOTICES.md'
 )
-# Public files that live only in oss/ (the private repo has its own README situation).
-$Extra = @('README.md')
+# Public files that live only in oss/, copied to the same relative path in the public repo.
+$Extra = @('README.md', 'docs/screenshot.webp')
 # Never public, whatever $Include says.
 $ForbiddenExtensions = @('.jks', '.keystore', '.key', '.pfx', '.p12', '.pem', '.snk')
 
@@ -60,7 +67,9 @@ if (-not $DryRun) {
         throw "No git clone at $Target. Clone it first: git clone https://github.com/cjrlabs/DroidDeviceStudio-OSS.git `"$Target`""
     }
     if (Invoke-Git $Target @('status', '--porcelain') 'git status') { throw "The public clone at $Target has uncommitted changes." }
-    if (& git -C $Target rev-parse --verify --quiet "refs/tags/$Version") { throw "The public clone already has tag $Version." }
+    $tagged = & git -C $Target rev-parse --verify --quiet "refs/tags/$Version"
+    if ($Fixup -and -not $tagged) { throw "-Fixup needs tag $Version in the public clone; without it, publish normally." }
+    if (-not $Fixup -and $tagged) { throw "The public clone already has tag $Version. For a correction use -Fixup '<what>'." }
 }
 
 # --- Export ------------------------------------------------------------------------------------
@@ -85,7 +94,28 @@ try {
     foreach ($name in $Extra) {
         $source = Join-Path $root "oss/$name"
         if (-not (Test-Path $source)) { throw "oss/$name is missing." }
-        Copy-Item $source (Join-Path $staging $name)
+        $destination = Join-Path $staging $name
+        New-Item -ItemType Directory -Force (Split-Path $destination -Parent) | Out-Null
+        Copy-Item $source $destination
+    }
+
+    # The solution lists private projects too (spikes/); keep only entries whose files are exported.
+    $slnx = Join-Path $staging 'DroidDeviceStudio.slnx'
+    if (Test-Path $slnx) {
+        [xml]$solution = Get-Content $slnx -Raw
+        foreach ($node in @($solution.SelectNodes('//Project | //File'))) {
+            if (-not (Test-Path (Join-Path $staging $node.GetAttribute('Path')))) {
+                Write-Host "Solution: dropping $($node.GetAttribute('Path')) (not public)"
+                [void]$node.ParentNode.RemoveChild($node)
+            }
+        }
+        foreach ($folder in @($solution.SelectNodes('//Folder'))) {
+            if (-not $folder.HasChildNodes) { [void]$folder.ParentNode.RemoveChild($folder) }
+        }
+        $settings = [System.Xml.XmlWriterSettings]@{ Indent = $true; OmitXmlDeclaration = $true; Encoding = [System.Text.UTF8Encoding]::new($false) }
+        $writer = [System.Xml.XmlWriter]::Create($slnx, $settings)
+        try { $solution.Save($writer) } finally { $writer.Dispose() }
+        [System.IO.File]::AppendAllText($slnx, "`n")
     }
 
     # --- Scan ----------------------------------------------------------------------------------
@@ -138,6 +168,24 @@ try {
     }
     Write-Host "Scan clean: $($files.Count) files." -ForegroundColor Green
 
+    # --- Check build ---------------------------------------------------------------------------
+    # Like CI (.github/workflows/ci.yml), in a copy, so no bin/obj end up in the public repo.
+    if (-not $SkipBuild) {
+        $buildDir = "$staging-build"
+        Copy-Item $staging $buildDir -Recurse
+        try {
+            $solutionFile = Join-Path $buildDir 'DroidDeviceStudio.slnx'
+            & dotnet build $solutionFile -c Release -nologo -v q
+            if ($LASTEXITCODE -ne 0) { throw "The exported tree does not build (exit code $LASTEXITCODE). CI would fail too." }
+            & dotnet test --solution $solutionFile -c Release --no-build
+            if ($LASTEXITCODE -ne 0) { throw "Tests of the exported tree failed (exit code $LASTEXITCODE)." }
+            Write-Host 'Check build and tests passed.' -ForegroundColor Green
+        }
+        finally {
+            Remove-Item $buildDir -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+
     if ($DryRun) {
         $files | Group-Object { [System.IO.Path]::GetRelativePath($staging, $_.FullName).Split([System.IO.Path]::DirectorySeparatorChar)[0] } |
             Sort-Object Name | ForEach-Object { Write-Host ("  {0,-28} {1,5} files" -f $_.Name, $_.Count) }
@@ -152,6 +200,14 @@ try {
     Invoke-Git $Target @('add', '--all') 'git add' | Out-Null
     $changes = Invoke-Git $Target @('status', '--porcelain') 'git status'
     if (-not $changes) { throw "Nothing changed compared to the last snapshot." }
+    if ($Fixup) {
+        Invoke-Git $Target @('commit', '--quiet', '-m', "DroidDevice Studio $Version`: $Fixup") 'git commit' | Out-Null
+        Write-Host ''
+        Write-Host "Fix-up for $Version committed in $Target ($(@($changes).Count) changed files; tag unchanged)." -ForegroundColor Green
+        Write-Host 'Check it (git -C <clone> show --stat), then push:'
+        Write-Host "  git -C `"$Target`" push origin HEAD"
+        return
+    }
     Invoke-Git $Target @('commit', '--quiet', '-m', "DroidDevice Studio $Version") 'git commit' | Out-Null
     Invoke-Git $Target @('tag', $Version) 'git tag' | Out-Null
 

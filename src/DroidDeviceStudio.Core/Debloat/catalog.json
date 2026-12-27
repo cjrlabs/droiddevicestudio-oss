@@ -1,0 +1,2085 @@
+{
+  "packages": [
+    {
+      "id": "com.android.hotwordenrollment.okgoogle",
+      "name": "“OK Google” voice training",
+      "risk": "optional",
+      "note": {
+        "en": "Needed if you start the Assistant by voice.",
+        "de": "Nötig, wenn du den Assistant per Stimme startest."
+      }
+    },
+    {
+      "id": "com.android.hotwordenrollment.xgoogle",
+      "name": "“OK Google” voice training (older)",
+      "risk": "optional",
+      "note": {
+        "en": "Needed if you start the Assistant by voice.",
+        "de": "Nötig, wenn du den Assistant per Stimme startest."
+      }
+    },
+    {
+      "id": "com.google.android.apps.googleassistant",
+      "name": "Google Assistant (shortcut)",
+      "risk": "optional",
+      "note": {
+        "en": "Shortcut app for the Assistant.",
+        "de": "Verknüpfungs-App für den Assistant."
+      }
+    },
+    {
+      "id": "com.google.android.inputmethod.latin",
+      "name": "Gboard",
+      "risk": "risky",
+      "note": {
+        "en": "Keyboard. If it is the only one on the phone, you can't type anymore, not even a lock screen password.",
+        "de": "Tastatur. Wenn sie die einzige auf dem Handy ist, kannst du nichts mehr eingeben, auch kein Sperr-Passwort."
+      }
+    },
+    {
+      "id": "com.google.android.inputmethod.pinyin",
+      "name": "Google Pinyin Input",
+      "risk": "optional",
+      "note": {
+        "en": "Chinese keyboard. Keep it if you type Chinese.",
+        "de": "Chinesische Tastatur. Behalten, wenn du Chinesisch schreibst."
+      }
+    },
+    {
+      "id": "com.google.android.inputmethod.japanese",
+      "name": "Google Japanese Input",
+      "risk": "optional",
+      "note": {
+        "en": "Japanese keyboard. Keep it if you type Japanese.",
+        "de": "Japanische Tastatur. Behalten, wenn du Japanisch schreibst."
+      }
+    },
+    {
+      "id": "com.google.android.inputmethod.korean",
+      "name": "Google Korean Input",
+      "risk": "optional",
+      "note": {
+        "en": "Korean keyboard. Keep it if you type Korean.",
+        "de": "Koreanische Tastatur. Behalten, wenn du Koreanisch schreibst."
+      }
+    },
+    {
+      "id": "com.google.android.apps.docs",
+      "name": "Google Drive",
+      "risk": "optional",
+      "note": {
+        "en": "Keep it if you use Google Drive.",
+        "de": "Behalten, wenn du Google Drive nutzt."
+      }
+    },
+    {
+      "id": "com.google.android.apps.accessibility.maui.actionblocks",
+      "name": "Action Blocks",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.wearable.assistant",
+      "name": "Assistant for Wear OS",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.wearables.maestro.companion",
+      "name": "Pixel Buds",
+      "risk": "optional",
+      "note": {
+        "en": "Needed for Pixel Buds earphones.",
+        "de": "Nötig für Pixel-Buds-Kopfhörer."
+      }
+    },
+    {
+      "id": "com.google.android.wearable.watchface.rwf",
+      "name": "Pixel Watch faces",
+      "risk": "optional",
+      "note": {
+        "en": "Needed for Pixel Watch faces.",
+        "de": "Nötig für Zifferblätter der Pixel Watch."
+      }
+    },
+    {
+      "id": "com.google.android.apps.wear.companion",
+      "name": "Pixel Watch",
+      "risk": "optional",
+      "note": {
+        "en": "Needed to use a Pixel Watch.",
+        "de": "Nötig, um eine Pixel Watch zu nutzen."
+      }
+    },
+    {
+      "id": "com.google.android.GoogleCamera",
+      "name": "Pixel Camera",
+      "risk": "risky",
+      "note": {
+        "en": "The camera app on Pixel phones. Without it you can't take photos.",
+        "de": "Die Kamera-App auf Pixel-Handys. Ohne sie kannst du keine Fotos machen."
+      }
+    },
+    {
+      "id": "com.google.android.apps.tips",
+      "name": "Pixel Tips",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.photos",
+      "name": "Google Photos",
+      "risk": "optional",
+      "note": {
+        "en": "Gallery. Often the only app to view your photos: install another gallery first. Photos backed up to Google stay online.",
+        "de": "Galerie. Oft die einzige App für deine Fotos: installiere vorher eine andere. In Google gesicherte Fotos bleiben online erhalten."
+      }
+    },
+    {
+      "id": "com.google.android.apps.paidtasks",
+      "name": "Google Opinion Rewards",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.tachyon",
+      "name": "Google Meet (Duo)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.translate",
+      "name": "Google Translate",
+      "risk": "optional",
+      "note": {
+        "en": "Keep it if you translate with it.",
+        "de": "Behalten, wenn du damit übersetzt."
+      }
+    },
+    {
+      "id": "com.google.android.youtube",
+      "name": "YouTube",
+      "risk": "optional",
+      "note": {
+        "en": "Keep it if you watch YouTube in the app.",
+        "de": "Behalten, wenn du YouTube in der App schaust."
+      }
+    },
+    {
+      "id": "com.google.android.apps.books",
+      "name": "Google Play Books",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.feedback",
+      "name": "Google Feedback",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.magazines",
+      "name": "Google News",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.maps",
+      "name": "Google Maps",
+      "risk": "optional",
+      "note": {
+        "en": "Navigation. Other apps that show maps may need it too.",
+        "de": "Navigation. Auch andere Apps mit Karten können sie brauchen."
+      }
+    },
+    {
+      "id": "com.google.android.projection.gearhead",
+      "name": "Android Auto",
+      "risk": "optional",
+      "note": {
+        "en": "Needed to connect the phone to a car.",
+        "de": "Nötig, um das Handy mit dem Auto zu verbinden."
+      }
+    },
+    {
+      "id": "com.google.android.apps.messaging",
+      "name": "Google Messages",
+      "risk": "risky",
+      "note": {
+        "en": "Text messages. Often the only SMS app: without it you can't read or send SMS.",
+        "de": "SMS-App. Oft die einzige: ohne sie kannst du keine SMS mehr lesen oder senden."
+      }
+    },
+    {
+      "id": "com.google.android.apps.walletnfcrel",
+      "name": "Google Wallet",
+      "risk": "optional",
+      "note": {
+        "en": "Mobile payments. Keep it if you pay with your phone.",
+        "de": "Mobiles Bezahlen. Behalten, wenn du mit dem Handy bezahlst."
+      }
+    },
+    {
+      "id": "com.google.android.apps.wallet",
+      "name": "Google Wallet (old)",
+      "risk": "optional",
+      "note": {
+        "en": "Mobile payments. Keep it if you pay with your phone.",
+        "de": "Mobiles Bezahlen. Behalten, wenn du mit dem Handy bezahlst."
+      }
+    },
+    {
+      "id": "com.google.android.apps.youtube.music",
+      "name": "YouTube Music",
+      "risk": "optional",
+      "note": {
+        "en": "Music player. Fine to remove if you use another one.",
+        "de": "Musik-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.google.android.apps.nbu.paisa.user",
+      "name": "Google Pay (India)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.googlequicksearchbox",
+      "name": "Google app",
+      "risk": "optional",
+      "note": {
+        "en": "Google search, the search widget, Discover and parts of the Assistant.",
+        "de": "Google-Suche, Such-Widget, Discover und Teile des Assistant."
+      }
+    },
+    {
+      "id": "com.google.android.printservice.recommendation",
+      "name": "Print service recommendations",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.subscriptions.red",
+      "name": "Google One",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.podcasts",
+      "name": "Google Podcasts",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.music",
+      "name": "Google Play Music",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.ar.lens",
+      "name": "Google Lens",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.android.apps.wellbeing",
+      "name": "Digital Wellbeing",
+      "risk": "optional",
+      "note": {
+        "en": "Screen time, bedtime mode and focus mode.",
+        "de": "Bildschirmzeit, Schlafenszeit- und Konzentrationsmodus."
+      }
+    },
+    {
+      "id": "com.android.chrome",
+      "name": "Chrome",
+      "risk": "risky",
+      "note": {
+        "en": "Browser. Often the only one on the phone: install another browser first. On Android 7–9 other apps also use it to show web pages.",
+        "de": "Browser. Oft der einzige auf dem Handy: installiere vorher einen anderen. Unter Android 7–9 zeigen auch andere Apps damit Webseiten an."
+      }
+    },
+    {
+      "id": "com.google.android.documentsui",
+      "name": "Files (system file picker)",
+      "risk": "risky",
+      "note": {
+        "en": "The system's file picker. Without it, “open” and “attach” stop working in every app.",
+        "de": "Die Dateiauswahl des Systems. Ohne sie funktioniert „Öffnen“ und „Anhängen“ in keiner App mehr."
+      }
+    },
+    {
+      "id": "com.android.printspooler",
+      "name": "Print Spooler",
+      "risk": "optional",
+      "note": {
+        "en": "Needed to print from the phone.",
+        "de": "Nötig, um vom Handy aus zu drucken."
+      }
+    },
+    {
+      "id": "com.android.bookmarkprovider",
+      "name": "Bookmark provider",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.android.filemanager",
+      "name": "File Manager",
+      "risk": "optional",
+      "note": {
+        "en": "File manager. Remove it only if you have another one.",
+        "de": "Dateimanager. Nur entfernen, wenn du einen anderen hast."
+      }
+    },
+    {
+      "id": "com.android.notes",
+      "name": "Notes",
+      "risk": "optional",
+      "note": {
+        "en": "Your notes in this app become unreachable until you restore it.",
+        "de": "Deine Notizen in dieser App sind weg, bis du sie wiederherstellst."
+      }
+    },
+    {
+      "id": "com.android.providers.partnerbookmarks",
+      "name": "Partner bookmarks",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.android.stk",
+      "name": "SIM Toolkit",
+      "risk": "optional",
+      "note": {
+        "en": "Services from your carrier on the SIM card. Some carriers need it.",
+        "de": "Dienste deines Netzbetreibers auf der SIM-Karte. Manche Anbieter brauchen sie."
+      }
+    },
+    {
+      "id": "com.android.stk2",
+      "name": "SIM Toolkit (SIM 2)",
+      "risk": "optional",
+      "note": {
+        "en": "Services from your carrier on the second SIM card.",
+        "de": "Dienste deines Netzbetreibers auf der zweiten SIM-Karte."
+      }
+    },
+    {
+      "id": "com.android.VideoPlayer",
+      "name": "Video Player",
+      "risk": "optional",
+      "note": {
+        "en": "Video player. Fine to remove if you use another one.",
+        "de": "Video-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.amazon.mShop.android.shopping",
+      "name": "Amazon Shopping",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.netflix.partner.activation",
+      "name": "Netflix activation",
+      "risk": "recommended"
+    },
+    {
+      "id": "ru.yandex.searchplugin",
+      "name": "Yandex Search",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.ebay.mobile",
+      "name": "eBay",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.ebay.carrier",
+      "name": "eBay (carrier preload)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.alibaba.aliexpresshd",
+      "name": "AliExpress",
+      "risk": "recommended"
+    },
+    {
+      "id": "sg.bigo.live",
+      "name": "Bigo Live",
+      "risk": "recommended"
+    },
+    {
+      "id": "flipboard.boxer.app",
+      "name": "Flipboard Briefing",
+      "risk": "recommended"
+    },
+    {
+      "id": "jp.gocro.smartnews.android",
+      "name": "SmartNews",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.linkedin.android",
+      "name": "LinkedIn",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.cnn.mobile.android.phone",
+      "name": "CNN",
+      "risk": "recommended"
+    },
+    {
+      "id": "cn.wps.xiaomi.abroad.lite",
+      "name": "WPS Office Lite",
+      "risk": "recommended"
+    },
+    {
+      "id": "cn.wps.moffice_eng",
+      "name": "WPS Office",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.google.vr.vrcore",
+      "name": "Google VR Services",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.baidu.input_huawei",
+      "name": "Baidu Keyboard (Huawei)",
+      "risk": "risky",
+      "note": {
+        "en": "Keyboard. If it is the only one on the phone, you can't type anymore, not even a lock screen password.",
+        "de": "Tastatur. Wenn sie die einzige auf dem Handy ist, kannst du nichts mehr eingeben, auch kein Sperr-Passwort."
+      }
+    },
+    {
+      "id": "com.huawei.appmarket",
+      "name": "AppGallery",
+      "risk": "optional",
+      "note": {
+        "en": "Huawei's app store. On phones without Google Play it installs and updates your apps.",
+        "de": "Huaweis App-Store. Auf Handys ohne Google Play installiert und aktualisiert er deine Apps."
+      }
+    },
+    {
+      "id": "com.huawei.android.hwpay",
+      "name": "Huawei Pay",
+      "risk": "optional",
+      "note": {
+        "en": "Mobile payments. Keep it if you pay with your phone.",
+        "de": "Mobiles Bezahlen. Behalten, wenn du mit dem Handy bezahlst."
+      }
+    },
+    {
+      "id": "com.huawei.android.karaoke",
+      "name": "Karaoke",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.android.tips",
+      "name": "Tips",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.android.totemweather",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.huawei.browser",
+      "name": "Huawei Browser",
+      "risk": "optional",
+      "note": {
+        "en": "Browser. Often the only one on the phone: install another browser first.",
+        "de": "Browser. Oft der einzige auf dem Handy: installiere vorher einen anderen."
+      }
+    },
+    {
+      "id": "com.huawei.compass",
+      "name": "Compass",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.gameassistant",
+      "name": "Game Assistant",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.himovie.overseas",
+      "name": "Huawei Video",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.phoneservice",
+      "name": "Support (HiCare)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.vassistant",
+      "name": "Celia voice assistant",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.videoeditor",
+      "name": "Video Editor",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.wallet",
+      "name": "Huawei Wallet",
+      "risk": "optional",
+      "note": {
+        "en": "Mobile payments. Keep it if you pay with your phone.",
+        "de": "Mobiles Bezahlen. Behalten, wenn du mit dem Handy bezahlst."
+      }
+    },
+    {
+      "id": "com.iflytek.speechsuite",
+      "name": "iFlytek speech service",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.music",
+      "name": "Huawei Music",
+      "risk": "optional",
+      "note": {
+        "en": "Music player. Fine to remove if you use another one.",
+        "de": "Musik-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.huawei.hitouch",
+      "name": "HiTouch",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.fastapp",
+      "name": "Quick Apps",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.magazine",
+      "name": "Magazine Unlock",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.hwpanpayservice",
+      "name": "Huawei Pay service",
+      "risk": "optional",
+      "note": {
+        "en": "Mobile payments. Keep it if you pay with your phone.",
+        "de": "Mobiles Bezahlen. Behalten, wenn du mit dem Handy bezahlst."
+      }
+    },
+    {
+      "id": "com.huawei.contactscamcard",
+      "name": "Business card scanner",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.android.instantshare",
+      "name": "Huawei Share",
+      "risk": "optional",
+      "note": {
+        "en": "Quick file sharing with other Huawei devices.",
+        "de": "Schnelles Teilen mit anderen Huawei-Geräten."
+      }
+    },
+    {
+      "id": "com.huawei.intelligent",
+      "name": "HiBoard",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.hwstartupguide",
+      "name": "Setup guide",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.hwdetectrepair",
+      "name": "Smart diagnosis",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.featurelayer.sharedfeature.map",
+      "name": "Map feature layer",
+      "risk": "optional",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.huawei.scanner",
+      "name": "AI Lens",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.huawei.notepad",
+      "name": "Notepad",
+      "risk": "optional",
+      "note": {
+        "en": "Your notes in this app become unreachable until you restore it.",
+        "de": "Deine Notizen in dieser App sind weg, bis du sie wiederherstellst."
+      }
+    },
+    {
+      "id": "com.huawei.health",
+      "name": "Huawei Health",
+      "risk": "optional",
+      "note": {
+        "en": "Health and fitness. Needed for the manufacturer's watches and bands.",
+        "de": "Gesundheit und Fitness. Nötig für Uhren und Fitnessbänder des Herstellers."
+      }
+    },
+    {
+      "id": "com.huawei.email",
+      "name": "Huawei Email",
+      "risk": "optional",
+      "note": {
+        "en": "E-mail app. Fine to remove if you use another one.",
+        "de": "E-Mail-App. Kann weg, wenn du eine andere nutzt."
+      }
+    },
+    {
+      "id": "cn.oneplus.opmms",
+      "name": "Messages (China)",
+      "risk": "risky",
+      "note": {
+        "en": "Text messages. Often the only SMS app: without it you can't read or send SMS.",
+        "de": "SMS-App. Oft die einzige: ohne sie kannst du keine SMS mehr lesen oder senden."
+      }
+    },
+    {
+      "id": "cn.oneplus.photos",
+      "name": "Photos (China)",
+      "risk": "optional",
+      "note": {
+        "en": "Gallery. Often the only app to view your photos: install another gallery first.",
+        "de": "Galerie. Oft die einzige App für deine Fotos: installiere vorher eine andere."
+      }
+    },
+    {
+      "id": "com.oneplus.aod",
+      "name": "Always-on display",
+      "risk": "optional",
+      "note": {
+        "en": "Shows the clock on the dark screen.",
+        "de": "Zeigt die Uhr auf dem ausgeschalteten Bildschirm."
+      }
+    },
+    {
+      "id": "com.oneplus.filemanager",
+      "name": "File Manager",
+      "risk": "optional",
+      "note": {
+        "en": "File manager. Remove it only if you have another one.",
+        "de": "Dateimanager. Nur entfernen, wenn du einen anderen hast."
+      }
+    },
+    {
+      "id": "com.oneplus.gameinstaller",
+      "name": "Game installer",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.oneplus.gamespace",
+      "name": "Game Space",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.oneplus.instant.translation",
+      "name": "Instant translation",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.oneplus.mms",
+      "name": "Messages",
+      "risk": "risky",
+      "note": {
+        "en": "Text messages. Often the only SMS app: without it you can't read or send SMS.",
+        "de": "SMS-App. Oft die einzige: ohne sie kannst du keine SMS mehr lesen oder senden."
+      }
+    },
+    {
+      "id": "net.oneplus.music",
+      "name": "Music",
+      "risk": "optional",
+      "note": {
+        "en": "Music player. Fine to remove if you use another one.",
+        "de": "Musik-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.heytap.health",
+      "name": "HeyTap Health",
+      "risk": "optional",
+      "note": {
+        "en": "Health and fitness. Needed for the manufacturer's watches and bands.",
+        "de": "Gesundheit und Fitness. Nötig für Uhren und Fitnessbänder des Herstellers."
+      }
+    },
+    {
+      "id": "net.oneplus.weather",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.oneplus.gallery",
+      "name": "Gallery",
+      "risk": "optional",
+      "note": {
+        "en": "Gallery. Often the only app to view your photos: install another gallery first.",
+        "de": "Galerie. Oft die einzige App für deine Fotos: installiere vorher eine andere."
+      }
+    },
+    {
+      "id": "com.oneplus.soundrecorder",
+      "name": "Recorder",
+      "risk": "optional",
+      "note": {
+        "en": "Voice recorder. Fine to remove if you don't record audio.",
+        "de": "Sprachrekorder. Kann weg, wenn du keine Aufnahmen machst."
+      }
+    },
+    {
+      "id": "com.oneplus.note",
+      "name": "Notes",
+      "risk": "optional",
+      "note": {
+        "en": "Your notes in this app become unreachable until you restore it.",
+        "de": "Deine Notizen in dieser App sind weg, bis du sie wiederherstellst."
+      }
+    },
+    {
+      "id": "com.coloros.assistantscreen",
+      "name": "Smart Assistant (left screen)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.childrenspace",
+      "name": "Kid Space",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.compass2",
+      "name": "Compass",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.filemanager",
+      "name": "File Manager",
+      "risk": "optional",
+      "note": {
+        "en": "File manager. Remove it only if you have another one.",
+        "de": "Dateimanager. Nur entfernen, wenn du einen anderen hast."
+      }
+    },
+    {
+      "id": "com.coloros.gamespace",
+      "name": "Game Space",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.gamespaceui",
+      "name": "Game Space",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.healthcheck",
+      "name": "Phone health check",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.healthservice",
+      "name": "Health service",
+      "risk": "optional",
+      "note": {
+        "en": "Health and fitness. Needed for the manufacturer's watches and bands.",
+        "de": "Gesundheit und Fitness. Nötig für Uhren und Fitnessbänder des Herstellers."
+      }
+    },
+    {
+      "id": "com.coloros.musiclink",
+      "name": "Music Party",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.safesdkproxy",
+      "name": "Security SDK proxy",
+      "risk": "optional",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.coloros.screenrecorder",
+      "name": "Screen Recorder",
+      "risk": "optional",
+      "note": {
+        "en": "Keep it if you record your screen.",
+        "de": "Behalten, wenn du deinen Bildschirm aufnimmst."
+      }
+    },
+    {
+      "id": "com.coloros.securepay",
+      "name": "Payment Protection",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.speechassist",
+      "name": "Breeno voice assistant",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.translate.engine",
+      "name": "Translation engine",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.video",
+      "name": "Videos",
+      "risk": "optional",
+      "note": {
+        "en": "Video player. Fine to remove if you use another one.",
+        "de": "Video-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.coloros.weather.service",
+      "name": "Weather service",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.coloros.widget.smallweather",
+      "name": "Weather widget",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.coloros.weather",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.coloros.weather2",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.coloros.weather.widget",
+      "name": "Weather widget",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.coloros.appmanager",
+      "name": "App manager",
+      "risk": "optional",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.coloros.avastofferwall",
+      "name": "Avast offers",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.coloros.calculator",
+      "name": "Calculator",
+      "risk": "optional",
+      "note": {
+        "en": "Calculator.",
+        "de": "Taschenrechner."
+      }
+    },
+    {
+      "id": "com.coloros.oshare",
+      "name": "OShare",
+      "risk": "optional",
+      "note": {
+        "en": "Quick file sharing with other Oppo/Realme devices.",
+        "de": "Schnelles Teilen mit anderen Oppo/Realme-Geräten."
+      }
+    },
+    {
+      "id": "com.coloros.soundrecorder",
+      "name": "Recorder",
+      "risk": "optional",
+      "note": {
+        "en": "Voice recorder. Fine to remove if you don't record audio.",
+        "de": "Sprachrekorder. Kann weg, wenn du keine Aufnahmen machst."
+      }
+    },
+    {
+      "id": "com.coloros.wallet",
+      "name": "Wallet",
+      "risk": "optional",
+      "note": {
+        "en": "Mobile payments. Keep it if you pay with your phone.",
+        "de": "Mobiles Bezahlen. Behalten, wenn du mit dem Handy bezahlst."
+      }
+    },
+    {
+      "id": "com.heytap.browser",
+      "name": "Browser",
+      "risk": "optional",
+      "note": {
+        "en": "Browser. Often the only one on the phone: install another browser first.",
+        "de": "Browser. Oft der einzige auf dem Handy: installiere vorher einen anderen."
+      }
+    },
+    {
+      "id": "com.heytap.habit.analysis",
+      "name": "Usage analysis",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.heytap.market",
+      "name": "App Market",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.oppo.atlas",
+      "name": "Atlas service",
+      "risk": "risky",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.oppo.market",
+      "name": "App Market",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.app.market",
+      "name": "App Market",
+      "risk": "optional",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.oppo.music",
+      "name": "Music",
+      "risk": "optional",
+      "note": {
+        "en": "Music player. Fine to remove if you use another one.",
+        "de": "Musik-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.oppo.operationmanual",
+      "name": "User manual",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.oppo.partnerbrowsercustomizations",
+      "name": "Browser partner customizations",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.caf.fmradio",
+      "name": "FM Radio",
+      "risk": "optional",
+      "note": {
+        "en": "FM radio. Fine to remove if you don't listen to the radio.",
+        "de": "UKW-Radio. Kann weg, wenn du kein Radio hörst."
+      }
+    },
+    {
+      "id": "com.oppo.aod",
+      "name": "Always-on display",
+      "risk": "optional",
+      "note": {
+        "en": "Shows the clock on the dark screen.",
+        "de": "Zeigt die Uhr auf dem ausgeschalteten Bildschirm."
+      }
+    },
+    {
+      "id": "com.oppo.nw",
+      "name": "Network service",
+      "risk": "risky",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.oppo.ovoicemanager",
+      "name": "Voice manager",
+      "risk": "optional",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.mediatek.omacp",
+      "name": "OMA client provisioning",
+      "risk": "optional",
+      "note": {
+        "en": "Receives carrier settings (APN, MMS) by SMS. Rarely needed.",
+        "de": "Empfängt Netzbetreiber-Einstellungen (APN, MMS) per SMS. Selten nötig."
+      }
+    },
+    {
+      "id": "com.mobiletools.systemhelper",
+      "name": "System helper",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.nearme.browser",
+      "name": "Browser",
+      "risk": "optional",
+      "note": {
+        "en": "Browser. Often the only one on the phone: install another browser first.",
+        "de": "Browser. Oft der einzige auf dem Handy: installiere vorher einen anderen."
+      }
+    },
+    {
+      "id": "com.nearme.atlas",
+      "name": "Atlas service",
+      "risk": "risky",
+      "note": {
+        "en": "System service whose effects aren't clear. Removing it can break system features.",
+        "de": "Systemdienst mit unklarer Wirkung. Entfernen kann Systemfunktionen beschädigen."
+      }
+    },
+    {
+      "id": "com.nearme.gamecenter",
+      "name": "Game Center",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.bixby.wakeup",
+      "name": "Bixby voice wake-up",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.app.spage",
+      "name": "Samsung Free (Bixby Home)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.app.routines",
+      "name": "Modes and Routines",
+      "risk": "optional",
+      "note": {
+        "en": "Keep it if you use routines or modes.",
+        "de": "Behalten, wenn du Routinen oder Modi nutzt."
+      }
+    },
+    {
+      "id": "com.samsung.android.bixby.service",
+      "name": "Bixby service",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.visionintelligence",
+      "name": "Bixby Vision",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.bixby.agent",
+      "name": "Bixby Voice",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.bixby.agent.dummy",
+      "name": "Bixby Voice (stub)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.bixbyvision.framework",
+      "name": "Bixby Vision framework",
+      "risk": "optional",
+      "note": {
+        "en": "The camera's scan and translate features use it.",
+        "de": "Die Scan- und Übersetzungsfunktionen der Kamera nutzen es."
+      }
+    },
+    {
+      "id": "com.samsung.android.messaging",
+      "name": "Samsung Messages",
+      "risk": "risky",
+      "note": {
+        "en": "Text messages. Often the only SMS app: without it you can't read or send SMS.",
+        "de": "SMS-App. Oft die einzige: ohne sie kannst du keine SMS mehr lesen oder senden."
+      }
+    },
+    {
+      "id": "com.sec.android.app.sbrowser",
+      "name": "Samsung Internet",
+      "risk": "optional",
+      "note": {
+        "en": "Browser. Often the only one on the phone: install another browser first.",
+        "de": "Browser. Oft der einzige auf dem Handy: installiere vorher einen anderen."
+      }
+    },
+    {
+      "id": "com.samsung.android.drivelink.stub",
+      "name": "Car mode (stub)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.mateagent",
+      "name": "Galaxy Friends",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.sec.android.easyMover.Agent",
+      "name": "Smart Switch agent",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.app.watchmanagerstub",
+      "name": "Galaxy Wearable (stub)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.sec.android.daemonapp",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.samsung.android.app.social",
+      "name": "What's New",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.ecomm.global",
+      "name": "Samsung Shop",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.sec.android.app.voicenote",
+      "name": "Voice Recorder",
+      "risk": "optional",
+      "note": {
+        "en": "Voice recorder. Fine to remove if you don't record audio.",
+        "de": "Sprachrekorder. Kann weg, wenn du keine Aufnahmen machst."
+      }
+    },
+    {
+      "id": "com.samsung.android.voc",
+      "name": "Samsung Members",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.sec.android.app.popupcalculator",
+      "name": "Calculator",
+      "risk": "optional",
+      "note": {
+        "en": "Calculator.",
+        "de": "Taschenrechner."
+      }
+    },
+    {
+      "id": "com.samsung.android.oneconnect",
+      "name": "SmartThings",
+      "risk": "optional",
+      "note": {
+        "en": "Keep it for Samsung smart home devices, Quick Share to TVs and SmartThings Find.",
+        "de": "Behalten für Samsung-Smart-Home, Teilen zum Fernseher und SmartThings Find."
+      }
+    },
+    {
+      "id": "com.samsung.android.widgetapp.yahooedge.finance",
+      "name": "Yahoo Finance (Edge panel)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.widgetapp.yahooedge.sport",
+      "name": "Yahoo Sports (Edge panel)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.app.highlightplayer",
+      "name": "Story video editor",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.svoiceime",
+      "name": "Samsung voice input",
+      "risk": "optional",
+      "note": {
+        "en": "Dictation on the Samsung keyboard.",
+        "de": "Diktieren auf der Samsung-Tastatur."
+      }
+    },
+    {
+      "id": "com.samsung.android.email.provider",
+      "name": "Samsung Email",
+      "risk": "optional",
+      "note": {
+        "en": "E-mail app. Fine to remove if you use another one.",
+        "de": "E-Mail-App. Kann weg, wenn du eine andere nutzt."
+      }
+    },
+    {
+      "id": "com.samsung.android.wellbeing",
+      "name": "Digital Wellbeing",
+      "risk": "optional",
+      "note": {
+        "en": "Screen time, bedtime mode and focus mode.",
+        "de": "Bildschirmzeit, Schlafenszeit- und Konzentrationsmodus."
+      }
+    },
+    {
+      "id": "com.samsung.android.service.livedrawing",
+      "name": "Live message",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.sec.android.mimage.avatarstickers",
+      "name": "AR Emoji stickers",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.game.gamehome",
+      "name": "Game Launcher",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.game.gametools",
+      "name": "Game Booster",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.gametuner.thin",
+      "name": "Game Tuner",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.game.gos",
+      "name": "Game Optimizing Service",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.hmt.vrsvc",
+      "name": "Gear VR service",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.sec.android.easyonehand",
+      "name": "One-handed mode",
+      "risk": "optional",
+      "note": {
+        "en": "Keep it if you use one-handed mode.",
+        "de": "Behalten, wenn du den Einhandmodus nutzt."
+      }
+    },
+    {
+      "id": "com.samsung.android.service.aircommand",
+      "name": "Air command (S Pen)",
+      "risk": "optional",
+      "note": {
+        "en": "S Pen menu. Keep it on phones with an S Pen.",
+        "de": "S-Pen-Menü. Auf Handys mit S Pen behalten."
+      }
+    },
+    {
+      "id": "com.wsomacp",
+      "name": "OMA client provisioning",
+      "risk": "optional",
+      "note": {
+        "en": "Receives carrier settings (APN, MMS) by SMS. Rarely needed.",
+        "de": "Empfängt Netzbetreiber-Einstellungen (APN, MMS) per SMS. Selten nötig."
+      }
+    },
+    {
+      "id": "com.samsung.android.aremoji",
+      "name": "AR Emoji",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.emojiupdater",
+      "name": "Emoji updater",
+      "risk": "optional",
+      "note": {
+        "en": "Updates the emoji set. Newer emoji may show as boxes without it.",
+        "de": "Aktualisiert die Emojis. Ohne ihn erscheinen neue Emojis evtl. als Kästchen."
+      }
+    },
+    {
+      "id": "com.samsung.android.app.camera.sticker.stamp.preload",
+      "name": "Camera stickers",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.stickercenter",
+      "name": "Sticker Center",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.app.vrsetupwizardstub",
+      "name": "VR setup (stub)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.samsung.android.app.contacts",
+      "name": "Samsung Contacts",
+      "risk": "risky",
+      "note": {
+        "en": "The contacts and often the phone app. Without it you can't open your contacts.",
+        "de": "Kontakte und oft auch Telefon-App. Ohne sie kommst du nicht mehr an deine Kontakte."
+      }
+    },
+    {
+      "id": "com.android.bbkmusic",
+      "name": "i Music",
+      "risk": "optional",
+      "note": {
+        "en": "Music player. Fine to remove if you use another one.",
+        "de": "Musik-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.android.bbksoundrecorder",
+      "name": "Recorder",
+      "risk": "optional",
+      "note": {
+        "en": "Voice recorder. Fine to remove if you don't record audio.",
+        "de": "Sprachrekorder. Kann weg, wenn du keine Aufnahmen machst."
+      }
+    },
+    {
+      "id": "com.baidu.input_vivo",
+      "name": "Baidu Keyboard (Vivo)",
+      "risk": "risky",
+      "note": {
+        "en": "Keyboard. If it is the only one on the phone, you can't type anymore, not even a lock screen password.",
+        "de": "Tastatur. Wenn sie die einzige auf dem Handy ist, kannst du nichts mehr eingeben, auch kein Sperr-Passwort."
+      }
+    },
+    {
+      "id": "com.baidu.input_vivo.vivo",
+      "name": "Baidu Keyboard (Vivo)",
+      "risk": "risky",
+      "note": {
+        "en": "Keyboard. If it is the only one on the phone, you can't type anymore, not even a lock screen password.",
+        "de": "Tastatur. Wenn sie die einzige auf dem Handy ist, kannst du nichts mehr eingeben, auch kein Sperr-Passwort."
+      }
+    },
+    {
+      "id": "com.kikaoem.vivo.qisiemoji.inputmethod",
+      "name": "Kika Keyboard (Vivo)",
+      "risk": "risky",
+      "note": {
+        "en": "Keyboard. If it is the only one on the phone, you can't type anymore, not even a lock screen password.",
+        "de": "Tastatur. Wenn sie die einzige auf dem Handy ist, kannst du nichts mehr eingeben, auch kein Sperr-Passwort."
+      }
+    },
+    {
+      "id": "com.vivo.appstore",
+      "name": "V-Appstore",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.assistant",
+      "name": "Jovi assistant",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.browser",
+      "name": "Vivo Browser",
+      "risk": "optional",
+      "note": {
+        "en": "Browser. Often the only one on the phone: install another browser first.",
+        "de": "Browser. Oft der einzige auf dem Handy: installiere vorher einen anderen."
+      }
+    },
+    {
+      "id": "com.vivo.compass",
+      "name": "Compass",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.dream.music",
+      "name": "Music",
+      "risk": "optional",
+      "note": {
+        "en": "Music player. Fine to remove if you use another one.",
+        "de": "Musik-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.vivo.email",
+      "name": "Email",
+      "risk": "optional",
+      "note": {
+        "en": "E-mail app. Fine to remove if you use another one.",
+        "de": "E-Mail-App. Kann weg, wenn du eine andere nutzt."
+      }
+    },
+    {
+      "id": "com.vivo.FMRadio",
+      "name": "FM Radio",
+      "risk": "optional",
+      "note": {
+        "en": "FM radio. Fine to remove if you don't listen to the radio.",
+        "de": "UKW-Radio. Kann weg, wenn du kein Radio hörst."
+      }
+    },
+    {
+      "id": "com.vivo.gamewatch",
+      "name": "Game watch",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.magazine",
+      "name": "Lock screen magazine",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.carmode",
+      "name": "Car mode",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.translator",
+      "name": "Translator",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.unionpay",
+      "name": "UnionPay",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.weather",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.vivo.weather.provider",
+      "name": "Weather provider",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.vivo.videoeditor",
+      "name": "Video editor",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.vivo.website",
+      "name": "Vivo website",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.duokan.phone.remotecontroller",
+      "name": "Mi Remote",
+      "risk": "optional",
+      "note": {
+        "en": "Infrared remote. Keep it if you control your TV with the phone.",
+        "de": "Infrarot-Fernbedienung. Behalten, wenn du damit den Fernseher steuerst."
+      }
+    },
+    {
+      "id": "com.miui.klo.bugreport",
+      "name": "KLO bug report",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.virtualsim",
+      "name": "Mi Roaming",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.mi.global.bbs",
+      "name": "Mi Community",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.mi.globalbrowser",
+      "name": "Mi Browser",
+      "risk": "optional",
+      "note": {
+        "en": "Browser. Often the only one on the phone: install another browser first.",
+        "de": "Browser. Oft der einzige auf dem Handy: installiere vorher einen anderen."
+      }
+    },
+    {
+      "id": "com.micredit.in",
+      "name": "Mi Credit",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.notes",
+      "name": "Notes",
+      "risk": "optional",
+      "note": {
+        "en": "Your notes in this app become unreachable until you restore it.",
+        "de": "Deine Notizen in dieser App sind weg, bis du sie wiederherstellst."
+      }
+    },
+    {
+      "id": "com.miui.player",
+      "name": "Music",
+      "risk": "optional",
+      "note": {
+        "en": "Music player. Fine to remove if you use another one.",
+        "de": "Musik-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.miui.videoplayer",
+      "name": "Mi Video",
+      "risk": "optional",
+      "note": {
+        "en": "Video player. Fine to remove if you use another one.",
+        "de": "Video-Player. Kann weg, wenn du einen anderen nutzt."
+      }
+    },
+    {
+      "id": "com.miui.weather2",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.miui.weather",
+      "name": "Weather",
+      "risk": "optional",
+      "note": {
+        "en": "Weather app and widgets. The clock or home screen widget may stop showing the weather.",
+        "de": "Wetter-App und -Widgets. Uhr- oder Startbildschirm-Widgets zeigen dann kein Wetter mehr."
+      }
+    },
+    {
+      "id": "com.tencent.igxiaomi",
+      "name": "Tencent game service",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.xiaomi.midrop",
+      "name": "ShareMe",
+      "risk": "optional",
+      "note": {
+        "en": "Quick file sharing between phones.",
+        "de": "Schnelles Teilen zwischen Handys."
+      }
+    },
+    {
+      "id": "com.xiaomi.payment",
+      "name": "Mi Pay",
+      "risk": "optional",
+      "note": {
+        "en": "Mobile payments. Keep it if you pay with your phone.",
+        "de": "Mobiles Bezahlen. Behalten, wenn du mit dem Handy bezahlst."
+      }
+    },
+    {
+      "id": "com.xiaomi.hm.health",
+      "name": "Mi Fit",
+      "risk": "optional",
+      "note": {
+        "en": "Health and fitness. Needed for the manufacturer's watches and bands.",
+        "de": "Gesundheit und Fitness. Nötig für Uhren und Fitnessbänder des Herstellers."
+      }
+    },
+    {
+      "id": "com.xiaomi.shop",
+      "name": "Mi Store",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.xiaomi.shop2",
+      "name": "Mi Store",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.analytics",
+      "name": "MIUI Analytics",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.xiaomi.mipicks",
+      "name": "GetApps",
+      "risk": "optional",
+      "note": {
+        "en": "Xiaomi's app store. It also updates some Xiaomi system apps.",
+        "de": "Xiaomis App-Store. Aktualisiert auch einige Xiaomi-System-Apps."
+      }
+    },
+    {
+      "id": "com.miui.msa.global",
+      "name": "MIUI System Ads (MSA)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.xiaomi.glgm",
+      "name": "Games",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.xiaomi.gamecenter",
+      "name": "Game Center",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.mipay.wallet.in",
+      "name": "Mi Pay (India)",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.tencent.soter.soterserver",
+      "name": "Soter (fingerprint payments)",
+      "risk": "risky",
+      "note": {
+        "en": "Fingerprint check for payments. Banking and payment apps may stop accepting your fingerprint.",
+        "de": "Fingerabdruck-Prüfung für Zahlungen. Banking- und Bezahl-Apps akzeptieren deinen Fingerabdruck evtl. nicht mehr."
+      }
+    },
+    {
+      "id": "com.miui.yellowpage",
+      "name": "Yellow Pages",
+      "risk": "optional",
+      "note": {
+        "en": "Caller ID and business numbers in the phone app.",
+        "de": "Anrufer-Erkennung und Firmennummern in der Telefon-App."
+      }
+    },
+    {
+      "id": "com.miui.bugreport",
+      "name": "Feedback",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.miservice",
+      "name": "Services & feedback",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.mi.android.globalFileexplorer",
+      "name": "File Manager",
+      "risk": "optional",
+      "note": {
+        "en": "File manager. Remove it only if you have another one.",
+        "de": "Dateimanager. Nur entfernen, wenn du einen anderen hast."
+      }
+    },
+    {
+      "id": "com.miui.hybrid",
+      "name": "Quick Apps",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.hybrid.accessory",
+      "name": "Quick Apps accessory",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.xiaomi.joyose",
+      "name": "Joyose",
+      "risk": "optional",
+      "note": {
+        "en": "Performance profiles for games. Some phones throttle differently without it.",
+        "de": "Leistungsprofile für Spiele. Manche Handys drosseln ohne sie anders."
+      }
+    },
+    {
+      "id": "com.mi.globalTrendNews",
+      "name": "Mi News",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.compass",
+      "name": "Compass",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.enbbs",
+      "name": "Mi Forum",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.fmservice",
+      "name": "FM Radio",
+      "risk": "optional",
+      "note": {
+        "en": "FM radio. Fine to remove if you don't listen to the radio.",
+        "de": "UKW-Radio. Kann weg, wenn du kein Radio hörst."
+      }
+    },
+    {
+      "id": "com.miui.huanji",
+      "name": "Mi Mover",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.nextpay",
+      "name": "Next Pay",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.translation.kingsoft",
+      "name": "Kingsoft translation",
+      "risk": "recommended"
+    },
+    {
+      "id": "com.miui.userguide",
+      "name": "User guide",
+      "risk": "recommended"
+    }
+  ],
+  "lists": [
+    {
+      "id": "google",
+      "kind": "general",
+      "packages": [
+        "com.android.hotwordenrollment.okgoogle",
+        "com.android.hotwordenrollment.xgoogle",
+        "com.google.android.apps.googleassistant",
+        "com.google.android.inputmethod.pinyin",
+        "com.google.android.inputmethod.japanese",
+        "com.google.android.inputmethod.korean",
+        "com.google.android.apps.docs",
+        "com.google.android.apps.accessibility.maui.actionblocks",
+        "com.google.android.wearable.assistant",
+        "com.google.android.apps.wearables.maestro.companion",
+        "com.google.android.wearable.watchface.rwf",
+        "com.google.android.apps.wear.companion",
+        "com.google.android.apps.tips",
+        "com.google.android.apps.photos",
+        "com.google.android.apps.paidtasks",
+        "com.google.android.apps.tachyon",
+        "com.google.android.apps.translate",
+        "com.google.android.youtube",
+        "com.google.android.apps.books",
+        "com.google.android.feedback",
+        "com.google.android.apps.magazines",
+        "com.google.android.apps.maps",
+        "com.google.android.projection.gearhead",
+        "com.google.android.apps.walletnfcrel",
+        "com.google.android.apps.wallet",
+        "com.google.android.apps.youtube.music",
+        "com.google.android.apps.nbu.paisa.user",
+        "com.google.android.googlequicksearchbox",
+        "com.google.android.printservice.recommendation",
+        "com.google.android.apps.subscriptions.red",
+        "com.google.android.apps.podcasts",
+        "com.google.android.music",
+        "com.google.ar.lens",
+        "com.google.android.apps.wellbeing",
+        "com.google.vr.vrcore"
+      ]
+    },
+    {
+      "id": "system",
+      "kind": "general",
+      "packages": [
+        "com.android.printspooler",
+        "com.android.bookmarkprovider",
+        "com.android.filemanager",
+        "com.android.notes",
+        "com.android.providers.partnerbookmarks",
+        "com.android.stk",
+        "com.android.stk2",
+        "com.android.VideoPlayer"
+      ]
+    },
+    {
+      "id": "thirdparty",
+      "kind": "general",
+      "packages": [
+        "com.amazon.mShop.android.shopping",
+        "com.netflix.partner.activation",
+        "ru.yandex.searchplugin",
+        "com.ebay.mobile",
+        "com.ebay.carrier",
+        "com.alibaba.aliexpresshd",
+        "sg.bigo.live",
+        "flipboard.boxer.app",
+        "jp.gocro.smartnews.android",
+        "com.linkedin.android",
+        "com.cnn.mobile.android.phone",
+        "cn.wps.xiaomi.abroad.lite",
+        "cn.wps.moffice_eng"
+      ]
+    },
+    {
+      "id": "huawei",
+      "kind": "manufacturer",
+      "name": "Huawei",
+      "packages": [
+        "com.huawei.appmarket",
+        "com.huawei.android.hwpay",
+        "com.huawei.android.karaoke",
+        "com.huawei.android.tips",
+        "com.huawei.android.totemweather",
+        "com.huawei.browser",
+        "com.huawei.compass",
+        "com.huawei.gameassistant",
+        "com.huawei.himovie.overseas",
+        "com.huawei.phoneservice",
+        "com.huawei.vassistant",
+        "com.huawei.videoeditor",
+        "com.huawei.wallet",
+        "com.iflytek.speechsuite",
+        "com.huawei.music",
+        "com.huawei.hitouch",
+        "com.huawei.fastapp",
+        "com.huawei.magazine",
+        "com.huawei.hwpanpayservice",
+        "com.huawei.contactscamcard",
+        "com.huawei.android.instantshare",
+        "com.huawei.intelligent",
+        "com.huawei.hwstartupguide",
+        "com.huawei.hwdetectrepair",
+        "com.huawei.featurelayer.sharedfeature.map",
+        "com.huawei.scanner",
+        "com.huawei.notepad",
+        "com.huawei.health",
+        "com.huawei.email"
+      ]
+    },
+    {
+      "id": "oneplus",
+      "kind": "manufacturer",
+      "name": "OnePlus",
+      "packages": [
+        "cn.oneplus.photos",
+        "com.oneplus.aod",
+        "com.oneplus.filemanager",
+        "com.oneplus.gameinstaller",
+        "com.oneplus.gamespace",
+        "com.oneplus.instant.translation",
+        "net.oneplus.music",
+        "com.heytap.health",
+        "net.oneplus.weather",
+        "com.oneplus.gallery",
+        "com.oneplus.soundrecorder",
+        "com.oneplus.note"
+      ]
+    },
+    {
+      "id": "oppo",
+      "kind": "manufacturer",
+      "name": "Oppo",
+      "packages": [
+        "com.coloros.assistantscreen",
+        "com.coloros.childrenspace",
+        "com.coloros.compass2",
+        "com.coloros.filemanager",
+        "com.coloros.gamespace",
+        "com.coloros.healthcheck",
+        "com.coloros.healthservice",
+        "com.coloros.musiclink",
+        "com.coloros.safesdkproxy",
+        "com.coloros.screenrecorder",
+        "com.coloros.securepay",
+        "com.coloros.speechassist",
+        "com.coloros.translate.engine",
+        "com.coloros.video",
+        "com.coloros.weather.service",
+        "com.coloros.widget.smallweather",
+        "com.heytap.browser",
+        "com.oppo.market",
+        "com.app.market",
+        "com.oppo.music",
+        "com.oppo.operationmanual",
+        "com.oppo.partnerbrowsercustomizations"
+      ]
+    },
+    {
+      "id": "realme",
+      "kind": "manufacturer",
+      "name": "Realme",
+      "packages": [
+        "com.caf.fmradio",
+        "com.coloros.appmanager",
+        "com.coloros.assistantscreen",
+        "com.coloros.avastofferwall",
+        "com.coloros.calculator",
+        "com.coloros.childrenspace",
+        "com.coloros.compass2",
+        "com.coloros.filemanager",
+        "com.coloros.gamespaceui",
+        "com.coloros.healthcheck",
+        "com.coloros.oshare",
+        "com.coloros.safesdkproxy",
+        "com.coloros.soundrecorder",
+        "com.coloros.video",
+        "com.coloros.speechassist",
+        "com.coloros.translate.engine",
+        "com.coloros.wallet",
+        "com.coloros.weather",
+        "com.coloros.weather2",
+        "com.coloros.weather.widget",
+        "com.coloros.weather.service",
+        "com.coloros.widget.smallweather",
+        "com.heytap.browser",
+        "com.heytap.habit.analysis",
+        "com.heytap.market",
+        "com.oppo.aod",
+        "com.oppo.market",
+        "com.oppo.music",
+        "com.oppo.ovoicemanager",
+        "com.mediatek.omacp",
+        "com.mobiletools.systemhelper",
+        "com.nearme.browser",
+        "com.nearme.gamecenter"
+      ]
+    },
+    {
+      "id": "samsung",
+      "kind": "manufacturer",
+      "name": "Samsung",
+      "packages": [
+        "com.samsung.android.bixby.wakeup",
+        "com.samsung.android.app.spage",
+        "com.samsung.android.app.routines",
+        "com.samsung.android.bixby.service",
+        "com.samsung.android.visionintelligence",
+        "com.samsung.android.bixby.agent",
+        "com.samsung.android.bixby.agent.dummy",
+        "com.samsung.android.bixbyvision.framework",
+        "com.sec.android.app.sbrowser",
+        "com.samsung.android.drivelink.stub",
+        "com.samsung.android.mateagent",
+        "com.sec.android.easyMover.Agent",
+        "com.samsung.android.app.watchmanagerstub",
+        "com.sec.android.daemonapp",
+        "com.samsung.android.app.social",
+        "com.samsung.ecomm.global",
+        "com.sec.android.app.voicenote",
+        "com.samsung.android.voc",
+        "com.sec.android.app.popupcalculator",
+        "com.samsung.android.oneconnect",
+        "com.samsung.android.widgetapp.yahooedge.finance",
+        "com.samsung.android.widgetapp.yahooedge.sport",
+        "com.samsung.app.highlightplayer",
+        "com.samsung.android.svoiceime",
+        "com.samsung.android.email.provider",
+        "com.samsung.android.wellbeing",
+        "com.samsung.android.service.livedrawing",
+        "com.sec.android.mimage.avatarstickers",
+        "com.samsung.android.game.gamehome",
+        "com.samsung.android.game.gametools",
+        "com.samsung.android.gametuner.thin",
+        "com.samsung.android.game.gos",
+        "com.samsung.android.hmt.vrsvc",
+        "com.sec.android.easyonehand",
+        "com.samsung.android.service.aircommand",
+        "com.wsomacp",
+        "com.samsung.android.aremoji",
+        "com.samsung.android.emojiupdater",
+        "com.samsung.android.app.camera.sticker.stamp.preload",
+        "com.samsung.android.stickercenter",
+        "com.samsung.android.app.vrsetupwizardstub",
+        "flipboard.boxer.app",
+        "jp.gocro.smartnews.android",
+        "com.linkedin.android",
+        "com.cnn.mobile.android.phone",
+        "com.google.vr.vrcore"
+      ]
+    },
+    {
+      "id": "vivo",
+      "kind": "manufacturer",
+      "name": "Vivo",
+      "packages": [
+        "com.android.bbkmusic",
+        "com.android.bbksoundrecorder",
+        "com.vivo.appstore",
+        "com.vivo.assistant",
+        "com.vivo.browser",
+        "com.vivo.compass",
+        "com.vivo.dream.music",
+        "com.vivo.email",
+        "com.vivo.FMRadio",
+        "com.vivo.gamewatch",
+        "com.vivo.magazine",
+        "com.vivo.carmode",
+        "com.vivo.translator",
+        "com.vivo.unionpay",
+        "com.vivo.weather",
+        "com.vivo.weather.provider",
+        "com.vivo.videoeditor",
+        "com.vivo.website"
+      ]
+    },
+    {
+      "id": "xiaomi",
+      "kind": "manufacturer",
+      "name": "Xiaomi",
+      "packages": [
+        "com.duokan.phone.remotecontroller",
+        "com.miui.klo.bugreport",
+        "com.miui.virtualsim",
+        "com.mi.global.bbs",
+        "com.mi.globalbrowser",
+        "com.micredit.in",
+        "com.miui.notes",
+        "com.miui.player",
+        "com.miui.videoplayer",
+        "com.miui.weather2",
+        "com.miui.weather",
+        "com.tencent.igxiaomi",
+        "com.xiaomi.midrop",
+        "com.xiaomi.payment",
+        "com.xiaomi.hm.health",
+        "com.xiaomi.shop",
+        "com.xiaomi.shop2",
+        "com.miui.analytics",
+        "com.xiaomi.mipicks",
+        "com.miui.msa.global",
+        "com.xiaomi.glgm",
+        "com.xiaomi.gamecenter",
+        "com.mipay.wallet.in",
+        "com.miui.yellowpage",
+        "com.miui.bugreport",
+        "com.miui.miservice",
+        "com.mi.android.globalFileexplorer",
+        "com.miui.hybrid",
+        "com.miui.hybrid.accessory",
+        "com.xiaomi.joyose",
+        "com.mi.globalTrendNews",
+        "com.miui.compass",
+        "com.miui.enbbs",
+        "com.miui.fmservice",
+        "com.miui.huanji",
+        "com.miui.nextpay",
+        "com.miui.translation.kingsoft",
+        "com.miui.userguide",
+        "cn.wps.xiaomi.abroad.lite",
+        "cn.wps.moffice_eng"
+      ]
+    }
+  ]
+}

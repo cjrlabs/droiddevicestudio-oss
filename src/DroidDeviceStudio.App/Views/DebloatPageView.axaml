@@ -1,0 +1,181 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DroidDeviceStudio.App.ViewModels"
+             xmlns:res="using:DroidDeviceStudio.App.Resources"
+             xmlns:debloat="using:DroidDeviceStudio.Core.Debloat"
+             xmlns:views="using:DroidDeviceStudio.App.Views"
+             x:Class="DroidDeviceStudio.App.Views.DebloatPageView"
+             x:DataType="vm:DebloatPageViewModel">
+  <UserControl.Styles>
+    <!-- "Risky" stands out; "Recommended" and "Optional" stay quiet. -->
+    <Style Selector="TextBlock.risk.risky">
+      <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+      <Setter Property="FontWeight" Value="Medium" />
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.Resources>
+    <!-- One app with its tick box: name, package and kind, how safe removing it is, and what that means. -->
+    <DataTemplate x:Key="DebloatItem" x:DataType="vm:DebloatItemViewModel">
+      <CheckBox IsChecked="{Binding IsChecked}" AutomationProperties.Name="{Binding AccessibleName}" Margin="0,2"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                       ToolTip.Tip="{Binding App.PackageName}" />
+            <TextBlock Classes="caption" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+            <TextBlock Classes="caption" Text="{Binding Note}" TextWrapping="Wrap" IsVisible="{Binding HasNote}" />
+          </StackPanel>
+          <TextBlock Grid.Column="1" Classes="caption risk" Classes.risky="{Binding IsRisky}" VerticalAlignment="Top"
+                     Text="{Binding RiskText}" IsVisible="{Binding HasRisk}" />
+        </Grid>
+      </CheckBox>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <DockPanel Margin="{DynamicResource PagePadding}">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavDebloat}" />
+      <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.DebloatSubtitle}" />
+    </StackPanel>
+
+    <!-- No ready device: one sentence why (from the capability catalog). -->
+    <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap"
+               IsVisible="{Binding IsUnavailable}" Text="{Binding UnavailableText}" />
+
+    <DockPanel IsVisible="{Binding IsAvailable}">
+      <ContentControl DockPanel.Dock="Top" Content="{Binding Error}" IsVisible="{Binding HasError}" Margin="0,0,0,12" />
+      <TextBlock DockPanel.Dock="Top" Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.DebloatLoading}" Margin="0,0,0,12" />
+
+      <!-- Below the tabs: start, confirmation, progress and result. They belong to the tab that is open. -->
+      <StackPanel DockPanel.Dock="Bottom" Spacing="12" Margin="0,16,0,0" IsVisible="{Binding ShowContent}">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Button Classes="accent" Content="{Binding StartLabel}" Command="{Binding StartCommand}" IsEnabled="{Binding CanStart}" />
+          <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding SelectedText}" />
+        </StackPanel>
+
+        <Border Classes="card" IsVisible="{Binding HasPendingRemove}">
+          <StackPanel Spacing="12">
+            <TextBlock TextWrapping="Wrap" Text="{Binding ConfirmText}" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}" FontWeight="Medium"
+                       IsVisible="{Binding HasConfirmRisky}" Text="{Binding ConfirmRiskyText}" />
+            <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasConfirmUserApps}" Text="{Binding ConfirmUserAppsText}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Classes="accent destructive" Content="{x:Static res:Strings.DebloatConfirmRemove}" Command="{Binding ConfirmRemoveCommand}" />
+              <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelRemoveCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card" IsVisible="{Binding IsRunning}">
+          <StackPanel Spacing="8">
+            <TextBlock Text="{Binding ProgressText}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <ProgressBar VerticalAlignment="Center" Minimum="0" Maximum="100" Value="{Binding ProgressValue}" />
+              <Button Grid.Column="1" Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelRunCommand}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <SelectableTextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding HasSummary}" Text="{Binding Summary}" />
+        <StackPanel Spacing="6" IsVisible="{Binding HasFailures}">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.DebloatFailuresTitle}" />
+          <ItemsControl ItemsSource="{Binding Failures}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:DebloatFailureViewModel">
+                <StackPanel Spacing="2" Margin="0,0,0,6">
+                  <TextBlock FontWeight="Medium" Text="{Binding Name}" ToolTip.Tip="{Binding PackageName}" />
+                  <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding Reason}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <!-- Transparency: what the app asked the device. -->
+        <views:DetailsDisclosure Text="{Binding CommandsText}" />
+      </StackPanel>
+
+      <TabControl SelectedIndex="{Binding SelectedTab}" Padding="0,12,0,0" IsVisible="{Binding ShowContent}">
+        <!-- Ready-made lists: pick a list on the left, see what of it is on the device on the right. -->
+        <TabItem Header="{x:Static res:Strings.DebloatTabLists}">
+          <Grid ColumnDefinitions="280,20,*">
+            <StackPanel Spacing="12">
+              <ListBox Classes="devices" ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedChoice}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate DataType="vm:DebloatChoice">
+                    <StackPanel Spacing="2" Margin="0,4">
+                      <TextBlock Text="{Binding Title}" FontWeight="Medium" />
+                      <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding Description}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <StackPanel Spacing="6" IsVisible="{Binding IsBrandPickerVisible}">
+                <TextBlock Classes="secondary" Text="{x:Static res:Strings.DebloatBrand}" />
+                <ComboBox ItemsSource="{Binding Brands}" SelectedItem="{Binding SelectedBrand}" HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="{x:Static res:Strings.DebloatBrand}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate DataType="debloat:DebloatList">
+                      <TextBlock Text="{Binding Name}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </StackPanel>
+            </StackPanel>
+
+            <DockPanel Grid.Column="2">
+              <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,12">
+                <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{Binding ListSummaryText}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.DebloatListHint}" />
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasListItems}">
+                  <Button Content="{x:Static res:Strings.DebloatSelectRecommended}" Command="{Binding SelectRecommendedCommand}" />
+                  <Button Content="{x:Static res:Strings.DebloatSelectNone}" Command="{Binding SelectNoneCommand}" />
+                </StackPanel>
+              </StackPanel>
+              <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding IsListEmpty}"
+                         Text="{x:Static res:Strings.DebloatListEmpty}" />
+              <ListBox Classes="devices" ItemsSource="{Binding ListItems}" ItemTemplate="{StaticResource DebloatItem}"
+                       IsVisible="{Binding HasListItems}" />
+            </DockPanel>
+          </Grid>
+        </TabItem>
+
+        <!-- Every app on the device, picked one by one. -->
+        <TabItem Header="{x:Static res:Strings.DebloatTabChoose}">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" ItemSpacing="12" LineSpacing="8" Margin="0,0,0,8">
+              <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.DebloatSearch}" MinWidth="260"
+                       AutomationProperties.Name="{x:Static res:Strings.DebloatSearch}" />
+              <CheckBox Content="{x:Static res:Strings.DebloatOnlyKnown}" IsChecked="{Binding ShowOnlyKnown}" />
+              <Button Content="{x:Static res:Strings.DebloatSelectNone}" Command="{Binding SelectNoneCommand}" />
+              <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding !IsLoading}" />
+            </WrapPanel>
+            <TextBlock DockPanel.Dock="Top" Classes="caption" TextWrapping="Wrap" Margin="0,0,0,12" Text="{x:Static res:Strings.DebloatChooseHint}" />
+            <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding IsChooseEmpty}"
+                       Text="{x:Static res:Strings.DebloatNoMatch}" />
+            <ListBox Classes="devices" ItemsSource="{Binding ChooseItems}" ItemTemplate="{StaticResource DebloatItem}"
+                     IsVisible="{Binding HasChooseItems}" />
+          </DockPanel>
+        </TabItem>
+
+        <!-- What was removed or disabled, read from the device itself. -->
+        <TabItem Header="{x:Static res:Strings.DebloatTabRestore}">
+          <DockPanel>
+            <WrapPanel DockPanel.Dock="Top" ItemSpacing="12" LineSpacing="8" Margin="0,0,0,8">
+              <TextBox Text="{Binding SearchText}" PlaceholderText="{x:Static res:Strings.DebloatSearch}" MinWidth="260"
+                       AutomationProperties.Name="{x:Static res:Strings.DebloatSearch}" />
+              <Button Content="{x:Static res:Strings.DebloatSelectNone}" Command="{Binding SelectNoneCommand}" />
+              <Button Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsEnabled="{Binding !IsLoading}" />
+            </WrapPanel>
+            <TextBlock DockPanel.Dock="Top" Classes="caption" TextWrapping="Wrap" Margin="0,0,0,12" Text="{x:Static res:Strings.DebloatRestoreHint}" />
+            <TextBlock DockPanel.Dock="Top" Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding IsRestoreEmpty}"
+                       Text="{Binding RestoreEmptyText}" />
+            <ListBox Classes="devices" ItemsSource="{Binding RestoreItems}" ItemTemplate="{StaticResource DebloatItem}"
+                     IsVisible="{Binding HasRestoreItems}" />
+          </DockPanel>
+        </TabItem>
+      </TabControl>
+    </DockPanel>
+  </DockPanel>
+</UserControl>

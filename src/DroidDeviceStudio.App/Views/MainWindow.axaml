@@ -42,6 +42,9 @@
     <DataTemplate DataType="vm:AppsPageViewModel">
       <views:AppsPageView />
     </DataTemplate>
+    <DataTemplate DataType="vm:DebloatPageViewModel">
+      <views:DebloatPageView />
+    </DataTemplate>
     <DataTemplate DataType="vm:StoragePageViewModel">
       <views:StoragePageView />
     </DataTemplate>
@@ -137,6 +140,12 @@
             <StackPanel Orientation="Horizontal" Spacing="10">
               <Path Classes="icon" Data="{StaticResource IconApps}" />
               <TextBlock Text="{x:Static res:Strings.NavApps}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconDebloat}" />
+              <TextBlock Text="{x:Static res:Strings.NavDebloat}" VerticalAlignment="Center" />
             </StackPanel>
           </ListBoxItem>
           <ListBoxItem>

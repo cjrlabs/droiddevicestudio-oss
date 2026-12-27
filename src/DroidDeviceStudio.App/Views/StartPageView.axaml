@@ -40,6 +40,13 @@
             <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskAppsDescription}" />
           </Grid>
         </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Debloat}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconDebloat}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskDebloat}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskDebloatDescription}" />
+          </Grid>
+        </Button>
         <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Media}">
           <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
             <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconPhotos}" VerticalAlignment="Top" Margin="0,1,14,0" />
